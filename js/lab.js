@@ -107,7 +107,20 @@ const PRESETS = {
       ['n2', 0, 'p', 0], ['d1', 0, 'p', 1], ['d3', 0, 'a0', 0], ['p', 0, 'a0', 1],
       ['o1', 0, 'v', 0], ['a1', 0, 'v', 1], ['v', 0, 'lv', 0], ['a1', 0, 'la1', 0], ['a0', 0, 'la0', 0]])]
 };
-const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'mux-2to1', 'decoder-2to4', 'priority-enc-4to2', 'sr-latch', 'd-ff', 'jk-ff', 'div2', 'ripple-3', 'sync-3', 'shift-4'];
+PRESETS['encoder-4to2'] = ['4-to-2 encoder (one input at a time)', () => NL([
+  ['d0', 'SWITCH', 30, 10, 'D0'], ['d1', 'SWITCH', 30, 90, 'D1'], ['d2', 'SWITCH', 30, 170, 'D2'], ['d3', 'SWITCH', 30, 250, 'D3'],
+  ['o1', 'OR', 230, 200], ['o0', 'OR', 230, 70], ['l1', 'LED', 370, 204, 'A1'], ['l0', 'LED', 370, 74, 'A0']],
+  [['d2', 0, 'o1', 0], ['d3', 0, 'o1', 1], ['d1', 0, 'o0', 0], ['d3', 0, 'o0', 1], ['o1', 0, 'l1', 0], ['o0', 0, 'l0', 0]])];
+PRESETS['demux-1to2'] = ['1-to-2 demultiplexer', () => NL([['d', 'SWITCH', 30, 40, 'D'], ['s', 'SWITCH', 30, 170, 'S'], ['n', 'NOT', 130, 100],
+  ['a0', 'AND', 270, 30], ['a1', 'AND', 270, 160], ['y0', 'LED', 400, 34, 'Y0'], ['y1', 'LED', 400, 164, 'Y1']],
+  [['s', 0, 'n', 0], ['d', 0, 'a0', 0], ['n', 0, 'a0', 1], ['d', 0, 'a1', 0], ['s', 0, 'a1', 1], ['a0', 0, 'y0', 0], ['a1', 0, 'y1', 0]])];
+PRESETS['sr-latch-nand'] = ['SR latch from two NAND gates (active-low inputs)', () => NL([['s', 'SWITCH', 30, 30, 'S′', 1], ['r', 'SWITCH', 30, 170, 'R′', 1],
+  ['n1', 'NAND', 200, 40], ['n2', 'NAND', 200, 150], ['q', 'LED', 340, 44, 'Q'], ['qb', 'LED', 340, 154, 'Q′']],
+  [['s', 0, 'n1', 0], ['r', 0, 'n2', 1], ['n2', 0, 'n1', 1], ['n1', 0, 'n2', 0], ['n1', 0, 'q', 0], ['n2', 0, 'qb', 0]])];
+PRESETS['d-latch'] = ['Gated D latch', () => NL([['d', 'SWITCH', 30, 10, 'D'], ['e', 'SWITCH', 30, 100, 'EN'], ['nd', 'NOT', 120, 160],
+  ['as', 'AND', 230, 10], ['ar', 'AND', 230, 140], ['n1', 'NOR', 380, 130], ['n2', 'NOR', 380, 20], ['q', 'LED', 520, 134, 'Q'], ['qb', 'LED', 520, 24, 'Q′']],
+  [['d', 0, 'as', 0], ['e', 0, 'as', 1], ['d', 0, 'nd', 0], ['nd', 0, 'ar', 1], ['e', 0, 'ar', 0], ['ar', 0, 'n1', 0], ['n2', 0, 'n1', 1], ['as', 0, 'n2', 0], ['n1', 0, 'n2', 1], ['n1', 0, 'q', 0], ['n2', 0, 'qb', 0]])];
+const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'd-ff', 'jk-ff', 'div2', 'ripple-3', 'sync-3', 'shift-4'];
 const presetNetlist = (k) => PRESETS[k][1]();
 
 /* ---------- expression -> netlist ---------- */

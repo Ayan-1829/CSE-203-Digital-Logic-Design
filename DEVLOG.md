@@ -8,6 +8,118 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-02 14:45 UTC (published)
+
+**Prompt:** "This Thread will control all the common changes to all the courses. For now, push the changes to local git and github with the new updates. I have Another project named portfolio. All the courses links are given to that under the courses section. Update all of them with the new changes and push it to github."
+
+**Changes:**
+- Committed and pushed all the local work listed below (games, hands-on games, rewritten topics 6 and 7, missing lecture content, outline fixes) to GitHub Pages.
+- Portfolio (`Ayan-1829.github.io`, `js/data_courses.js`): every CSE-203 `#s=` deep link checked against the new slide titles; the Flip-Flops link now opens slide 24 ("Flip-flops"); a "Quick Games" link was added.
+
+## 2026-12-02 UTC (missing lecture content added)
+
+**Prompt:**
+> Look after the folders of mid and final slides if any topics or contents are missing or not
+
+**Follow-up prompt:**
+> Yes, add all the missing contents
+
+**Changes:** after comparing all 23 PDFs in “MidTerm Lecture Materials” and “Final Lecture Materials” with the site, the missing items were added as step-by-step slides (32 new slides), each checked by code before it was written:
+- **Topic 2:** binary fraction → decimal (10.1011₂ = 2.6875) and decimal fraction → binary (3.14579 → 11.001001…₂), step by step; the lecture’s two “convert without a calculator” exercise tables with hidden answers.
+- **Topic 3:** X′YZ + X′YZ′ + XZ = X′Y + XZ; complement of a function (x′yz′ + x′y′z and x(y′z′ + yz)); two-level logic; drawing circuits for X = A + BC′ and Y = (A′B + CD′)′; reading Z = ((A′+B)′·BC)′ from a circuit (and showing it is always 1).
+- **Topic 4:** NOR-only implementation of F = BC′ + AC step by step; AOI vs NAND vs NOR chip count (3 / 1 / 2 ICs); K-map examples F = A′C + A′B + AB′C + BC → C + A′B and F = a′b′c′ + b′cd′ + a′bcd′ + ab′c′ → b′d′ + b′c′ + a′cd′ (minimality checked).
+- **Topic 8:** the lecture’s design of a “three or more consecutive 1s” detector (state diagram, state table and codes, K-maps, D_A = Ax + Bx, D_B = Ax + B′x, y = AB) and its JK design example (J_A = Bx′, K_A = Bx, J_B = x, K_B = (A ⊕ x)′).
+- **Topic 9:** counting pattern; tabular analysis of a JK synchronous counter; 4-bit synchronous counter; synchronous decade counter (simulated 0…9 → 0); asynchronous decade counter with NAND(Q3, Q1) reset and glitch waveform; MOD-N reset rule with MOD-6/8/10/12/14/16; the 6-step synchronous counter design with the lecture’s Gray-code counter (J0 = (Q2⊕Q1)′, K0 = Q2⊕Q1, J1 = Q2′Q0, K1 = Q2Q0, J2 = Q1Q0′, K2 = Q1′Q0′ — simulated).
+- **Topic 11:** memory-unit block diagram and 2ᵏ ≥ m; 12-bit Hamming code for 11000100 → 001110010100 step by step; finding the wrong bit from C8 C4 C2 C1 (no error, bit 1, bit 5).
+- **Topic 12:** 4 × 2 ROM design (truth table → AND-OR → AND-OR-INVERT); PLA structure with programmable output inversion (Fig. 7.14); PLA Example 7.2 (F1′ = AB + AC + BC, F2 = AB + AC + A′B′C′, program table); a corrected PLA vs PAL table (the lecture’s table had errors).
+- The “Topics in this chapter” outlines of these decks (many items pointed at the wrong slide) now point at the right slides, plus items for the new content. Portfolio deep links into these topics corrected (local `Portfolio/v14/js/data_courses.js`, not pushed); `games.html` links and slide counts updated.
+- Bengali: 355 new entries in `_tools/i18n/bn-master.json`; deck files for topics 2, 3, 4, 8, 9, 11, 12 regenerated (no existing entry lost).
+- Built by `../_build/ins.py` with `m02.py`, `m03.py`, `m04.py`, `m08.py`, `m09.py`, `m11.py`, `m12.py` (inserts after named slides, starting from the untouched copies in `_build/bak/`).
+- Checked at 1920×990 in English and Bengali: every new slide fits with all steps shown; no slide overflows more than before; no script errors; games still play through.
+
+---
+
+## 2026-12-02 UTC (topics 6 and 7 rewritten)
+
+**Prompt:**
+> For the 6th and 7th chapter, less explanations, examples, definitions are given for which a topic is not understood properly.
+>
+> Rearrange topics in 6th chapter. Encoder, Priority Encoder, Decoder, Mux, Demux, real use examples with broad explanation.
+>
+> For 7th, add definition of Timing diagram, clock, why clk is important, Synchronous, Asynchronous circuits, Sequential and Combinational circuits with real examples. Make the slides in such a way that a student can understand thyself.
+
+**Changes:**
+- **Topic 6** (27 → 54 slides) now runs Encoder → Priority encoder → Decoder → Multiplexer → Demultiplexer, after an overview of the four blocks. Each block has: a definition slide with a labelled block diagram and a worked example; a step-by-step “truth table → equations → circuit” slide (stepper or clickable truth table with an explanation per row); a real-life slide with three broad examples (keyboard, keypad, selector dial; interrupts, water-tank level, hospital call panel; memory chips, seven-segment display, instruction decoding; TV input, CPU datapath, time-division multiplexing; shared-line receiver, register write, LED matrix rows).
+- Added from the final-term lecture materials: octal-to-binary encoder and where a simple encoder fails (D3 + D6 → 111); priority-encoder condensed table and derivation of A1 = D3 + D2, A0 = D3 + D2′D1; 3-to-8 decoder; active-low NAND decoder with enable; 3-to-8 from two 2-to-4 and 4-to-16 from two 3-to-8 (diagrams); full adder from a 3-to-8 decoder; 4-to-1 MUX; 8-to-1 from two 4-to-1 + a 2-to-1; quadruple 2-to-1 MUX; the MUX function method (F = Σm(1,2,6,7)) and a 4-variable function on an 8-to-1 MUX (Σm(1,3,4,11,12,13,14,15)); 1-to-4 DEMUX gate circuit; 1-to-8 DEMUX (block, table, equations); 1-to-8 from 1-to-2 + two 1-to-4 (clickable rows) and 1-to-16; decoder-with-enable = DEMUX; a comparison table. Worked example 1 is a new MUX problem (Σm(0,2,5,7)). New interactive circuits: 4-to-2 encoder, 1-to-2 demultiplexer.
+- **Topic 7** (26 → 44 slides) now starts with combinational vs sequential circuits (definitions, block diagram, real examples, the “TV channel up” example of why memory is needed), the clock (definition, period, frequency, edges, duty cycle), why the clock matters (one moment to change, time to settle — glitch figure, maximum speed), level vs edge triggering, synchronous vs asynchronous circuits with real examples, what a timing diagram is and how to read one edge by edge, then latches (definition with a real example, SR NOR case by case, NAND SR latch, gated SR and D latch), latch vs flip-flop on the same waveform, SR, JK, T and D flip-flops. New interactive circuits: NAND SR latch, gated D latch (with waveform).
+- “Topics in this chapter” lists rebuilt with links to the right slides (several old links pointed at the wrong slide). `js/steps.js` now loads on both decks. Styles in a “teaching slides” block at the end of `css/style.css`.
+- Bengali: 496 new entries in `_tools/i18n/bn-master.json`; `js/i18n/bn/06-…js` and `07-…js` regenerated for these two decks only (CSE-203 keeps its own `lang.js`). Row-explorer number lines translated by a pattern in `js/games-bn.js`.
+- Built by `../_build/` (not published): `t06.py`, `t07.py` (content), `figs.py` (diagrams), `common.py`, `apply.py` (rebuilds a deck from an order list, starting from the untouched copy in `_build/bak/`).
+- `games.html` slide links, home-page slide counts and the portfolio’s CSE-203 topic 6/7 deep links (local `Portfolio/v14/js/data_courses.js`, not pushed) updated.
+- Checked at 1920×990 in English and Bengali: every new slide fits with all steps shown, no script errors; games on both decks still play through.
+
+---
+
+## 2026-12-02 UTC (ALU Switchboard)
+
+**Prompt:**
+> the game alu switch board is unclear? which selection line is selected and why it is not cleear
+
+**Changes:**
+- ALU Switchboard (topic 13) redesigned: S2 S1 S0 are the site’s toggle switches, labelled “Select lines”, each showing its bit; the op-code table (000 A + B … 111 Pass B) is always visible and the row the switches select lights up, with “Selected: 010 → A AND B” beside the Run ALU button.
+- A, B and the target also show their decimal values. Each run shows the output, “= target” or “≠ target”, and the working of the chosen operation (e.g. that a 4-bit add drops the carry: 0111 + 1100 = 1 0011 → 0011; a negative difference wraps around in two’s complement).
+- How to play rewritten; Bengali for the new labels and the working lines. Tested in English and Bengali, slide and game mode: no overflow, no errors.
+
+---
+
+## 2026-12-02 UTC (later)
+
+**Prompt:**
+> There are too many games. remove some quiz games. Avoid long truth table output optoin (8 output as option in two rows confuses the user). Maintain professional looks for the game buttons, enough spacing.
+
+**Changes:**
+- Removed seven quick-quiz games that repeated a topic’s hands-on game, with their slides: Gate Detective (3), K-map Hunter (4), Flip-Flop Follow (7), Sequence Spotter (8), Count On It (9), Shift It (10), System Check (13). This also removes the long answer options (8-bit output columns, 10-bit output streams, 4-bit Q sequences, K-map SOP lists). Memory Match no longer asks for the 7-bit Hamming code word (Hamming Fixer covers it). 19 games remain: 13 hands-on, Bit Switches, and quick rounds for topics 2, 5, 6, 11 and 12. `games.html`, slide counts and structured-data item counts updated.
+- Game buttons: “How to play” and “Game mode” are outline-icon buttons like the deck bar (no emoji); every game button has one size, weight and corner radius; even gaps between answer tiles, pieces and button rows, and a clear gap between the feedback panel and the Next button. Game mode uses larger rounded buttons, pill buttons only in the title bar.
+- Re-tested all 19 games in headless Chrome (slides and game mode): no errors, no overflow.
+
+---
+
+## 2026-12-02 UTC
+
+**Prompt:**
+> For games, instead of only quiz (MCQ) add different methods. Draging things to perfect places, switching, puzzles etc. Add different game types.
+>
+> For Quizes make sure repeat questions doesn't come.
+
+**Changes:**
+- A second, hands-on game for every topic, on a new “Play: …” slide before the quick-rounds slide (`js/games-hands.js`): 1 Sort It (drag cards into Analog/Digital or Combinational/Sequential bins), 2 Base Match (drag each number onto its twin in another base), 3 Gate Fixer (drag gates into empty boxes until the output column matches), 4 Group the 1s (K-map puzzle: select rectangles, cover every 1 with the minimal number of prime groups), 5 Carry Chain (switch the carry and sum bits of a ripple adder), 6 Wire the MUX (drag 0, 1, z, z′ into the data inputs), 7 Draw the Q (click to draw a D/T/JK flip-flop’s waveform), 8 Finish the State Table (drag next states into a detector’s table), 9 Count in Order (drag counter states into sequence), 10 Shift Puzzle (reach a target with the fewest shifts/rotates; par from a search), 11 Hamming Fixer (flip bits to encode or repair), 12 Program the ROM (click the OR-array fuses), 13 ALU Switchboard (flip op-code switches to hit a target).
+- Dragging uses pointer events, so it works with mouse, pen and touch; every piece can also be clicked (or Enter) and then placed. Wrong answers are marked; after two wrong checks “Show the answer” appears. Stars (out of 3) and best results are kept in this browser. All hands-on games have How to play, Game mode and key hints.
+- No repeated questions: the quick rounds now remember every question asked in the game (not only the previous one), and each hands-on round is new within a game. Question keys were made unambiguous. Tested in Node: 400 games per quick game, no repeat; the topic Quiz slides use fixed question lists, so they never repeated.
+- `games.html` now has two sections, Hands-on games and Quick rounds (26 games), each linking to its slide. Slide counters (“1 / N”) refreshed with `_tools/paginate/recount.py`.
+- Styles in a “hands-on games” block after `/* /games */`; Bengali added to `js/games-bn.js`.
+- Checked in headless Chrome (1920×990, English and Bengali): every hands-on game was played to its score screen in the slide and in game mode (real mouse drags for the drag games), no script errors, no overflow.
+
+---
+
+## 2026-12-01 15:59 UTC
+
+**Prompt:**
+> CSE-203 Digital Logic Design
+
+**Follow-up (answer to "What should I do with the CSE-203 site?"):**
+> Add games like 201/315
+
+**Changes:**
+- One game per topic, on a new **“Play: …”** slide just before each Quiz (only the Quiz and Summary slides move down by one; no outline or portfolio `#s=` link points that far): 1 Bit Switches, 2 Base Race, 3 Gate Detective, 4 K-map Hunter, 5 Adder Ace, 6 Select & Decode, 7 Flip-Flop Follow, 8 Sequence Spotter, 9 Count On It, 10 Shift It, 11 Memory Match, 12 ROM Reader, 13 System Check (`js/games-dld.js`). Bit Switches is a timed puzzle (make the number with 4 or 8 bit switches); the others are 10-round quizzes whose questions are generated every round, with an explanation after each answer and the best score kept in this browser.
+- Answers follow the slides’ conventions: Hamming p₁ p₂ d₁ p₃ d₂ d₃ d₄ (checked against the topic 11 table), ring/Johnson counters and serial data shift right into Q₃, the topic 13 ALU op codes, lock table and traffic-light timing, K-maps minimised with the site’s own `minimize()`. Every generator was run 4000 times in a test: no wrong answer equals the right one, each Boolean law was checked by truth table, and each round shows four choices (two for parity).
+- Every game has **? How to play** and **🎮 Game mode** (full screen drawn as a dark console screen: title bar, score chips, large answer tiles with coloured 1–4 badges, key hints). Keys 1–4 answer and Enter goes on; in Bit Switches 1–8 flip the switches.
+- New page **`games.html`** (Quick games) launches each game in game mode, with a link to its slide; a **🎮 Quick games** button on the home page; `games.html` added to `sitemap.xml`.
+- Styles in a “games” block at the end of `css/style.css` (after the help block). Right answers use the blue `--hi`, because `--ok` and `--bad` are both amber in the dark theme.
+- Bengali for the games in `js/games-bn.js` (loaded after `lang.js`; kept out of `js/i18n/bn` so an i18n rebuild cannot drop it). Explanations built from a round’s numbers stay in English, as on CSE-201.
+- Checked in headless Chrome at 1920×990, English and Bengali, light and dark: no script errors, nothing overflows on the slides or in game mode, every game plays to its score screen.
+
+---
+
 ## 2026-11-26 14:04 UTC
 
 **Prompt:**

@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="Groups of flip-flops that store and move data: parallel load, shift registers and register transfer. Free interactive slides, worked examples and a quiz for Topic 10 of the Digital Logic Design course.">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/img/og/10-registers.png?v=2">
 <meta name="twitter:image:alt" content="Registers – Topic 10 | Digital Logic Design Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Registers", "description": "Groups of flip-flops that store and move data: parallel load, shift registers and register transfer.", "position": 10, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Digital Logic Design", "isPartOf": {"@type": "Course", "name": "Digital Logic Design", "url": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/", "courseCode": "CSE 203"}, "numberOfItems": 16, "url": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/topics/10-registers.html", "image": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/img/og/10-registers.png", "inLanguage": "en", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Registers", "description": "Groups of flip-flops that store and move data: parallel load, shift registers and register transfer.", "position": 10, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Digital Logic Design", "isPartOf": {"@type": "Course", "name": "Digital Logic Design", "url": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/", "courseCode": "CSE 203"}, "numberOfItems": 17, "url": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/topics/10-registers.html", "image": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/img/og/10-registers.png", "inLanguage": "en", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Digital Logic Design", "item": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 10: Registers", "item": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/topics/10-registers.html"}]}</script>
 <title>Registers – Topic 10 | Digital Logic Design Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,6 +112,9 @@
 <section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. Demonstrate four right shifts.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">See the example above, or use the simulator.</div></details></div><div class="ex"><div class="qq">5. Write RTL for register transfers.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">R2 ← R1, R1 ← R1 + 1, R3 ← R1 AND R2.</div></details></div><div class="gf"><div><b>Practice in Gate Forge</b><p class="small">Chain D flip-flops into a 4-bit shift register driven by one Clock.</p></div><span class="tip-wrap"><a class="btn pri sm" href="https://gate-forge.netlify.app" target="_blank" rel="noopener noreferrer">Open Gate Forge</a><span class="tip-card"><img src="../img/gate-forge-og.png" alt="" loading="lazy"><b>Gate Forge</b><span>A free circuit simulator &mdash; place and wire gates, generate truth tables and timing diagrams, and work through 90+ guided problems.</span></span></span></div>
 </div></section>
+<section class="slide " data-title="Play: Shift Puzzle" aria-label="Play: Shift Puzzle" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Shift Puzzle</h2><div data-demo="shift-puzzle"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="10"></div><script type="application/json" class="quiz-json">[{"q": "A serial-in parallel-out register is used to", "o": ["add numbers", "convert serial data to parallel data", "store one bit only", "divide the clock"], "a": 1, "w": "Bits arrive one by one and are then read together."}, {"q": "An n-bit register uses", "o": ["n latches only", "n flip-flops", "2n flip-flops", "a counter"], "a": 1, "w": "One flip-flop per bit."}, {"q": "The statement R2 ← R1 means", "o": ["R1 gets the value of R2", "R2 gets the value of R1", "the registers swap", "R1 and R2 are ANDed"], "a": 1, "w": "Copy R1 into R2."}, {"q": "A universal shift register can", "o": ["only shift left", "hold, shift left, shift right and load in parallel", "only load in parallel", "only count"], "a": 1, "w": "It combines all the register operations."}]</script></div>
 </div></section>
@@ -121,7 +124,7 @@
 </main>
 <footer class="deck-foot">
   <button type="button" class="btn" id="prev">Previous</button>
-  <span class="counter" id="counter">1 / 18</span>
+  <span class="counter" id="counter">1 / 19</span>
   <button type="button" class="btn pri" id="next">Next</button>
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
@@ -130,6 +133,8 @@
 <script src="../js/lab.js"></script>
 <script src="../js/kmap.js"></script>
 <script src="../js/demos.js"></script>
+<script src="../js/games-dld.js"></script>
+<script src="../js/games-hands.js"></script>
 <script src="../js/reallife.js"></script>
 <script src="../js/quiz.js"></script>
 <script>window.DLD_TOPIC = {"id": 10, "prev": "09-counters.html", "next": "11-memory.html"};</script>
@@ -137,6 +142,7 @@
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-203 DLD"></script>

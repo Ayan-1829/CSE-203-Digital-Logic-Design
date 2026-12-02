@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="What a digital system is, why it uses only 0 and 1, and how simple gates grow into a computer. Free interactive slides, worked examples and a quiz for Topic 1 of the Digital Logic Design course.">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/img/og/01-introduction.png?v=2">
 <meta name="twitter:image:alt" content="Introduction to Digital Logic – Topic 1 | Digital Logic Design Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Introduction to Digital Logic", "description": "What a digital system is, why it uses only 0 and 1, and how simple gates grow into a computer.", "position": 1, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Digital Logic Design", "isPartOf": {"@type": "Course", "name": "Digital Logic Design", "url": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/", "courseCode": "CSE 203"}, "numberOfItems": 17, "url": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/topics/01-introduction.html", "image": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/img/og/01-introduction.png", "inLanguage": "en", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Introduction to Digital Logic", "description": "What a digital system is, why it uses only 0 and 1, and how simple gates grow into a computer.", "position": 1, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Digital Logic Design", "isPartOf": {"@type": "Course", "name": "Digital Logic Design", "url": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/", "courseCode": "CSE 203"}, "numberOfItems": 19, "url": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/topics/01-introduction.html", "image": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/img/og/01-introduction.png", "inLanguage": "en", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Digital Logic Design", "item": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 1: Introduction to Digital Logic", "item": "https://ayan-1829.github.io/CSE-203-Digital-Logic-Design/topics/01-introduction.html"}]}</script>
 <title>Introduction to Digital Logic – Topic 1 | Digital Logic Design Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,6 +114,12 @@
 <section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. How many bits are needed to label 100 different items?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">7 bits, because 2<sup>6</sup> = 64 is too small and 2<sup>7</sup> = 128 is enough.</div></details></div><div class="gf"><div><b>Practice in Gate Forge</b><p class="small">Place switches, gates and LEDs, then use the Truth table tester to see every input combination.</p></div><span class="tip-wrap"><a class="btn pri sm" href="https://gate-forge.netlify.app" target="_blank" rel="noopener noreferrer">Open Gate Forge</a><span class="tip-card"><img src="../img/gate-forge-og.png" alt="" loading="lazy"><b>Gate Forge</b><span>A free circuit simulator &mdash; place and wire gates, generate truth tables and timing diagrams, and work through 90+ guided problems.</span></span></span></div>
 </div></section>
+<section class="slide " data-title="Play: Sort It" aria-label="Play: Sort It" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Sort It</h2><div data-demo="bin-sort"></div>
+</div></section>
+<section class="slide " data-title="Play: Bit Switches" aria-label="Play: Bit Switches" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Bit Switches</h2><div data-demo="bit-switch"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="1"></div><script type="application/json" class="quiz-json">[{"q": "How many input combinations does a 3-input truth table have?", "o": ["3", "6", "8", "9"], "a": 2, "w": "2³ = 8."}, {"q": "Which of these is a sequential circuit?", "o": ["Half adder", "2-to-4 decoder", "D flip-flop", "4-to-1 multiplexer"], "a": 2, "w": "A flip-flop stores a bit, so its output depends on stored state."}, {"q": "A byte is", "o": ["4 bits", "8 bits", "10 bits", "16 bits"], "a": 1, "w": "A byte is 8 bits."}, {"q": "Why do digital systems tolerate noise well?", "o": ["They use higher voltages", "Signals fall in discrete ranges, so small deviations decode to the same bit", "They never use clocks", "They store data as analog charge"], "a": 1, "w": "Thresholds absorb small deviations."}]</script></div>
 </div></section>
@@ -123,7 +129,7 @@
 </main>
 <footer class="deck-foot">
   <button type="button" class="btn" id="prev">Previous</button>
-  <span class="counter" id="counter">1 / 18</span>
+  <span class="counter" id="counter">1 / 20</span>
   <button type="button" class="btn pri" id="next">Next</button>
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
@@ -132,6 +138,8 @@
 <script src="../js/lab.js"></script>
 <script src="../js/kmap.js"></script>
 <script src="../js/demos.js"></script>
+<script src="../js/games-dld.js"></script>
+<script src="../js/games-hands.js"></script>
 <script src="../js/reallife.js"></script>
 <script src="../js/quiz.js"></script>
 <script>window.DLD_TOPIC = {"id": 1, "prev": null, "next": "02-number-systems.html"};</script>
@@ -139,6 +147,7 @@
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-203 DLD"></script>

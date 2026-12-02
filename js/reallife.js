@@ -249,7 +249,7 @@ function mountPage() {
     if (!seen[id]) { const frag = document.createElement('div'); try { DEMOS[id](frag); } catch (e) { frag.append(h('p', { class: 'bad' }, 'This demo could not start: ' + e.message)); } seen[id] = Array.from(frag.children); }
     const part = +(ph.getAttribute('data-part') || 0); const node = seen[id][part]; if (node) ph.append(node);
   });
-  document.querySelectorAll('[data-circuit]').forEach((ph) => { const k = ph.getAttribute('data-circuit'); try { createLab(ph, { compact: true, locked: true, preset: k, wave: k === 'sr-latch', noTable: k === 'sr-latch' }); } catch (e) { ph.append(h('p', { class: 'bad' }, e.message)); } });
+  document.querySelectorAll('[data-circuit]').forEach((ph) => { const k = ph.getAttribute('data-circuit'); try { createLab(ph, { compact: true, locked: true, preset: k, wave: /^(sr-latch|sr-latch-nand|d-latch)$/.test(k), noTable: /^(sr-latch|sr-latch-nand|d-latch)$/.test(k) }); } catch (e) { ph.append(h('p', { class: 'bad' }, e.message)); } });
   document.querySelectorAll('[data-reallife]').forEach((ph) => realLife(ph, ph.getAttribute('data-reallife')));
   document.querySelectorAll('[data-switch-analogy]').forEach((ph) => switchAnalogy(ph));
   document.querySelectorAll('[data-switch-analogy-bufnot]').forEach((ph) => bufferNotAnalogy(ph));
