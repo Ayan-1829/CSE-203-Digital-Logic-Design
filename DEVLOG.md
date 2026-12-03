@@ -8,6 +8,29 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-03 00:26 UTC (published)
+
+**Prompts (one thread for changes shared by all the course sites):**
+> Now for all the courses I want to add new view for each. That will be like a book. …
+
+> instead of contents button on the top, add hide/show sidebar icons that hides/shows side left bar. For Book views, make the contents a bit smaller.
+
+> Remove Subheadings (Topic 1 of 13, Before we start, etc.) before the Headings for both book and slide modes. Remove horizontal lines in between topics in book mode. Take the sidebar hide button to the side bar instead of the left of the home. make the fonts in the side bar a bit larger. Add the hide/expand option at the vertical dividing line of the sidebar and contents.
+
+> Along with the previous instructions, pop-up a feedback with rating window after 15 minutes or 30 page read. Change the google sheet code accordingly. Update the interactive slide projects in the portfolio.
+
+> For the book view, add drop-down option for topics, sub-topics, Add sub-points like 1.1, 1.2 etc. For any image, take the full height (don't keep the scrolling for the figures if the figure is long)
+
+> pacman arrow keys are not working. Make sure keys are working for every games.
+>
+> Push the changes to local git and github
+
+**Changes (shared files from `GUB/_tools/book/` and `GUB/_tools/help/`):**
+- **Book view** (`css/book.css`, `js/book.js`, `js/book-data.js`, a `<!-- book -->` block on every page): every topic can be read as one long page with a left sidebar of chapters; the sidebar hides/shows from its own button or the divider line; topics and sub-topics open as drop-downs and are numbered 1.1, 1.2 …; slide sub-headings ("Topic 1 of 13", "Before we start") and the lines between topics are gone; figures are shown at full height instead of in a scrolling box.
+- **Rating pop-up** (`js/feedback.js`): after 15 minutes or 30 pages of reading, a 1–5 star rating with an optional comment is asked once, and sent to the Ratings tab of the course analytics Sheet.
+- **Game keys** (`js/gamekeys.js`, new): keys now reach the game you clicked last (or the one in full screen) even when the focus has moved to a button, so arrows/digits play the game instead of turning the slide; clicking outside a game gives the keys back to the slides.
+- `js/help-data.js`: help entries for the book view.
+
 ## 2026-12-02 14:45 UTC (published)
 
 **Prompt:** "This Thread will control all the common changes to all the courses. For now, push the changes to local git and github with the new updates. I have Another project named portfolio. All the courses links are given to that under the courses section. Update all of them with the new changes and push it to github."
