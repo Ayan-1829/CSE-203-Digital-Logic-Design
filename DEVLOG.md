@@ -8,6 +8,16 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-03 15:41 UTC (published)
+
+**Prompt:** "Don't bold chapter names on the left sidebar, bold when it's on the page. remove one extra button on the top-right of the left sidebar as another button is there at the middle. Buttons of the slide|book look more professional. make the buttons across slides like that. For the visible nave options, use only icons. Hovering over them should show the details. Make the fonts similar for contents across different slides (except explicitely stated)"
+
+**Changes (shared files from `GUB/_tools/book/`):**
+- `css/book.css`: sidebar chapter names are regular weight; only the chapter you are on is bold. The sidebar's top-right open/close button is hidden on wide screens (the one at the middle of the edge stays).
+- `js/book.js`, `css/book.css`: the top bar is two icon-only button groups in the Slides | Book style — [Slides | Book] and [Language | Full screen | Help | ☰]. Hovering (or keyboard focus) shows a label under the button, in Bengali when the page is in Bengali. Previous / Next got the same look.
+- `css/book.css`: buttons and option groups inside the slides (game and demo controls) use the same quiet style: thin border, square corners, the picked option tinted like the pressed Slides button. This site has no slides that were scaled down, so the font change below did not touch it.
+- `_tools/paginate/paginate.py` (shared tool): a slide that only just overflows is no longer scaled down (`zoom`); it gets class `fit` (tighter line spacing, same font size).
+
 ## 2026-12-03 14:56 UTC (published)
 
 **Prompt:** "For switching between slide to book and vise verca take the page to the beginig. If I switch from slide to book, it should take to that position. Also bring the full screen, language, help out of the menu. Use only Icons in small view. Push the changes"
