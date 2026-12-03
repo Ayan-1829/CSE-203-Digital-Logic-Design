@@ -8,6 +8,14 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-03 14:44 UTC (published)
+
+**Prompt:** "Make sure the feedback form is opening after a while. I have updated the sheet and cloudflare code." — then "push"
+
+**Changes:**
+- Checked the live Worker (it now answers `courseRatings: true`, and `?check=courses` answers `ok`) and the rating pop-up on all seven live course sites: it opens after 15 minutes of reading, and after 30 pages.
+- `js/feedback.js`: the pop-up now opens with the focus on the dialog instead of the first star, so a reader still pressing the arrow keys to turn slides no longer picks a 1-star rating by accident.
+
 ## 2026-12-03 00:26 UTC (published)
 
 **Prompts (one thread for changes shared by all the course sites):**
