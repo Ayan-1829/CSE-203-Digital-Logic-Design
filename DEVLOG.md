@@ -8,6 +8,14 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-03 14:56 UTC (published)
+
+**Prompt:** "For switching between slide to book and vise verca take the page to the beginig. If I switch from slide to book, it should take to that position. Also bring the full screen, language, help out of the menu. Use only Icons in small view. Push the changes"
+
+**Changes (shared files from `GUB/_tools/book/`):**
+- `js/book.js`: switching Slides → Book now opens the book at the slide you were on and stays there (the page used to jump back to the top: core.js's scroll guard undid the jump, and pictures still loading moved the page). Book → Slides opens the part you were reading.
+- `js/book.js`, `css/book.css`: Language, Full screen and Help moved out of the ☰ menu into the top bar (icon + word on wide screens, only the icon below 1180 px); the menu keeps the theme, slide list, pages and Feedback.
+
 ## 2026-12-03 14:44 UTC (published)
 
 **Prompt:** "Make sure the feedback form is opening after a while. I have updated the sheet and cloudflare code." — then "push"
