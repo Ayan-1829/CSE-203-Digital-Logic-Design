@@ -8,6 +8,25 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 18:15 UTC (published)
+
+**Prompt:** "For the Preset and Reset buttons add slides for the description of the use of these buttons."
+
+**Changes (topic 7, built from `_build/t07.py`, 68 → 72 slides):**
+- The preset/clear part now follows the SR flip-flop's interactive circuit (slides 29–33). The existing "Preset and clear: setting Q without the clock" is followed by four new slides:
+  1. **Preset and clear: pins and function table.** A D flip-flop symbol with the active-low PRE′ (top) and CLR′ (bottom) pins, and the function table of one half of a 74LS74 (preset, clear, not allowed, Q = D at ↑, hold). Bullets cover what the bubble/prime means, that the pins override both the clock and D, and where to try the PRE′/CLR′ buttons.
+  2. **Preset and clear in a timing diagram, step by step.** CLK, D, PRE′, CLR′ and Q over eight clock cycles:
+     - normal Q = D at ↑;
+     - PRE′ = 0 between edges sets Q at once;
+     - CLR′ = 0 clears Q at once and the two edges inside are ignored although D = 1;
+     - after release the next edge works normally.
+     The Q waveform is computed in the builder and checked with asserts.
+  3. **Where preset and clear are used.** A power-on reset circuit (R to +5 V, C to ground) and a reset button across C drive one RESET′ line. It goes to PRE′ of FF0 and CLR′ of FF1–FF3, so a ring counter always starts at 1000. Uses listed: power-on reset, reset button (like a stopwatch), a non-zero start value, clearing a counter or register, a safe state after an error.
+  4. **Asynchronous and synchronous reset.** A synchronous clear (AND gate in front of D, so the flip-flop sees D · RST′), a comparison table (when it acts, whether it needs the clock, what it overrides, typical use), and rules: keep PRE′/CLR′ at 1, never both 0, keep the lines clean and release them away from a clock edge (recovery time).
+- Outline: new entry "Preset and clear: pins, timing, uses, async vs. sync reset".
+- Block-diagram boxes now use the page's sheet colour instead of fixed white, so their labels and the clock triangle stay readable in dark mode.
+- Bengali for all new text. Text inside the drawings is kept to symbols and part names, since SVG text is not translated. No overflow in English or Bengali.
+
 ## 2026-12-07 17:30 UTC (published)
 
 **Prompt:** "Take the writing to the right side. beside the message show a question mark button to see more why that is not possible."
