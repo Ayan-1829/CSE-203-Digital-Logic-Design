@@ -8,6 +8,18 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 15:55 UTC (published)
+
+**Prompt:** "for 57, 58 keep 3 and 3 distribution tables"
+
+**Changes (topic 7, `_build/t07.py`):**
+- The two truth-table slides now have three tables each:
+  - **Truth tables (1 of 2): SR latches and D flip-flop** has the SR latch (NOR), the SR latch (NAND) and the D flip-flop.
+  - **Truth tables (2 of 2): JK and T flip-flops, excitation table** has the JK flip-flop (moved from slide 57), the T flip-flop and the excitation table.
+- The JK, T and excitation tables are generated from the same checked characteristic equations as the rest of the chapter. Their values are unchanged.
+- Fixed a leftover on the "Flip-flops" overview slide: it still said the block diagrams show preset and clear. It now lists the actual path: block diagram, circuit and truth table, characteristic equation step by step, operation, interactive circuit, with preset and clear after the SR flip-flop.
+- Bengali added for the new titles and the corrected overview line.
+
 ## 2026-12-07 09:40 UTC (published)
 
 **Prompt:** "For the JK, T flip-flops the output to J/K inputs lines should be taken from the outside (see geekforgeeks)."
