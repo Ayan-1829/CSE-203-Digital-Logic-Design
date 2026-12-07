@@ -8,6 +8,14 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 17:00 UTC (published)
+
+**Prompt:** "Make sure the pop-up message/warning don't cover any button"
+
+**Changes (topic 7 "Circuit explorer", `_build/t07.py` `ff_any`):**
+- The red warning in the live drawings ("not allowed: Q = Q′" or "unpredictable: Q settled at random", and their Bengali versions) now has its own row at the bottom of the drawing, below every switch and button. Before, it shared a line with the CLK ↑ button, and the longer messages could run into it.
+- Checked all 40 explorer variants, on the slide and in zoom mode, with each of the four message texts. The message overlaps no input switch, CLK button, PRE/CLR switch, LED, zoom icon or zoom-bar button, and stays inside the drawing.
+
 ## 2026-12-07 16:40 UTC (published)
 
 **Prompt:** "For the 59th slide can you add A, B switch to the figures given and corresponding Q, Q' to the right side of the figure. Instead of only label J/K, S/R, use buttons and LED at output. Keep the figure shapes same. Keep the buttons in zoom mode too"
