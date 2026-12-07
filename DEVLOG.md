@@ -8,6 +8,17 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 08:03 UTC (published)
+
+**Prompt:** "For every figures of the slides chapters, add zoom option like the CSE-315, so that any photo can be opened and zoom in/out according to necessary."
+
+**Changes:**
+- CSE-315 has no figure zoom. The zoom viewer lives in the CSE-320, CSE-308 and Design Project III sites, so that one (FIGZOOM) was ported here: `js/core.js` and `css/style.css`, between `zoom:begin` and `zoom:end`.
+- Every figure on the topic slides (all 67 `.fig` drawings) gets a small magnifier button in its top-right corner. So do the gate-symbol row in topic 3 and each drawing in the switch-analogy panels. Clicking it opens the figure full screen with − / + / Fit / ✕, a zoom percentage, Ctrl/⌘ + mouse wheel, double-click to zoom, drag to pan and two-finger pinch on phones. The keys + − 0 and Esc also work. A click on the dark area closes it, and slide shortcuts are paused while it is open.
+- SVG figures are redrawn at the new size, so they stay sharp. A step-by-step figure opens showing the steps reached so far. The caption is the figure's own description (or its panel heading), and "Fit" reads "মানানসই" when the page is in Bengali.
+- Live demos and the interactive lab circuits have no zoom button: a zoomed copy of them could not be clicked.
+- Slide layout is unchanged: the button floats over the figure's corner. The full-page fit check gives the same results as before.
+
 ## 2026-12-07 06:40 UTC (published)
 
 **Prompt:** "Add also block diagrams, reset buttons with the ffs."
