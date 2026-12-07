@@ -8,6 +8,23 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 05:51 UTC (published)
+
+**Prompt:** "There are problems in the truth table of the CSE-203 7th chapter. Quickly solve and update git. Show the difference of truth table for NAND vs NOR implemented latch(0 trigger in case of NAND, 1 triggered in case of NOR). But it case of Flip-flops (clocked) both becomes 1 triggered. Show the comparisons and update"
+
+**Follow-up prompt:** "Maintain the sequence. Like After SR ff, The JK comes as a solution as 1 1 causes problem. Then bring D, then T. Show circuit diagram for each one."
+
+**Changes (topic 7, built from `_build/t07.py`, 46 → 52 slides):**
+- Truth tables checked against a gate-level simulation in the builder. The NAND latch table was wrong ("1, Q′ = 1" in the Q column). It now shows S′ R′ = 0 0 → Q = Q′ = 1 (not allowed).
+- New slide "NOR latch vs NAND latch: 1-triggered vs 0-triggered": the two truth tables side by side (NOR acts on 1, rest 0 0, 1 1 → Q = Q′ = 0; NAND acts on 0, rest 1 1, 0 0 → Q = Q′ = 1).
+- New slide "Clocked SR latch: both versions become 1-triggered": diagrams of a NOR latch with AND steering gates and a NAND latch with NAND steering gates, one shared table, and why the extra inversion makes the NAND version act on 1.
+- New slide "Which level triggers each circuit?": a comparison table of the NOR latch, NAND latch, clocked SR latch, SR flip-flop and JK/D/T flip-flops.
+- The SR flip-flop slide now says the inner NAND latch is 0-triggered and the NAND steering gates make the flip-flop act on S = 1 and R = 1. The "Truth tables (1 of 2)" slide shows both SR latches with their trigger level.
+- The flip-flops now come in the order SR → JK (fixes the S = R = 1 problem: 1 1 toggles) → D (one input, stores a bit) → T (JK with J = K, used for counting). The overview table gains a "Why it comes next" column. The old "T and D flip-flops" slide is split into "D flip-flop" and "T flip-flop".
+- New gate-level circuit-diagram slides for SR, JK, D and T. Each shows an edge detector, NAND steering gates and a NAND latch; JK and T also show the Q/Q′ feedback wires (blue). Their behaviour is checked against each flip-flop's characteristic equation in the builder.
+- New interactive slide "Circuit: T flip-flop" (`js/lab.js` preset `t-ff`). The divide-by-2 circuit now follows the T flip-flop.
+- Bengali for every new slide (`js/i18n/bn/07-latches-and-flip-flops.js`), and the book view was regenerated (`js/book-data.js`).
+
 ## 2026-12-03 15:41 UTC (published)
 
 **Prompt:** "Don't bold chapter names on the left sidebar, bold when it's on the page. remove one extra button on the top-right of the left sidebar as another button is there at the middle. Buttons of the slide|book look more professional. make the buttons across slides like that. For the visible nave options, use only icons. Hovering over them should show the details. Make the fonts similar for contents across different slides (except explicitely stated)"

@@ -74,6 +74,8 @@ const PRESETS = {
     [['d', 0, 'f', 0], ['k', 0, 'f', 1], ['f', 0, 'q', 0], ['f', 1, 'qb', 0]])],
   'jk-ff': ['JK flip-flop', () => NL([['j', 'SWITCH', 30, 30, 'J'], ['k', 'CLOCK', 30, 100, 'CLK'], ['kk', 'SWITCH', 30, 170, 'K'], ['f', 'JKFF', 180, 60], ['q', 'LED', 320, 66, 'Q'], ['qb', 'LED', 320, 116, "Q'"]],
     [['j', 0, 'f', 0], ['k', 0, 'f', 1], ['kk', 0, 'f', 2], ['f', 0, 'q', 0], ['f', 1, 'qb', 0]])],
+  't-ff': ['T flip-flop', () => NL([['t', 'SWITCH', 30, 30, 'T', 1], ['k', 'CLOCK', 30, 100, 'CLK'], ['f', 'TFF', 180, 50], ['q', 'LED', 320, 30, 'Q'], ['qb', 'LED', 320, 110, "Q'"]],
+    [['t', 0, 'f', 0], ['k', 0, 'f', 1], ['f', 0, 'q', 0], ['f', 1, 'qb', 0]])],
   'div2': ['Divide-by-2 (D flip-flop, Q\u2032 to D)', () => NL([['k', 'CLOCK', 30, 90, 'CLK'], ['f', 'DFF', 180, 60], ['q', 'LED', 320, 64, 'Q']], [['k', 0, 'f', 1], ['f', 1, 'f', 0], ['f', 0, 'q', 0]])],
   'ripple-3': ['3-bit ripple counter (T flip-flops)', () => NL([['one', 'SWITCH', 30, 20, '1', 1], ['k', 'CLOCK', 30, 120, 'CLK'],
     ['f0', 'TFF', 160, 60], ['f1', 'TFF', 330, 60], ['f2', 'TFF', 500, 60], ['l0', 'LED', 236, 6, 'Q0'], ['l1', 'LED', 406, 6, 'Q1'], ['l2', 'LED', 576, 6, 'Q2']],
@@ -120,7 +122,7 @@ PRESETS['sr-latch-nand'] = ['SR latch from two NAND gates (active-low inputs)', 
 PRESETS['d-latch'] = ['Gated D latch', () => NL([['d', 'SWITCH', 30, 10, 'D'], ['e', 'SWITCH', 30, 100, 'EN'], ['nd', 'NOT', 120, 160],
   ['as', 'AND', 230, 10], ['ar', 'AND', 230, 140], ['n1', 'NOR', 380, 130], ['n2', 'NOR', 380, 20], ['q', 'LED', 520, 134, 'Q'], ['qb', 'LED', 520, 24, 'Q′']],
   [['d', 0, 'as', 0], ['e', 0, 'as', 1], ['d', 0, 'nd', 0], ['nd', 0, 'ar', 1], ['e', 0, 'ar', 0], ['ar', 0, 'n1', 0], ['n2', 0, 'n1', 1], ['as', 0, 'n2', 0], ['n1', 0, 'n2', 1], ['n1', 0, 'q', 0], ['n2', 0, 'qb', 0]])];
-const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'd-ff', 'jk-ff', 'div2', 'ripple-3', 'sync-3', 'shift-4'];
+const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'd-ff', 'jk-ff', 't-ff', 'div2', 'ripple-3', 'sync-3', 'shift-4'];
 const presetNetlist = (k) => PRESETS[k][1]();
 
 /* ---------- expression -> netlist ---------- */
