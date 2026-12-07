@@ -1487,3 +1487,14 @@ html.fz-lock,html.fz-lock body{overflow:hidden}
 @media (max-width:640px){.fz-cap{display:none}.fz-bar{justify-content:flex-end;padding:8px}.fz-stage{padding:12px}.fz-btn{width:32px;height:32px}}
 @media print{.fz-btn,.fz-ov{display:none!important}}
 /* zoom:end */
+
+/* ---- figure switcher (js/steps.js, [data-fsel]) and the four-circuit comparison ---- */
+.fsel-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0 0 12px}
+.fsel-g{display:inline-flex;align-items:center;gap:8px}
+.fsel-l{font:600 var(--fs-sm) var(--f-ui);color:var(--ink-2)}
+.fsel-c{display:inline-flex;align-items:center;gap:6px;font:600 var(--fs-sm) var(--f-ui);color:var(--ink);cursor:pointer}
+.fsel-c input{width:18px;height:18px;accent-color:var(--ac);margin:0}
+.fsel [data-fig][hidden],.fsel [data-fignone][hidden]{display:none!important}
+.impl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.impl4 .fig{margin:4px 0 0;padding:8px}
+@media (max-width:900px){.impl4{grid-template-columns:repeat(2,minmax(0,1fr))}}

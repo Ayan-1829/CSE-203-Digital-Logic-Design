@@ -8,6 +8,30 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 09:22 UTC (published)
+
+**Prompt:** "For Chapter 7, slide 13, use example of A and B with several gates (AND, OR, etc) instead of D flip-flop. Add selection option. Remove slide 15. In slide 16, add a truth table for Q (present and next- Qn, Qn+1. Show all 8 rows for S, R, Qn Qn+1). The concept of the D latch at slide 21 should come in the concept D flip-flop (later). In slide 23, add 4 implementations of the latches and flip-flops (NOR, NAND) to compare. Remove JK, D, T rows. The slide 24,25,26 should be taken to the D-ff part (after SR). The preset and reset buttons should be skipped for the block diagram as the circuits don't show. For a summary diagram add several buttons to see related figure. For example(Add buttons for NOR, NAND. Add check marks for clk, preset, reset. SR, JK, D, T buttons). selecting them will change the cicuit diagrams). You can add that at the demo simulator slide 53. Highlight equations near the circuit diagrams, and truth tables. Derive equations from the truth tables step by step. For slide 46. explain more about the excitation table."
+
+**Answer to the follow-up question:** "24, 25 to D part; keep 26 (Recommended)"
+
+**Changes (topic 7, built from `_build/t07.py`, 61 → 68 slides; slide numbers below are the old ones):**
+- **Slide 13** "Reading a timing diagram, step by step" now uses two inputs A and B (8 time slots) and a gate selector: AND, OR, NAND, NOR, XOR, XNOR. Picking a gate redraws Y in the waveform and in the A/B/Y table. The 4 steps explain how to read each slot.
+- **Slide 15** "Timing (cont.)" removed.
+- **Slide 16** "Latch: the simplest memory" has the full 8-row table S, R, Qn → Qn+1 (hold / reset / set / X not allowed), with the equation Qn+1 = S + R′·Qn (S·R = 0) highlighted below it.
+- **Slide 21** split. "Gated SR latch" keeps the gated SR latch (EN, S, R → Qn+1 table and the equation Qn+1 = EN′·Qn + EN·(S + R′·Qn)). The D latch is now a new slide, "D latch: one input, no forbidden case", at the start of the D flip-flop part.
+- **Slide 23** "Which level triggers each circuit?" shows four drawings side by side: SR latch NOR, SR latch NAND, SR flip-flop NOR + AND, SR flip-flop NAND + NAND. The table has only these 4 rows (the JK, D and T rows are gone).
+- **Slides 24 and 25** ("Circuit: gated D latch", "Latch vs flip-flop") moved into the D part, after the new D latch slide and before the D flip-flop block diagram. **Slide 26** "Flip-flops" stays before SR.
+- **Block diagrams** no longer show PRE′/CLR′, because the circuit drawings next to them don't have those inputs. Preset and clear now have their own slide after the SR operation slide: "Preset and clear: setting Q without the clock". It has the NAND circuit with PRE′/CLR′ wired into the latch gates, an explanation and the PRE′/CLR′ table.
+- **Highlighted equations**: every block-diagram slide and every circuit/truth-table slide has its characteristic equation in a highlighted box.
+- **Derivations**: new step-by-step slides "SR / JK / D / T flip-flop: characteristic equation, step by step". Each one goes from the characteristic table (Q(t+1) = 1 rows marked) to a K-map with the groups lit up one at a time, then to the equation.
+- **Slide 46** "Characteristic and excitation tables" now explains what each table is for: analysis vs design, how to read a row, what X means, and the shortcuts D = Q(t+1), T = Q(t) ⊕ Q(t+1). It is followed by a new stepper, "Excitation table, step by step", which builds the JK excitation table row by row from the JK characteristic table (0→0, 0→1, 1→0, 1→1).
+- **Circuit explorer** (new slide just before the demo simulator, old slide 53). It has Type buttons SR / JK / D / T, Gates buttons NOR / NAND, and check boxes for Clock, Preset and Clear (reset). The gate-level drawing redraws for each choice, with notes and the highlighted equation. Without the clock it shows the SR latch. JK, D and T ask you to tick Clock.
+  - NAND version: NAND steering gates, active-low PRE′/CLR′.
+  - NOR version: AND steering gates, active-high PRE/CLR.
+- Every drawing (all NOR/NAND, clocked/unclocked, preset/clear combinations) is checked in the builder against a gate-level model of the same circuit. The checks cover the characteristic equation of each flip-flop, preset and clear, and the forbidden SR input.
+- New shared code: a small figure switcher in `js/steps.js` (`data-fsel` buttons/check boxes choose which `data-fig` is shown), with its styles in `css/style.css`.
+- Bengali translations for all new text. No slide overflows in English or Bengali at 1920×990.
+
 ## 2026-12-07 08:03 UTC (published)
 
 **Prompt:** "For every figures of the slides chapters, add zoom option like the CSE-315, so that any photo can be opened and zoom in/out according to necessary."

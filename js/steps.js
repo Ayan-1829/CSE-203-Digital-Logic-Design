@@ -78,3 +78,30 @@
   document.querySelectorAll('[data-steps]').forEach(mountSteps);
   document.querySelectorAll('[data-rows]').forEach(mountRows);
 })();
+
+/* ---------- figure switcher: [data-fsel="k1 k2 …"] holds buttons [data-k][data-v] (one value per key) and
+   check boxes input[data-k]; the child [data-fig="v1-v2-…"] that matches the current choices is shown.
+   [data-fignone] is shown when no figure matches (e.g. a JK flip-flop with the clock unticked). ---------- */
+(function () {
+  function init(box) {
+    if (box.dataset.fselOn) return; box.dataset.fselOn = '1';
+    const keys = box.dataset.fsel.split(/\s+/), st = {};
+    keys.forEach((k) => {
+      const c = box.querySelector(`input[data-k="${k}"]`);
+      if (c) st[k] = c.checked ? '1' : '0';
+      else { const b = box.querySelector(`button[data-k="${k}"].on`) || box.querySelector(`button[data-k="${k}"]`); st[k] = b ? b.dataset.v : ''; }
+    });
+    function show() {
+      const key = keys.map((k) => st[k]).join('-');
+      let hit = false;
+      box.querySelectorAll(':scope > [data-fig]').forEach((f) => { const m = f.dataset.fig === key; f.hidden = !m; hit = hit || m; });
+      const none = box.querySelector(':scope > [data-fignone]'); if (none) none.hidden = hit;
+      box.querySelectorAll('button[data-k]').forEach((b) => { const on = st[b.dataset.k] === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    }
+    box.addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (!b || !box.contains(b)) return; st[b.dataset.k] = b.dataset.v; show(); });
+    box.addEventListener('change', (e) => { const c = e.target.closest('input[data-k]'); if (!c) return; st[c.dataset.k] = c.checked ? '1' : '0'; show(); });
+    show();
+  }
+  const all = () => document.querySelectorAll('[data-fsel]').forEach(init);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+})();
