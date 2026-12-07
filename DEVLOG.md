@@ -8,6 +8,20 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 06:40 UTC (published)
+
+**Prompt:** "Add also block diagrams, reset buttons with the ffs."
+
+**Follow-up prompt:** "https://www.geeksforgeeks.org/digital-logic/flip-flop-types-their-conversion-and-applications/ follow the sequence of this website. the explanation is good here"
+
+**Changes (topic 7, built from `_build/t07.py`, 52 → 61 slides):**
+- The flip-flop part follows the article's sequence. For each of SR → JK → D → T: **1** block diagram, **2** circuit diagram and truth table, **3** operation (with the characteristic equation), then an interactive circuit. JK also gets a "Race-around condition" slide (with a timing sketch) before the existing master-slave slide.
+- New block diagrams (graphic symbols) for all four flip-flops, with the edge-trigger triangle and the active-low PRE′ (preset) and CLR′ (clear) inputs. Each comes with a PRE′/CLR′ table: 1 1 normal, 0 1 preset, 1 0 clear, 0 0 not allowed.
+- New slides after the excitation table: "Flip-flop conversion: the four steps", "Conversion: SR to JK flip-flop" (truth table, K-maps for S and R, S = J·Q′, R = K·Q, logic diagram) and "Conversion: SR to D flip-flop, and other conversions" (also T from JK, D from JK, T from SR, T from D, JK from D). Then "Applications of flip-flops". The SR → JK equations are checked in the builder.
+- The flip-flop overview now explains the 1-2-3 path and calls a flip-flop a bistable 1-bit memory.
+- `js/lab.js`: new SR flip-flop part; flip-flop parts with PRE′/CLR′ pins (types ending in `A`); a new push-button part (output 1, a short 0 pulse when pressed). The SR, JK, D and T interactive slides now have **PRE′ and CLR′ buttons** that set or clear Q at once, without the clock. S = R = 1 at an edge gives a random next state and a warning. The Q′ lamp is left out of the timing diagram so the slide fits. The lab palette also lists the new parts.
+- Bengali for every new slide (`js/i18n/bn/07-latches-and-flip-flops.js`), and the book view was regenerated.
+
 ## 2026-12-07 05:51 UTC (published)
 
 **Prompt:** "There are problems in the truth table of the CSE-203 7th chapter. Quickly solve and update git. Show the difference of truth table for NAND vs NOR implemented latch(0 trigger in case of NAND, 1 triggered in case of NOR). But it case of Flip-flops (clocked) both becomes 1 triggered. Show the comparisons and update"

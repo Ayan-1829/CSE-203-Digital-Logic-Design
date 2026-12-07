@@ -1,37 +1,55 @@
 /* ===================== lab.js : circuit simulator ===================== */
-const FF_TYPES = ['DFF', 'JKFF', 'TFF'];
+/* flip-flops; a trailing 'A' adds the asynchronous active-low inputs PRE′ (top) and CLR′ (bottom) */
+const FF_TYPES = ['DFF', 'JKFF', 'TFF', 'SRFF', 'DFFA', 'JKFFA', 'TFFA', 'SRFFA'];
 const isFF = (t) => FF_TYPES.includes(t);
+const ffBase = (t) => t.replace(/A$/, '');
+const hasAsync = (t) => isFF(t) && /A$/.test(t);
+const FF_NAME = { DFF: 'D flip-flop', JKFF: 'JK flip-flop', TFF: 'T flip-flop', SRFF: 'SR flip-flop' };
 const isGate = (t) => GATE_W[t] !== undefined;
-const CLK_PIN = { DFF: 1, TFF: 1, JKFF: 1 };
+const CLK_PIN = { DFF: 1, TFF: 1, JKFF: 1, SRFF: 1, DFFA: 1, TFFA: 1, JKFFA: 1, SRFFA: 1 };
 const PD_CACHE = {};
 function pinDefs(type) {
   if (PD_CACHE[type]) return PD_CACHE[type];
   let d;
   if (isGate(type)) d = { ins: gateInputsY(type).map((y) => ({ x: 0, y })), outs: [{ x: GATE_W[type], y: 20 }], w: GATE_W[type], h: 40 };
+  else if (hasAsync(type)) {
+    const b = pinDefs(ffBase(type)), two = b.ins.length === 3, W = 96, H = 96;
+    const ins = (two ? [24, 48, 72] : [28, 68]).map((y, i) => ({ x: 0, y, n: b.ins[i].n }));
+    d = { ins: ins.concat([{ x: W / 2, y: -10, n: 'PRE' }, { x: W / 2, y: H + 10, n: 'CLR' }]), outs: [{ x: W, y: two ? 24 : 28, n: 'Q' }, { x: W, y: two ? 72 : 68, n: "Q'" }], w: W, h: H };
+  }
   else switch (type) {
-    case 'SWITCH': case 'CLOCK': d = { ins: [], outs: [{ x: 48, y: 16 }], w: 48, h: 32 }; break;
+    case 'SWITCH': case 'CLOCK': case 'BUTTON': d = { ins: [], outs: [{ x: 48, y: 16 }], w: 48, h: 32 }; break;
     case 'LED': d = { ins: [{ x: 0, y: 16 }], outs: [], w: 44, h: 32 }; break;
     case 'PROBE': d = { ins: [{ x: 0, y: 14 }], outs: [], w: 44, h: 28 }; break;
     case 'DFF': d = { ins: [{ x: 0, y: 15, n: 'D' }, { x: 0, y: 45, n: 'CLK' }], outs: [{ x: 64, y: 15, n: 'Q' }, { x: 64, y: 45, n: "Q'" }], w: 64, h: 60 }; break;
     case 'TFF': d = { ins: [{ x: 0, y: 15, n: 'T' }, { x: 0, y: 45, n: 'CLK' }], outs: [{ x: 64, y: 15, n: 'Q' }, { x: 64, y: 45, n: "Q'" }], w: 64, h: 60 }; break;
+    case 'SRFF': d = { ins: [{ x: 0, y: 12, n: 'S' }, { x: 0, y: 33, n: 'CLK' }, { x: 0, y: 54, n: 'R' }], outs: [{ x: 64, y: 12, n: 'Q' }, { x: 64, y: 54, n: "Q'" }], w: 64, h: 66 }; break;
     case 'JKFF': d = { ins: [{ x: 0, y: 12, n: 'J' }, { x: 0, y: 33, n: 'CLK' }, { x: 0, y: 54, n: 'K' }], outs: [{ x: 64, y: 12, n: 'Q' }, { x: 64, y: 54, n: "Q'" }], w: 64, h: 66 }; break;
     default: d = { ins: [], outs: [], w: 40, h: 40 };
   }
   PD_CACHE[type] = d; return d;
 }
 const PAL = [
-  ['Inputs', [['SWITCH', 'Switch'], ['CLOCK', 'Clock']]],
+  ['Inputs', [['SWITCH', 'Switch'], ['CLOCK', 'Clock'], ['BUTTON', 'Push button']]],
   ['Outputs', [['LED', 'LED'], ['PROBE', 'Probe']]],
   ['Gates', [['AND', 'AND'], ['OR', 'OR'], ['NOT', 'NOT'], ['NAND', 'NAND'], ['NOR', 'NOR'], ['XOR', 'XOR'], ['XNOR', 'XNOR'], ['BUF', 'Buffer']]],
-  ['Storage', [['DFF', 'D flip-flop'], ['JKFF', 'JK flip-flop'], ['TFF', 'T flip-flop']]]
+  ['Storage', [['SRFF', 'SR flip-flop'], ['JKFF', 'JK flip-flop'], ['DFF', 'D flip-flop'], ['TFF', 'T flip-flop'], ['JKFFA', 'JK with PRE′/CLR′'], ['DFFA', 'D with PRE′/CLR′']]]
 ];
 
 /* ---------- preset netlists ---------- */
 function NL(list, wires) {
   return {
-    comps: list.map(([id, type, x, y, label, v]) => ({ id, type, x, y, label: label || '', v: v || 0, q: 0 })),
+    comps: list.map(([id, type, x, y, label, v, extra]) => Object.assign({ id, type, x, y, label: label || '', v: v || 0, q: 0 }, extra || {})),
     wires: wires.map(([fc, fp, tc, tp]) => ({ fc, fp, tc, tp }))
   };
+}
+/* a flip-flop with its inputs on switches, a clock, Q/Q′ lamps and PRE′/CLR′ push buttons (active-low) */
+function ffAsync(type, a, b, aOn) {
+  const two = !!b, list = [['f', type, 230, 50], ['pre', 'BUTTON', 140, 0, 'PRE′'], ['clr', 'BUTTON', 140, 166, 'CLR′'],
+    ['a', 'SWITCH', 30, two ? 18 : 40, a, aOn || 0], ['k', 'CLOCK', 30, two ? 84 : 112, 'CLK'], ['q', 'LED', 400, two ? 58 : 62, 'Q'], ['qb', 'LED', 400, two ? 106 : 102, "Q'", 0, { nt: 1 }]];
+  const n = two ? 3 : 2, wires = [['a', 0, 'f', 0], ['k', 0, 'f', 1], ['pre', 0, 'f', n], ['clr', 0, 'f', n + 1], ['f', 0, 'q', 0], ['f', 1, 'qb', 0]];
+  if (two) { list.push(['b', 'SWITCH', 30, 150, b]); wires.push(['b', 0, 'f', 2]); }
+  return NL(list, wires);
 }
 const PRESETS = {
   'not-nand': ['NOT from one NAND', () => NL([['a', 'SWITCH', 30, 50, 'A'], ['g', 'NAND', 170, 50], ['y', 'LED', 300, 54, 'Y']], [['a', 0, 'g', 0], ['a', 0, 'g', 1], ['g', 0, 'y', 0]])],
@@ -70,12 +88,10 @@ const PRESETS = {
       ['a', 0, 'e', 0], ['b', 0, 'e', 1], ['g', 0, 'lg', 0], ['e', 0, 'le', 0], ['l', 0, 'll', 0]])],
   'sr-latch': ['SR latch from two NOR gates', () => NL([['r', 'SWITCH', 30, 30, 'R'], ['s', 'SWITCH', 30, 170, 'S'], ['n1', 'NOR', 200, 40], ['n2', 'NOR', 200, 150], ['q', 'LED', 340, 44, 'Q'], ['qb', 'LED', 340, 154, "Q'"]],
     [['r', 0, 'n1', 0], ['s', 0, 'n2', 0], ['n2', 0, 'n1', 1], ['n1', 0, 'n2', 1], ['n1', 0, 'q', 0], ['n2', 0, 'qb', 0]])],
-  'd-ff': ['D flip-flop', () => NL([['d', 'SWITCH', 30, 40, 'D'], ['k', 'CLOCK', 30, 130, 'CLK'], ['f', 'DFF', 180, 50], ['q', 'LED', 310, 54, 'Q'], ['qb', 'LED', 310, 94, "Q'"]],
-    [['d', 0, 'f', 0], ['k', 0, 'f', 1], ['f', 0, 'q', 0], ['f', 1, 'qb', 0]])],
-  'jk-ff': ['JK flip-flop', () => NL([['j', 'SWITCH', 30, 30, 'J'], ['k', 'CLOCK', 30, 100, 'CLK'], ['kk', 'SWITCH', 30, 170, 'K'], ['f', 'JKFF', 180, 60], ['q', 'LED', 320, 66, 'Q'], ['qb', 'LED', 320, 116, "Q'"]],
-    [['j', 0, 'f', 0], ['k', 0, 'f', 1], ['kk', 0, 'f', 2], ['f', 0, 'q', 0], ['f', 1, 'qb', 0]])],
-  't-ff': ['T flip-flop', () => NL([['t', 'SWITCH', 30, 30, 'T', 1], ['k', 'CLOCK', 30, 100, 'CLK'], ['f', 'TFF', 180, 50], ['q', 'LED', 320, 30, 'Q'], ['qb', 'LED', 320, 110, "Q'"]],
-    [['t', 0, 'f', 0], ['k', 0, 'f', 1], ['f', 0, 'q', 0], ['f', 1, 'qb', 0]])],
+  'sr-ff': ['SR flip-flop with preset and clear', () => ffAsync('SRFFA', 'S', 'R')],
+  'jk-ff': ['JK flip-flop with preset and clear', () => ffAsync('JKFFA', 'J', 'K')],
+  'd-ff': ['D flip-flop with preset and clear', () => ffAsync('DFFA', 'D')],
+  't-ff': ['T flip-flop with preset and clear', () => ffAsync('TFFA', 'T', null, 1)],
   'div2': ['Divide-by-2 (D flip-flop, Q\u2032 to D)', () => NL([['k', 'CLOCK', 30, 90, 'CLK'], ['f', 'DFF', 180, 60], ['q', 'LED', 320, 64, 'Q']], [['k', 0, 'f', 1], ['f', 1, 'f', 0], ['f', 0, 'q', 0]])],
   'ripple-3': ['3-bit ripple counter (T flip-flops)', () => NL([['one', 'SWITCH', 30, 20, '1', 1], ['k', 'CLOCK', 30, 120, 'CLK'],
     ['f0', 'TFF', 160, 60], ['f1', 'TFF', 330, 60], ['f2', 'TFF', 500, 60], ['l0', 'LED', 236, 6, 'Q0'], ['l1', 'LED', 406, 6, 'Q1'], ['l2', 'LED', 576, 6, 'Q2']],
@@ -122,7 +138,7 @@ PRESETS['sr-latch-nand'] = ['SR latch from two NAND gates (active-low inputs)', 
 PRESETS['d-latch'] = ['Gated D latch', () => NL([['d', 'SWITCH', 30, 10, 'D'], ['e', 'SWITCH', 30, 100, 'EN'], ['nd', 'NOT', 120, 160],
   ['as', 'AND', 230, 10], ['ar', 'AND', 230, 140], ['n1', 'NOR', 380, 130], ['n2', 'NOR', 380, 20], ['q', 'LED', 520, 134, 'Q'], ['qb', 'LED', 520, 24, 'Q′']],
   [['d', 0, 'as', 0], ['e', 0, 'as', 1], ['d', 0, 'nd', 0], ['nd', 0, 'ar', 1], ['e', 0, 'ar', 0], ['ar', 0, 'n1', 0], ['n2', 0, 'n1', 1], ['as', 0, 'n2', 0], ['n1', 0, 'n2', 1], ['n1', 0, 'q', 0], ['n2', 0, 'qb', 0]])];
-const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'd-ff', 'jk-ff', 't-ff', 'div2', 'ripple-3', 'sync-3', 'shift-4'];
+const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'sr-ff', 'jk-ff', 'd-ff', 't-ff', 'div2', 'ripple-3', 'sync-3', 'shift-4'];
 const presetNetlist = (k) => PRESETS[k][1]();
 
 /* ---------- expression -> netlist ---------- */
@@ -193,24 +209,32 @@ function createLab(root, opts) {
     wires.forEach((w) => { wIn[w.tc + '|' + w.tp] = w; });
   }
   const iv = (c, i) => { const w = wIn[c.id + '|' + i]; if (!w) return 0; const s = byId[w.fc]; return s ? (s.out[w.fp] ? 1 : 0) : 0; };
-  const mkComp = (o) => Object.assign({ v: 0, q: 0, label: '', prevClk: 0, out: isFF(o.type) ? [0, 1] : [0] }, o);
+  const ivd = (c, i, def) => (wIn[c.id + '|' + i] ? iv(c, i) : def);   // an unconnected PRE′/CLR′ is inactive (1)
+  const mkComp = (o) => Object.assign({ v: 0, q: 0, label: '', prevClk: 0, out: isFF(o.type) ? [0, 1] : o.type === 'BUTTON' ? [1] : [0] }, o);
 
   function settle(initial) {
     for (let it = 0; it < 90; it++) {
       let ch = false;
       for (const c of comps) {
         if (c.type === 'SWITCH' || c.type === 'CLOCK') { const o = c.v ? 1 : 0; if (c.out[0] !== o) { c.out[0] = o; ch = true; } }
+        else if (c.type === 'BUTTON') { const o = c.v ? 0 : 1; if (c.out[0] !== o) { c.out[0] = o; ch = true; } }
         else if (isGate(c.type)) { const o = gateEval(c.type, [iv(c, 0), iv(c, 1)]); if (c.out[0] !== o) { c.out[0] = o; ch = true; } }
       }
       const upd = [];
       for (const c of comps) {
         if (!isFF(c.type)) continue;
-        const clk = iv(c, CLK_PIN[c.type]);
+        const clk = iv(c, CLK_PIN[c.type]), bt = ffBase(c.type), na = pinDefs(bt).ins.length;
+        c.bad = 0;
+        if (hasAsync(c.type)) {
+          const pre = ivd(c, na, 1), clr = ivd(c, na + 1, 1);
+          if (!pre || !clr) { c.prevClk = clk; if (!pre && !clr) c.bad = 1; else upd.push([c, pre ? 0 : 1]); continue; }
+        }
         if (initial) { c.prevClk = clk; continue; }
         if (clk && !c.prevClk) {
           let nq = c.q;
-          if (c.type === 'DFF') nq = iv(c, 0);
-          else if (c.type === 'TFF') nq = iv(c, 0) ? c.q ^ 1 : c.q;
+          if (bt === 'DFF') nq = iv(c, 0);
+          else if (bt === 'TFF') nq = iv(c, 0) ? c.q ^ 1 : c.q;
+          else if (bt === 'SRFF') { const S = iv(c, 0), Rr = iv(c, 2); if (S && Rr) { nq = Math.random() < 0.5 ? 0 : 1; say('S = R = 1 at the clock edge is not allowed: the next state is unpredictable.'); } else nq = S ? 1 : Rr ? 0 : c.q; }
           else { const j = iv(c, 0), k = iv(c, 2); nq = j && k ? c.q ^ 1 : j ? 1 : k ? 0 : c.q; }
           upd.push([c, nq]);
         }
@@ -218,7 +242,8 @@ function createLab(root, opts) {
       }
       for (const [c, nq] of upd) if (c.q !== nq) { c.q = nq; ch = true; }
       for (const c of comps) if (isFF(c.type)) {
-        if (c.out[0] !== c.q || c.out[1] !== (c.q ^ 1)) { c.out[0] = c.q; c.out[1] = c.q ^ 1; ch = true; }
+        const o0 = c.bad ? 1 : c.q, o1 = c.bad ? 1 : c.q ^ 1;
+        if (c.out[0] !== o0 || c.out[1] !== o1) { c.out[0] = o0; c.out[1] = o1; ch = true; }
       }
       if (!ch) break;
     }
@@ -228,13 +253,13 @@ function createLab(root, opts) {
   const TRACE_ORDER = { CLOCK: 0, SWITCH: 1, LED: 2, PROBE: 3 };
   function sample() {
     const s = {};
-    comps.forEach((c) => { if (c.type in TRACE_ORDER) s[c.id] = (c.type === 'LED' || c.type === 'PROBE') ? iv(c, 0) : c.out[0]; });
+    comps.forEach((c) => { if (c.type in TRACE_ORDER && !c.nt) s[c.id] = (c.type === 'LED' || c.type === 'PROBE') ? iv(c, 0) : c.out[0]; });
     hist.push(s); if (hist.length > 40) hist.shift();
     drawWave();
   }
   function drawWave() {
     clear(waveBox);
-    const tr = comps.filter((c) => c.type in TRACE_ORDER).sort((a, b) => TRACE_ORDER[a.type] - TRACE_ORDER[b.type] || a.y - b.y);
+    const tr = comps.filter((c) => c.type in TRACE_ORDER && !c.nt).sort((a, b) => TRACE_ORDER[a.type] - TRACE_ORDER[b.type] || a.y - b.y);
     if (!tr.length || !hist.length || (opts.compact && !opts.wave && !comps.some((c) => c.type === 'CLOCK'))) { waveBox.style.display = 'none'; return; }
     waveBox.style.display = '';
     waveBox.append(waveSvg(tr.map((c) => ({ name: c.label || c.type, data: hist.map((s) => s[c.id]) })), { n: 24, step: opts.compact ? 22 : 28, labelW: 50 }));
@@ -243,11 +268,11 @@ function createLab(root, opts) {
   /* ----- topology ----- */
   function snapshot() { undo.push(JSON.stringify(serialize())); if (undo.length > 30) undo.shift(); }
   function serialize() {
-    return { comps: comps.map((c) => ({ id: c.id, type: c.type, x: c.x, y: c.y, label: c.label, v: c.v, q: c.q })), wires: wires.map((w) => ({ fc: w.fc, fp: w.fp, tc: w.tc, tp: w.tp })) };
+    return { comps: comps.map((c) => Object.assign({ id: c.id, type: c.type, x: c.x, y: c.y, label: c.label, v: c.v, q: c.q }, c.nt ? { nt: 1 } : {})), wires: wires.map((w) => ({ fc: w.fc, fp: w.fp, tc: w.tc, tp: w.tp })) };
   }
   function load(nl, keepUndo) {
     if (!keepUndo) snapshot();
-    comps = nl.comps.map((c) => mkComp({ id: c.id, type: c.type, x: c.x, y: c.y, label: c.label || '', v: c.v ? 1 : 0, q: c.q ? 1 : 0 }));
+    comps = nl.comps.map((c) => mkComp(Object.assign({ id: c.id, type: c.type, x: c.x, y: c.y, label: c.label || '', v: c.v ? 1 : 0, q: c.q ? 1 : 0 }, c.nt ? { nt: 1 } : {})));
     wires = nl.wires.map((w, i) => ({ id: 'w' + (wid++), fc: w.fc, fp: w.fp, tc: w.tc, tp: w.tp }));
     reindex(); sel = null; wiring = null; hist = [];
     settle(true); sample(); draw();
@@ -268,6 +293,7 @@ function createLab(root, opts) {
     if (type === 'SWITCH') { for (const L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') if (!used.has(L)) return L; return 'S' + comps.length; }
     if (type === 'LED') { for (const L of ['Y', 'Z', 'X', 'W', 'V', 'U']) if (!used.has(L)) return L; return 'L' + comps.length; }
     if (type === 'CLOCK') return used.has('CLK') ? 'CLK' + (comps.length) : 'CLK';
+    if (type === 'BUTTON') return used.has('CLR′') ? 'PRE′' : 'CLR′';
     if (type === 'PROBE') { let i = 1; while (used.has('P' + i)) i++; return 'P' + i; }
     return '';
   }
@@ -303,6 +329,8 @@ function createLab(root, opts) {
 
   /* ----- runtime ----- */
   function userChange() { settle(false); sample(); draw(); }
+  /* push button: its output drops to 0 while pressed (a short pulse), then returns to 1 */
+  function pressBtn(c) { if (c.v) return; c.v = 1; userChange(); setTimeout(() => { c.v = 0; userChange(); }, 450); }
   function tick() {
     const cl = comps.filter((c) => c.type === 'CLOCK'); if (!cl.length) return;
     cl.forEach((c) => { c.v ^= 1; }); userChange();
@@ -314,7 +342,7 @@ function createLab(root, opts) {
   }
   App.onCleanup(() => { clearInterval(timer); clearTimeout(msgTimer); });
   function resetStates() {
-    comps.forEach((c) => { if (isFF(c.type)) { c.q = 0; } if (c.type === 'CLOCK') c.v = 0; });
+    comps.forEach((c) => { if (isFF(c.type)) { c.q = 0; } if (c.type === 'CLOCK' || c.type === 'BUTTON') c.v = 0; });
     settle(true); hist = []; sample(); draw();
   }
 
@@ -409,6 +437,10 @@ function createLab(root, opts) {
       g.append(sv('rect', { x: -4, y: -4, width: d.w + 8, height: 48, fill: 'transparent' }));
       gateBody(c.type).forEach((e) => g.append(e));
       g.append(T(d.w / 2, 58, GATE_LABEL[c.type]));
+    } else if (c.type === 'BUTTON') {
+      g.append(sv('rect', { class: 'cbody', width: 48, height: 32, rx: 5 }));
+      g.append(sv('circle', { cx: 22, cy: 16, r: 10, fill: c.v ? 'var(--lo)' : 'var(--hi)', stroke: 'var(--ink)', 'stroke-width': c.v ? 3 : 1.5 }));
+      g.append(T(24, -7, c.label, 'lt big'));
     } else if (c.type === 'SWITCH' || c.type === 'CLOCK') {
       g.append(sv('rect', { class: 'cbody', width: 48, height: 32, rx: 5 }));
       if (c.type === 'SWITCH') g.append(sv('circle', { class: 'knob', cx: c.v ? 34 : 14, cy: 16, r: 9, fill: c.v ? 'var(--hi)' : 'var(--lo)' }));
@@ -428,14 +460,21 @@ function createLab(root, opts) {
       g.append(T(26, 19, String(iv(c, 0)), 'lt big m'));
       g.append(T(22, -6, c.label));
     } else {
-      g.append(sv('rect', { class: 'cbody', width: 64, height: d.h, rx: 5 }));
+      g.append(sv('rect', { class: 'cbody', width: d.w, height: d.h, rx: 5 }));
       d.ins.forEach((p) => {
+        if (p.n === 'PRE' || p.n === 'CLR') {
+          const top = p.n === 'PRE', by = top ? -4 : d.h + 4;
+          g.append(sv('circle', { cx: p.x, cy: by, r: 4, fill: 'var(--bg, #fff)', stroke: 'var(--ink)', 'stroke-width': 1.6 }));
+          g.append(T(p.x, top ? 14 : d.h - 6, p.n, 'lt'));
+          return;
+        }
         g.append(T(7, p.y + 4, p.n === 'CLK' ? '' : p.n, 'lt big', 'start'));
         if (p.n === 'CLK') g.append(sv('path', { d: `M0,${p.y - 7} L9,${p.y} L0,${p.y + 7}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.8 }), T(13, p.y + 4, 'CLK', 'lt', 'start'));
       });
-      d.outs.forEach((p) => g.append(T(57, p.y + 4, p.n, 'lt big', 'end')));
-      g.append(T(32, d.h / 2 + 4, 'Q=' + c.q, 'lt m'));
-      g.append(T(32, -7, { DFF: 'D flip-flop', JKFF: 'JK flip-flop', TFF: 'T flip-flop' }[c.type]));
+      d.outs.forEach((p) => g.append(T(d.w - 7, p.y + 4, p.n, 'lt big', 'end')));
+      g.append(T(hasAsync(c.type) ? d.w - 8 : 32, d.h / 2 + 4, c.bad ? 'Q=Q′' : 'Q=' + c.q, 'lt m', hasAsync(c.type) ? 'end' : 'middle'));
+      if (hasAsync(c.type)) g.append(T(d.w + 6, -8, FF_NAME[ffBase(c.type)], 'lt', 'start'));
+      else g.append(T(32, -7, FF_NAME[c.type]));
     }
     d.ins.forEach((p, i) => g.append(sv('circle', { class: 'pin' + (iv(c, i) ? ' hi' : ''), cx: p.x, cy: p.y, r: 2.5 })));
     d.outs.forEach((p, i) => g.append(sv('circle', { class: 'pin' + (c.out[i] ? ' hi' : ''), cx: p.x, cy: p.y, r: 2.5 })));
@@ -489,6 +528,7 @@ function createLab(root, opts) {
     if (opts.locked) {
       const ce = closest('.comp'); if (!ce) return;
       const c = byId[ce.getAttribute('data-id')];
+      if (c && c.type === 'BUTTON') { pressBtn(c); return; }
       if (c && c.type === 'SWITCH') { c.v ^= 1; userChange(); } else if (c && c.type === 'CLOCK' && !running) { c.v ^= 1; userChange(); }
       return;
     }
@@ -542,6 +582,7 @@ function createLab(root, opts) {
       const c = byId[drag.id];
       if (c && !drag.moved) {
         if (c.type === 'SWITCH') { c.v ^= 1; userChange(); }
+        else if (c.type === 'BUTTON') pressBtn(c);
         else if (c.type === 'CLOCK') { if (running) say('Pause the clock to toggle it by hand.'); else { c.v ^= 1; userChange(); } }
       }
       drag = null;
