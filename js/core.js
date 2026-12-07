@@ -516,15 +516,27 @@ function gateSvg(type, opts = {}) {
       box.classList.add('fz-has'); box.insertBefore(b, box.firstChild);
     });
   }
-  var ov, stage, inner, pct, item, natW, natH, fit, k, opener, scaleMode, pointers = {}, pinch = null, drag = null;
+  var ov, stage, inner, pct, ctl, item, natW, natH, fit, k, opener, scaleMode, fsBox = null, figIdx = 0, noteOn = false, lastRel = 1, pointers = {}, pinch = null, drag = null;
   function build() {
     ov = document.createElement('div'); ov.className = 'fz-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     ov.innerHTML = '<div class="fz-bar"><span class="fz-cap"></span><span class="fz-tools">' +
       '<button type="button" class="fz-t" data-z="out" aria-label="Zoom out">−</button><span class="fz-pct" aria-live="polite"></span>' +
       '<button type="button" class="fz-t" data-z="in" aria-label="Zoom in">+</button><button type="button" class="fz-t fz-w" data-z="fit">Fit</button>' +
-      '<button type="button" class="fz-t" data-z="close" aria-label="Close">✕</button></span></div><div class="fz-stage"><div class="fz-inner"></div></div>';
+      '<button type="button" class="fz-t" data-z="close" aria-label="Close">✕</button></span></div><div class="fz-ctl" hidden></div><div class="fz-stage"><div class="fz-inner"></div></div>';
     document.body.appendChild(ov);
-    stage = ov.querySelector('.fz-stage'); inner = ov.querySelector('.fz-inner'); pct = ov.querySelector('.fz-pct');
+    stage = ov.querySelector('.fz-stage'); inner = ov.querySelector('.fz-inner'); pct = ov.querySelector('.fz-pct'); ctl = ov.querySelector('.fz-ctl');
+    /* the figure's own buttons / check boxes, copied into the zoom view: they drive the slide's switcher and the view follows */
+    ctl.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-k]'); if (!b || !fsBox) return;
+      var o = fsBox.querySelector('.fsel-bar button[data-k="' + b.dataset.k + '"][data-v="' + b.dataset.v + '"]'); if (o) o.click();
+      follow();
+    });
+    ctl.addEventListener('change', function (e) {
+      var c = e.target.closest('input[data-k]'); if (!c || !fsBox) return;
+      var o = fsBox.querySelector('.fsel-bar input[data-k="' + c.dataset.k + '"]');
+      if (o) { o.checked = c.checked; o.dispatchEvent(new Event('change', { bubbles: true })); }
+      follow();
+    });
     ov.querySelector('.fz-tools').addEventListener('click', function (e) {
       var z = e.target.closest('[data-z]'); if (!z) return; z = z.getAttribute('data-z');
       if (z === 'close') close(); else if (z === 'fit') setK(fit); else zoomAt(z === 'in' ? 1.25 : 0.8);
@@ -565,9 +577,10 @@ function gateSvg(type, opts = {}) {
       else if (key === '+' || key === '=') zoomAt(1.25);
       else if (key === '-' || key === '_') zoomAt(0.8);
       else if (key === '0') setK(fit);
-      else if (key === 'Tab') { var f = ov.querySelectorAll('button'); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } return; }
+      else if (key === 'Tab') { var f = ov.querySelectorAll('button, input'); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } return; }
       else if (key.indexOf('Arrow') === 0 || key === ' ' || key === 'PageUp' || key === 'PageDown' || key === 'Home' || key === 'End') { /* scroll the figure, not the slides */ }
       else { e.stopPropagation(); return; }   /* no slide or game shortcuts while a figure is open */
+      if (key === ' ' && e.target.closest && e.target.closest('.fz-ctl')) { e.stopPropagation(); return; }   /* space presses a copied button */
       e.stopPropagation(); if (key !== 'Tab' && key.indexOf('Arrow') !== 0) e.preventDefault();
     }, true);
     window.addEventListener('resize', function () { if (ov.classList.contains('on')) { var was = k / fit; measureFit(); setK(fit * was); } });
@@ -589,9 +602,19 @@ function gateSvg(type, opts = {}) {
     pct.textContent = Math.round(k / fit * 100) + '%';
   }
   function zoomAt(f, cx, cy) { setK(k * f, cx, cy); }
-  function open(box, btn) {
-    if (!ov) build();
-    var src = single(box), r = box.getBoundingClientRect(); opener = btn;
+  function figsOf(el) {   /* the zoomable figures inside one switcher choice, in page order */
+    return Array.prototype.filter.call(el.querySelectorAll(SEL), function (b) { return b.querySelector(':scope > .fz-btn'); });
+  }
+  function syncCtl() {
+    var bar = fsBox && fsBox.querySelector('.fsel-bar');
+    ctl.hidden = !bar; ctl.innerHTML = bar ? bar.outerHTML : '';
+    if (bar) {   /* copy the live state: which buttons are on, which boxes are ticked */
+      var src = bar.querySelectorAll('input[data-k]'), dst = ctl.querySelectorAll('input[data-k]');
+      for (var i = 0; i < src.length; i++) dst[i].checked = src[i].checked;
+    }
+  }
+  function render(box) {
+    var src = single(box), r = box.getBoundingClientRect();
     if (src) {
       var vb = (src.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number), sr = src.getBoundingClientRect();
       natW = vb[2] || sr.width; natH = vb[3] || sr.height;
@@ -611,6 +634,27 @@ function gateSvg(type, opts = {}) {
       label = cap ? cap.textContent.trim() : svg ? (svg.getAttribute('aria-label') || svg.textContent || '').trim() : '';
     if (!label) { var sl = box.closest('.slide'); label = sl ? (sl.querySelector('h2') || sl).textContent.trim() : 'Figure'; }
     ov.querySelector('.fz-cap').textContent = label; ov.setAttribute('aria-label', (bn() ? 'বড় করা ছবি: ' : 'Zoomed figure: ') + label);
+  }
+  function renderNote(el) {   /* the switcher has no figure for this choice: show its note instead */
+    item = document.createElement('div'); item.className = 'fz-item fz-note'; item.innerHTML = el.innerHTML;
+    inner.replaceChildren(item); scaleMode = true; natW = 560; natH = 90; item.style.width = natW + 'px';
+    ov.querySelector('.fz-cap').textContent = el.textContent.trim();
+  }
+  function follow() {   /* after a copied control was used: show the figure the slide now shows, at the same zoom */
+    if (!noteOn) lastRel = k / fit;   /* the zoom of the last real figure, kept across a note */
+    syncCtl();
+    var fig = fsBox.querySelector(':scope > [data-fig]:not([hidden])'), none = fsBox.querySelector(':scope > [data-fignone]:not([hidden])');
+    var boxes = fig ? figsOf(fig) : [];
+    if (boxes.length) { noteOn = false; render(boxes[Math.min(figIdx, boxes.length - 1)]); measureFit(); setK(fit * (lastRel || 1)); }
+    else if (none) { noteOn = true; renderNote(none); measureFit(); setK(Math.min(fit, 1.6)); }
+  }
+  function open(box, btn) {
+    if (!ov) build();
+    opener = btn;
+    fsBox = box.closest('[data-fsel]'); noteOn = false; lastRel = 1;
+    if (fsBox) { var fig = box.closest('[data-fig]'); figIdx = fig ? Math.max(0, figsOf(fig).indexOf(box)) : 0; }
+    syncCtl();
+    render(box);
     ov.querySelector('.fz-w').textContent = bn() ? 'মানানসই' : 'Fit';
     document.documentElement.classList.add('fz-lock');
     ov.classList.add('on');
@@ -618,7 +662,7 @@ function gateSvg(type, opts = {}) {
     ov.querySelector('[data-z="close"]').focus();
   }
   function close() {
-    ov.classList.remove('on'); document.documentElement.classList.remove('fz-lock'); inner.replaceChildren();
+    ov.classList.remove('on'); document.documentElement.classList.remove('fz-lock'); inner.replaceChildren(); ctl.replaceChildren(); ctl.hidden = true; fsBox = null;
     pointers = {}; pinch = drag = null;
     if (opener && opener.isConnected) opener.focus({ preventScroll: true });
   }

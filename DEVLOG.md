@@ -8,6 +8,16 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 16:05 UTC (published)
+
+**Prompt:** "If there are buttons for figures, keep them in the full mode when opened pressing the zoom icon"
+
+**Changes (`js/core.js` FIGZOOM, `css/style.css`):**
+- When a zoomed figure belongs to a figure switcher, the full-screen view now shows a copy of the switcher's buttons and check boxes in a bar under the zoom toolbar. This applies to the gate buttons on "Reading a timing diagram, step by step" and to Type / Gates / Clock / Preset / Clear on "Circuit explorer".
+- Using them changes the slide's own switcher too, so both stay in step after closing. The zoomed figure is redrawn for the new choice at the same zoom level, and the caption follows.
+- If a choice has no figure (JK, D or T with Clock unticked), the view shows the same note as the slide. Ticking Clock again brings the figure back at the earlier zoom.
+- Figures without buttons open exactly as before. The copied controls are part of the keyboard focus cycle, and Space presses them. Bengali labels carry over.
+
 ## 2026-12-07 15:55 UTC (published)
 
 **Prompt:** "for 57, 58 keep 3 and 3 distribution tables"

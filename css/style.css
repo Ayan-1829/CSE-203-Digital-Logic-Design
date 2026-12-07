@@ -1478,6 +1478,9 @@ html.fz-lock,html.fz-lock body{overflow:hidden}
 .fz-t.fz-w{font-size:14px}
 .fz-t:hover,.fz-t:focus-visible{border-color:var(--ac)}
 .fz-pct{min-width:52px;text-align:center;font:600 13px var(--f-mono);color:var(--ink-2)}
+.fz-ctl{padding:10px 14px;background:var(--sheet-2);border-bottom:1px solid var(--line)}
+.fz-ctl .fsel-bar{margin:0}
+.fz-note{padding:12px 16px;font:500 20px/1.5 var(--f-ui);color:var(--ink)}
 .fz-stage{flex:1;min-height:0;overflow:auto;display:flex;padding:24px;touch-action:none;cursor:grab}
 .fz-stage.fz-drag{cursor:grabbing}
 .fz-inner{margin:auto;background:var(--sheet);border-radius:4px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
