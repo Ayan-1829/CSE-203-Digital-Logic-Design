@@ -8,6 +8,17 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 09:40 UTC (published)
+
+**Prompt:** "For the JK, T flip-flops the output to J/K inputs lines should be taken from the outside (see geekforgeeks)."
+
+**Changes (topic 7, `_build/t07.py` → `ff_any`):**
+- In the NAND JK and T flip-flop drawings, the blue feedback wires no longer run through the middle of the circuit. As in the GeeksforGeeks figure, they go around the outside:
+  - Q′ is taken from the output, over the top, and into the J (upper) steering gate.
+  - Q is taken from the output, under the bottom, and into the K (lower) steering gate.
+- The feedback now enters the outer input pin of each steering gate, so it doesn't cross the J/K or CLK wires.
+- This applies to the "circuit diagram and truth table" slides for JK and T and to the circuit explorer, including the preset/clear variants. The NOR versions were already routed this way.
+
 ## 2026-12-07 09:22 UTC (published)
 
 **Prompt:** "For Chapter 7, slide 13, use example of A and B with several gates (AND, OR, etc) instead of D flip-flop. Add selection option. Remove slide 15. In slide 16, add a truth table for Q (present and next- Qn, Qn+1. Show all 8 rows for S, R, Qn Qn+1). The concept of the D latch at slide 21 should come in the concept D flip-flop (later). In slide 23, add 4 implementations of the latches and flip-flops (NOR, NAND) to compare. Remove JK, D, T rows. The slide 24,25,26 should be taken to the D-ff part (after SR). The preset and reset buttons should be skipped for the block diagram as the circuits don't show. For a summary diagram add several buttons to see related figure. For example(Add buttons for NOR, NAND. Add check marks for clk, preset, reset. SR, JK, D, T buttons). selecting them will change the cicuit diagrams). You can add that at the demo simulator slide 53. Highlight equations near the circuit diagrams, and truth tables. Derive equations from the truth tables step by step. For slide 46. explain more about the excitation table."
