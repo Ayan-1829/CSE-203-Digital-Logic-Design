@@ -8,6 +8,21 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 16:40 UTC (published)
+
+**Prompt:** "For the 59th slide can you add A, B switch to the figures given and corresponding Q, Q' to the right side of the figure. Instead of only label J/K, S/R, use buttons and LED at output. Keep the figure shapes same. Keep the buttons in zoom mode too"
+
+**Changes (topic 7 "Circuit explorer"; `_build/t07.py` `ff_any(..., sim=True)`, `js/steps.js`, `js/core.js`, `css/style.css`):**
+- Every explorer drawing (all 40 Type / Gates / Clock / Preset / Clear choices) is now live. The gates and wires are unchanged; the drawing only gets extra room on the left and right.
+  - **Inputs:** a 0/1 switch to the left of each input label: S/R, J/K, D, T, or S′/R′ for the bare NAND latch. PRE/CLR (or PRE′/CLR′) get a 0/1 switch beside their label. Click to flip; Enter/Space also work.
+  - **Clock:** the CLK label is now a **CLK ↑** push button. One press = one rising edge.
+  - **Outputs:** LEDs to the right of **Q** and **Q′**.
+- The logic is the drawn circuit itself: the same gate equations as the builder's gate-level model (`ff_net`), and the latch gates are iterated until they settle. A check of all 180 input/state combinations gives the same Q, Q′ as the Python model.
+  - Forbidden inputs light both LEDs the same and show "not allowed: Q = Q′": both on for NAND, both off for NOR.
+  - Releasing a forbidden input makes the two gates race; one state is picked at random and "unpredictable" is shown.
+- **Zoom mode:** the zoomed figure has the same switches, CLK button and LEDs. It shares its state with the slide, so both always show the same values. Clicking a switch in the zoom view doesn't drag the figure, and double-clicking it doesn't zoom.
+- A "Try it" line was added to the explorer notes (with Bengali). The messages in the drawing are in Bengali when the page is.
+
 ## 2026-12-07 16:05 UTC (published)
 
 **Prompt:** "If there are buttons for figures, keep them in the full mode when opened pressing the zoom icon"

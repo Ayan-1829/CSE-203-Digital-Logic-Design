@@ -1501,3 +1501,20 @@ html.fz-lock,html.fz-lock body{overflow:hidden}
 .impl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:6px}
 .impl4 .fig{margin:4px 0 0;padding:8px}
 @media (max-width:900px){.impl4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- live flip-flop drawings (js/steps.js, svg.xsim) ---- */
+.xsim [data-in]{cursor:pointer}
+.xsim [data-in]:focus{outline:none}
+.xsim [data-in]:focus-visible .b{stroke:var(--ac);stroke-width:3.5}
+.xsw .b{fill:var(--sheet-2);stroke:var(--ink-2);stroke-width:2}
+.xsw .v{font:700 16px var(--f-mono);fill:var(--ink)}
+.xsw.on .b{fill:var(--ac);stroke:var(--ac)}
+.xsw.on .v{fill:#fff}
+.xbtn .b{fill:var(--sheet);stroke:var(--accent);stroke-width:2.5}
+.xbtn .v{font:700 15px var(--f-ui);fill:var(--accent-ink)}
+.xbtn:hover .b{fill:var(--sheet-2)}
+.xbtn.hit .b{fill:var(--accent)}
+.xbtn.hit .v{fill:#fff}
+.xled{fill:#d5dbe3;stroke:var(--ink-2);stroke-width:2}
+.xled.on{fill:#ef4444;stroke:#b91c1c;filter:drop-shadow(0 0 6px rgba(239,68,68,.9))}
+.xmsg{font:700 17px var(--f-ui);fill:#dc2626}

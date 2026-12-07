@@ -105,3 +105,74 @@
   const all = () => document.querySelectorAll('[data-fsel]').forEach(init);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
 })();
+
+/* ---------- live flip-flop drawings (svg.xsim, the circuit explorer): 0/1 switches on the inputs, a CLK push
+   button and LEDs on Q and Q′. The logic is the drawn circuit itself (the same gate equations as ff_net in
+   _build/t07.py): the latch's two gates are iterated until they settle; if they never settle (a forbidden input
+   released) one stable state is picked at random. Every copy of a drawing (the slide and the zoomed view) shares
+   one state, keyed by data-sid. ---------- */
+(function () {
+  const S = {};
+  const bn = () => document.documentElement.getAttribute('data-lang') === 'bn';
+  function state(svg) {
+    const sid = svg.dataset.sid;
+    if (!S[sid]) {
+      const [kind, fam, clk, pre, clr] = svg.dataset.sim.split(' ');
+      const v = {}; svg.querySelectorAll('.xsw[data-in]').forEach((g) => { v[g.dataset.in] = g.classList.contains('on') ? 1 : 0; });
+      S[sid] = { sid, kind, nand: fam === 'nand', clk: clk === '1', pre: pre === '1', clr: clr === '1', v, q: 0, qb: 1, msg: '', hit: false };
+    }
+    return S[sid];
+  }
+  function step(st, P) {
+    const v = st.v, nand = st.nand, q0 = st.q, qb0 = st.qb;
+    const pre = st.pre ? (nand ? 1 - v.pre : v.pre) : 0, clr = st.clr ? (nand ? 1 - v.clr : v.clr) : 0;   // 1 = active
+    let sv, rv, sl, rl;
+    if (!st.clk) { sl = v.s; rl = v.r; }                     // a bare latch: the switches drive the latch directly (S′, R′ for NAND)
+    else {
+      if (st.kind === 'd') { sv = v.d; rv = 1 - v.d; } else if (st.kind === 't') { sv = rv = v.t; }
+      else if (st.kind === 'jk') { sv = v.j; rv = v.k; } else { sv = v.s; rv = v.r; }
+      let si, ri;
+      if (st.kind === 'jk' || st.kind === 't') { si = sv & qb0 & P; ri = rv & q0 & P; } else { si = sv & P; ri = rv & P; }
+      sl = nand ? 1 - si : si; rl = nand ? 1 - ri : ri;   // NAND steering inverts, AND steering does not
+    }
+    const f = nand ? (a, b) => [1 - (sl & b & (1 - pre)), 1 - (rl & a & (1 - clr))]
+                   : (a, b) => [1 - (rl | b | clr), 1 - (sl | a | pre)];
+    let q = q0, qb = qb0, ok = false;
+    for (let i = 0; i < 12; i++) { const [a, b] = f(q, qb); if (a === q && b === qb) { ok = true; break; } q = a; qb = b; }
+    st.msg = '';
+    if (!ok) {   // the two gates race: one of the stable states wins, nobody can say which
+      const pick = Math.random() < 0.5 ? 0 : 1; q = pick; qb = 1 - pick;
+      const [a, b] = f(q, qb); if (a !== q || b !== qb) { q = 1 - pick; qb = pick; }
+      st.msg = bn() ? 'অনিশ্চিত: Q এলোমেলোভাবে স্থির হলো' : 'unpredictable: Q settled at random';
+    } else if (q === qb) st.msg = bn() ? 'অনুমোদিত নয়: Q = Q′' : 'not allowed: Q = Q′';
+    st.q = q; st.qb = qb;
+  }
+  function paint(st) {
+    document.querySelectorAll(`svg.xsim[data-sid="${st.sid}"]`).forEach((svg) => {
+      svg.querySelectorAll('.xsw[data-in]').forEach((g) => {
+        const on = st.v[g.dataset.in] === 1; g.classList.toggle('on', on); g.setAttribute('aria-checked', String(on));
+        const t = g.querySelector('.v'); if (t) t.textContent = on ? '1' : '0';
+      });
+      svg.querySelectorAll('.xbtn').forEach((g) => g.classList.toggle('hit', st.hit));
+      const lq = svg.querySelector('[data-led="q"]'), lqb = svg.querySelector('[data-led="qn"]');
+      if (lq) lq.classList.toggle('on', st.q === 1); if (lqb) lqb.classList.toggle('on', st.qb === 1);
+      const m = svg.querySelector('[data-msg]'); if (m) m.textContent = st.msg;
+    });
+  }
+  function act(g) {
+    const svg = g.closest('svg.xsim'); if (!svg) return;
+    const st = state(svg), k = g.dataset.in;
+    if (k === 'clk') {
+      if (st.hit) return;
+      st.hit = true; step(st, 1); paint(st);                  // the narrow pulse after the rising edge
+      setTimeout(() => { st.hit = false; step(st, 0); paint(st); }, 350);
+    } else { st.v[k] = st.v[k] ? 0 : 1; step(st, 0); paint(st); }
+  }
+  document.addEventListener('click', (e) => { const g = e.target.closest && e.target.closest('svg.xsim [data-in]'); if (g) { e.stopPropagation(); act(g); } });
+  document.addEventListener('keydown', (e) => {
+    const g = e.target.closest && e.target.closest('svg.xsim [data-in]');
+    if (!g || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); e.stopPropagation(); act(g);
+  }, true);
+  window.FFSIM = { state, step };
+})();

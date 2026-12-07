@@ -542,8 +542,9 @@ function gateSvg(type, opts = {}) {
       if (z === 'close') close(); else if (z === 'fit') setK(fit); else zoomAt(z === 'in' ? 1.25 : 0.8);
     });
     stage.addEventListener('wheel', function (e) { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX, e.clientY); }, { passive: false });
-    stage.addEventListener('dblclick', function (e) { e.preventDefault(); if (k > fit * 1.05) setK(fit); else zoomAt(2, e.clientX, e.clientY); });
+    stage.addEventListener('dblclick', function (e) { if (e.target.closest && e.target.closest('[data-in]')) return; e.preventDefault(); if (k > fit * 1.05) setK(fit); else zoomAt(2, e.clientX, e.clientY); });
     stage.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('[data-in]')) return;   /* a switch or button of a live drawing: a click, not a drag */
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       var ids = Object.keys(pointers);
       if (ids.length === 2) { var a = pointers[ids[0]], c = pointers[ids[1]]; pinch = { d: Math.hypot(a.x - c.x, a.y - c.y), k: k }; drag = null; }
@@ -573,11 +574,12 @@ function gateSvg(type, opts = {}) {
     window.addEventListener('keydown', function (e) {
       if (!ov.classList.contains('on')) return;
       var key = e.key;
+      if ((key === 'Enter' || key === ' ') && e.target.closest && e.target.closest('[data-in]')) return;   /* handled by the live drawing */
       if (key === 'Escape') close();
       else if (key === '+' || key === '=') zoomAt(1.25);
       else if (key === '-' || key === '_') zoomAt(0.8);
       else if (key === '0') setK(fit);
-      else if (key === 'Tab') { var f = ov.querySelectorAll('button, input'); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } return; }
+      else if (key === 'Tab') { var f = ov.querySelectorAll('button, input, [data-in]'); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } return; }
       else if (key.indexOf('Arrow') === 0 || key === ' ' || key === 'PageUp' || key === 'PageDown' || key === 'Home' || key === 'End') { /* scroll the figure, not the slides */ }
       else { e.stopPropagation(); return; }   /* no slide or game shortcuts while a figure is open */
       if (key === ' ' && e.target.closest && e.target.closest('.fz-ctl')) { e.stopPropagation(); return; }   /* space presses a copied button */
