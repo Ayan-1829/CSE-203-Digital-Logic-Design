@@ -8,6 +8,20 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-07 17:30 UTC (published)
+
+**Prompt:** "Take the writing to the right side. beside the message show a question mark button to see more why that is not possible."
+
+**Changes (topic 7 "Circuit explorer"; `_build/t07.py`, `js/steps.js`, `css/style.css`):**
+- The red warning in the live drawings is now right-aligned on its row. Next to it is a red **?** button, shown only while a warning is on screen.
+- Pressing **?** (click, Enter or Space) opens a short explanation (✕, Esc or a click elsewhere closes it):
+  - **"not allowed: Q = Q′"**: the set and reset sides of the latch are driven at once (S = R = 1, S′ = R′ = 0, or preset and clear together). A NAND gate with any 0 input gives 1, so Q = Q′ = 1; a NOR gate with any 1 input gives 0, so Q = Q′ = 0. Q′ is no longer the opposite of Q, so the input is forbidden, and releasing it makes the gates race.
+  - **"unpredictable"**: both forcing inputs went away at the same moment. Both gates start to flip, and tiny delay differences decide the winner. The box says which value Q settled at this time.
+- The box follows the circuit: if a clock pulse ends while it is open, it switches from "not allowed" to "unpredictable". It closes when the warning goes away.
+- It works the same in zoom mode, opening above the zoom view.
+- The box is placed where it covers no switch, button, LED or zoom control. It tries beside the drawing first (on the slide it opens to the right, over the notes), then other spots on the screen (in zoom mode it opens over the gate drawing).
+- Checked all 40 variants in English and Bengali: the right-aligned message and the ? button overlap nothing, and the open box covers no control. Texts are in Bengali when the page is.
+
 ## 2026-12-07 17:00 UTC (published)
 
 **Prompt:** "Make sure the pop-up message/warning don't cover any button"

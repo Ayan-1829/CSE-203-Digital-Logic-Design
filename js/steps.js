@@ -139,12 +139,12 @@
                    : (a, b) => [1 - (rl | b | clr), 1 - (sl | a | pre)];
     let q = q0, qb = qb0, ok = false;
     for (let i = 0; i < 12; i++) { const [a, b] = f(q, qb); if (a === q && b === qb) { ok = true; break; } q = a; qb = b; }
-    st.msg = '';
+    st.msg = ''; st.why = '';
     if (!ok) {   // the two gates race: one of the stable states wins, nobody can say which
       const pick = Math.random() < 0.5 ? 0 : 1; q = pick; qb = 1 - pick;
       const [a, b] = f(q, qb); if (a !== q || b !== qb) { q = 1 - pick; qb = pick; }
-      st.msg = bn() ? 'অনিশ্চিত: Q এলোমেলোভাবে স্থির হলো' : 'unpredictable: Q settled at random';
-    } else if (q === qb) st.msg = bn() ? 'অনুমোদিত নয়: Q = Q′' : 'not allowed: Q = Q′';
+      st.msg = bn() ? 'অনিশ্চিত: Q এলোমেলোভাবে স্থির হলো' : 'unpredictable: Q settled at random'; st.why = 'race';
+    } else if (q === qb) { st.msg = bn() ? 'অনুমোদিত নয়: Q = Q′' : 'not allowed: Q = Q′'; st.why = 'bad'; }
     st.q = q; st.qb = qb;
   }
   function paint(st) {
@@ -157,11 +157,87 @@
       const lq = svg.querySelector('[data-led="q"]'), lqb = svg.querySelector('[data-led="qn"]');
       if (lq) lq.classList.toggle('on', st.q === 1); if (lqb) lqb.classList.toggle('on', st.qb === 1);
       const m = svg.querySelector('[data-msg]'); if (m) m.textContent = st.msg;
+      const qb = svg.querySelector('.xq'); if (qb) qb.style.display = st.msg ? '' : 'none';
     });
+    if (pop && pop.sid === st.sid) { if (st.why) fillWhy(st); else closeWhy(); }
   }
+  /* ---- the "?" next to a warning: a small box saying why the state is forbidden or unpredictable ---- */
+  let pop = null;
+  function whyText(st) {
+    const B = bn(), n = st.nand;
+    if (st.why === 'bad') return B ? {
+      h: 'কেন এটি অনুমোদিত নয়?',
+      p: ['Latch-এর set দিক আর reset দিক একই সঙ্গে চালু হয়েছে (যেমন S = R = 1, NAND latch-এ S′ = R′ = 0, অথবা preset আর clear একসাথে)।',
+        n ? 'NAND latch-এ চালু input মানে 0, আর কোনো input 0 হলে NAND gate সবসময় 1 দেয়। তাই দুটি gate-ই 1 দেয়: Q = 1 এবং Q′ = 1।'
+          : 'NOR latch-এ চালু input মানে 1, আর কোনো input 1 হলে NOR gate সবসময় 0 দেয়। তাই দুটি gate-ই 0 দেয়: Q = 0 এবং Q′ = 0।',
+        'Q′-এর হওয়ার কথা Q-এর উল্টো। Q = Q′ হলে circuit আর একটি bit মনে রাখছে না, তাই এই input নিষিদ্ধ।',
+        'আরও সমস্যা: দুটি input একসাথে সরালে gate দুটি প্রতিযোগিতা করে, আর শেষে Q কত হবে আগে বলা যায় না।'] } : {
+      h: 'Why is this not allowed?',
+      p: ['The set side and the reset side of the latch are driven at the same time (S = R = 1, S′ = R′ = 0 on a NAND latch, or preset and clear together).',
+        n ? 'In a NAND latch an active input is a 0, and a NAND gate with any 0 input always gives 1. So both gates give 1: Q = 1 and Q′ = 1.'
+          : 'In a NOR latch an active input is a 1, and a NOR gate with any 1 input always gives 0. So both gates give 0: Q = 0 and Q′ = 0.',
+        'Q′ is meant to be the opposite of Q. With Q = Q′ the circuit no longer stores one bit, so this input is forbidden.',
+        'Worse: if both inputs are released together, the two gates race and the final Q cannot be predicted.'] };
+    return B ? {
+      h: 'কেন Q অনিশ্চিত?',
+      p: ['যে দুটি input Q = Q′ করে রেখেছিল, সে দুটি একই মুহূর্তে সরানো হয়েছে।',
+        'এখন দুটি latch gate-ই “ধরে রাখো” input দেখে, আর দুটি output একসাথে বদলাতে শুরু করে।',
+        `কোন gate জিতবে তা gate-এর delay-এর খুব ছোট পার্থক্যের ওপর নির্ভর করে, তাই Q 0 বা 1 যেকোনোটি হতে পারে। এখানে Q = ${st.q} হয়েছে।`,
+        'এই কারণেও input-টি নিষিদ্ধ: এরপর ফল কী হবে আগে থেকে জানা যায় না।'] } : {
+      h: 'Why is Q unpredictable?',
+      p: ['The two inputs that forced Q = Q′ were removed at the same moment.',
+        'Now both latch gates see their “hold” input, and both outputs start to flip at once.',
+        `Which gate wins depends on tiny differences in gate delay, so Q can end at 0 or at 1. This time it settled at Q = ${st.q}.`,
+        'That is the second reason the input is forbidden: what comes after it cannot be known in advance.'] };
+  }
+  function fillWhy(st) {
+    const t = whyText(st);
+    pop.box.querySelector('.xwhy-h').textContent = t.h;
+    pop.box.querySelector('.xwhy-p').replaceChildren(...t.p.map((x) => { const li = document.createElement('li'); li.textContent = x; return li; }));
+  }
+  function placeWhy() {   /* put the box where it covers no switch, button or LED: beside the drawing first, then anywhere on screen */
+    if (!pop) return;
+    const r = pop.btn.getBoundingClientRect(), b = pop.box, W = innerWidth, H = innerHeight;
+    if (!r.width) { closeWhy(); return; }               // the button went away (figure switched or zoom closed)
+    const svg = pop.btn.closest('svg'), R = svg.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight, m = 10;
+    const ov = document.querySelector('.fz-ov.on'), scope = ov || document;
+    const keep = [...scope.querySelectorAll('[data-in], .xled, button, input, a[href], select, .fz-btn')].filter((e) => !b.contains(e))
+      .map((e) => e.getBoundingClientRect()).filter((q) => q.width && q.height && q.bottom > 0 && q.top < H && q.right > 0 && q.left < W);
+    const clampX = (x) => Math.min(Math.max(8, x), W - w - 8), clampY = (y) => Math.min(Math.max(8, y), H - h - 8);
+    const cands = [[R.right + m, r.bottom - h], [R.left - w - m, r.bottom - h], [r.right - w, R.bottom + m], [r.right - w, R.top - h - m], [r.right - w, r.top - h - m]];
+    for (const fy of [0.5, 0, 1]) for (const fx of [0.5, 1, 0]) cands.push([(W - w) * fx, (H - h) * fy]);
+    let best = null;
+    for (const [cx, cy] of cands) {
+      const x = clampX(cx), y = clampY(cy);
+      let cover = 0;
+      for (const q of keep) { const ox = Math.min(x + w, q.right) - Math.max(x, q.left), oy = Math.min(y + h, q.bottom) - Math.max(y, q.top); if (ox > 0 && oy > 0) cover += ox * oy; }
+      if (!best || cover < best.cover) best = { x, y, cover };
+      if (!cover) break;
+    }
+    b.style.left = best.x + 'px'; b.style.top = best.y + 'px';
+  }
+  function openWhy(btn, st) {
+    closeWhy();
+    const box = document.createElement('div'); box.className = 'xwhy'; box.setAttribute('role', 'dialog');
+    box.innerHTML = '<button type="button" class="xwhy-x" aria-label="Close">✕</button><p class="xwhy-h"></p><ul class="xwhy-p"></ul>';
+    document.body.appendChild(box); pop = { box, btn, sid: st.sid };
+    fillWhy(st); placeWhy(); box.setAttribute('aria-label', box.querySelector('.xwhy-h').textContent);
+    box.querySelector('.xwhy-x').addEventListener('click', (e) => { e.stopPropagation(); closeWhy(true); });
+    box.addEventListener('pointerdown', (e) => e.stopPropagation());
+    box.querySelector('.xwhy-x').focus({ preventScroll: true });
+  }
+  function closeWhy(refocus) {
+    if (!pop) return; const b = pop.btn; pop.box.remove(); pop = null;
+    if (refocus && b.isConnected) b.focus({ preventScroll: true });
+  }
+  window.addEventListener('keydown', (e) => { if (pop && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeWhy(true); } }, true);
+  document.addEventListener('pointerdown', (e) => { if (pop && !pop.box.contains(e.target) && !(e.target.closest && e.target.closest('.xq'))) closeWhy(); }, true);
+  window.addEventListener('resize', placeWhy); window.addEventListener('hashchange', () => closeWhy());
+  document.addEventListener('scroll', placeWhy, true);
   function act(g) {
     const svg = g.closest('svg.xsim'); if (!svg) return;
     const st = state(svg), k = g.dataset.in;
+    if (k === 'why') { if (pop && pop.btn === g) closeWhy(); else if (st.why) openWhy(g, st); return; }
     if (k === 'clk') {
       if (st.hit) return;
       st.hit = true; step(st, 1); paint(st);                  // the narrow pulse after the rising edge
