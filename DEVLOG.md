@@ -8,6 +8,33 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-08 15:23 UTC (published)
+
+**Prompt:** "For page 4, chapter 8, show two machines with figures. Add more details in moore, Mealy machines in intermediate and expert domain"
+
+**Prompt (follow-up):** "in slide 5 use real example instead of s0, s1, s3. Then generalize in following slides"
+
+**Changes (topic 8, built from `_build/m08.py`, 21 → 29 slides; `_build/ins.py` can now rewrite a slide in place with `REPLACE = {title: slide}`):**
+- **Slide 4, "States and machine types":** three short bullets (state, next state, output), then two block diagrams side by side.
+  - Moore: x → next-state logic → state register (CLK) → output logic → y, with the present state fed back.
+  - Mealy: the same, plus an orange wire taking x straight to the output logic.
+- **Slide 5, "States and machine types (cont.)":** the generic S0/S1/S2 figure is replaced by a real example, a doorbell button that must ring once per press however long it is held (input b, output r).
+  - Moore version, 3 states: Released (r = 0), Pressed (r = 1), Held (r = 0).
+  - Mealy version, 2 states: Released and Held, with r = 1 on the arrow Released → Held.
+  - Both machines are simulated in the build script. It checks one ring per press, and that the Moore output equals the Mealy output one clock later.
+- **New Intermediate slides that generalise the example:**
+  - **"From the example to the general machine":** the states are renamed S0, S1, S2. Moore and Mealy state tables are given, next state = δ(S, x), Moore y = λ(S), Mealy y = λ(S, x), and ⌈log₂N⌉ flip-flops (3 → 2, 2 → 1).
+  - **"Moore vs Mealy timing, step by step":** CLK, b, both states and both r waveforms over ten clocks, with a long press and a short press. It is stepped in four steps plus a summary: Mealy reacts at once; Moore one clock later for a whole clock; holding still gives one ring; a short press gives a short Mealy pulse.
+  - **"Moore or Mealy? A side-by-side comparison":** output dependency, diagram and table notation, states needed (doorbell 3 vs 2, 101 detector 4 vs 3), when the output changes, pulse length, and when to choose each.
+  - **"101 detector as a Mealy machine"** (after "Sequence detectors (cont.)"): a 3-state diagram with the detection on the orange arrow S2 → S1 labelled 1 / 1. The build script checks it against the 4-state Moore detector.
+- **Expert** (`_levels/08-state-machines.py`): "Moore vs Mealy in depth" is replaced by two slides after the comparison slide.
+  - **"Moore and Mealy machines, formally":** the 6-tuple definitions; Mealy → Moore by splitting states by their incoming output (doorbell Held → Pressed + Held); Moore → Mealy by moving outputs onto arrows and merging equivalent states; the n · |Λ| bound.
+  - **"Mealy outputs in hardware: glitches and registered outputs":** glitches and bounce pass through, synchronising and debouncing, short pulses, long combinational paths between machines, registered outputs, Medvedev machines.
+- The doorbell example is at Beginner too, because the B list's "States and machine types" covers its "(cont.)" slide. Levels: B 18 / I 29 / X 33 slides in this deck.
+- Bengali for all new Intermediate text (64 keys) is in `js/i18n/bn/08-state-machines.js`. Diagram text is only state names and symbols.
+- Games page: the "Finish the State Table" and "Draw the Q" cards open their game slides again. They still pointed at the old slide numbers from before the new slides in topics 7 and 8.
+- Checked at 1920 × 1080 at all three levels, in English and Bengali: the new slides fit and there are no JS errors. The only overflow is the "Demo: 101 sequence detector" slide, which was already there before this change.
+
 ## 2026-12-08 13:34 UTC
 
 **Prompt:** "For in depth section in different slides, some descriptions in normal slides also have different topics written in para format. (Example: In depth / Integer overflow is silent in Java: Integer.MAX_VALUE + 1 is -2147483648 (two's-complement wrap-around). Math.addExact(a, b) throws ArithmeticException instead. Floating point never overflows to an exception either: 1.0 / 0 is Infinity and 0.0 / 0 is NaN — but 1 / 0 on ints throws.) There are two different types of topics). Rewrite these in separate point formats. Read each slide of each chapter of each course again. And if different topics written in same para style, separate them in different paragraphs and point style. For high-lighting texts/region/figure, instead of only changing background of that line, use red boundary, arrow, etc for more focus (line by line code example. push changes to github"
