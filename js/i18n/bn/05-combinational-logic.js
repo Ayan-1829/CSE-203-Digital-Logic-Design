@@ -346,3 +346,8 @@ I18N_BN_ADD({
 "Full subtractor difference is": "Full subtractor-এর difference হলো",
 "Three-input XOR, as in a full adder sum.": "তিন-input XOR, full adder-এর sum-এর মতো।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

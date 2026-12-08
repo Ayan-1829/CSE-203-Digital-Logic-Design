@@ -215,3 +215,8 @@ I18N_BN_ADD({
 "101.101₂ equals": "101.101₂ সমান",
 "4+1 = 5, and 0.5 + 0.125 = 0.625.": "4+1 = 5, এবং 0.5 + 0.125 = 0.625।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

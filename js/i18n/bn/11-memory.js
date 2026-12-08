@@ -159,3 +159,10 @@ I18N_BN_ADD({
 "They cannot share": "এরা শেয়ার করতে পারে না",
 "Others stay in high impedance.": "অন্যরা high impedance-এ থাকে।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"Your phone has 8 GB of memory: more than 8 billion bytes. When an app asks for byte number 5,000,000,123, how does the hardware find that one byte in a few nanoseconds without searching?": "তোমার ফোনে 8 GB মেমরি: 800 কোটিরও বেশি বাইট। কোনো অ্যাপ যখন 5,000,000,123 নম্বর বাইটটি চায়, হার্ডওয়্যার খোঁজাখুঁজি না করে কয়েক ন্যানোসেকেন্ডে সেই একটি বাইট কীভাবে খুঁজে পায়?",
+"Like a postman with a perfect address book: every word in memory has a numbered house, and a decoder reads the address and opens exactly one door. This chapter shows how memory is organised into addressable words, how SRAM and DRAM keep their bits, and how small chips are wired into a big memory.": "নিখুঁত ঠিকানার খাতা হাতে এক ডাকপিয়নের মতো: মেমরির প্রতিটি ওয়ার্ডের একটি নম্বর-দেওয়া বাড়ি আছে, আর ডিকোডার ঠিকানা পড়ে ঠিক একটি দরজাই খোলে। এই অধ্যায়ে দেখবে মেমরি কীভাবে ঠিকানাযুক্ত ওয়ার্ডে সাজানো থাকে, SRAM ও DRAM কীভাবে বিট ধরে রাখে, আর ছোট ছোট চিপ জুড়ে কীভাবে বড় মেমরি বানানো হয়।",
+"In depth": "আরও গভীরে"
+});

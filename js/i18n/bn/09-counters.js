@@ -221,3 +221,8 @@ I18N_BN_ADD({
 "A 3-bit binary counter is clocked at 80 Hz. The frequency of Q2 is": "একটি 3-bit binary counter 80 Hz-এ clock পায়। Q2-এর frequency হলো",
 "80 / 2³ = 10 Hz.": "80 / 2³ = 10 Hz।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

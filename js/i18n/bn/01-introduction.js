@@ -102,3 +102,8 @@ I18N_BN_ADD({
 "They store data as analog charge": "এরা ডেটা analog charge হিসেবে রাখে",
 "Thresholds absorb small deviations.": "Threshold ছোট বিচ্যুতি শোষণ করে।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

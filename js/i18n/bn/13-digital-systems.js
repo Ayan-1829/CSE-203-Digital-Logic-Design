@@ -116,3 +116,10 @@ I18N_BN_ADD({
 "Nothing": "কিছুই না",
 "Most faults are wrong clocks, inputs or reset.": "বেশিরভাগ ত্রুটি ভুল clock, input বা reset।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে",
+"This chapter goes beyond the course syllabus, so it is part of the Expert level.": "এই অধ্যায়টি কোর্সের সিলেবাসের বাইরে, তাই এটি বিশেষজ্ঞ স্তরের অংশ।",
+"Open it at Expert level": "বিশেষজ্ঞ স্তরে খুলুন"
+});

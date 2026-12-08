@@ -731,3 +731,8 @@ I18N_BN_ADD({
 "The JK excitation for the transition 0 → 1 is": "0 → 1 পরিবর্তনের জন্য JK excitation হলো",
 "Set is J=1, and K does not matter.": "Set হলো J=1, এবং K-তে কিছু যায় আসে না।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

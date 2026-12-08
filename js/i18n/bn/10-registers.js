@@ -99,3 +99,10 @@ I18N_BN_ADD({
 "only count": "কেবল গুনতে",
 "It combines all the register operations.": "এটি register-এর সব operation একত্র করে।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে",
+"This chapter goes beyond the course syllabus, so it is part of the Expert level.": "এই অধ্যায়টি কোর্সের সিলেবাসের বাইরে, তাই এটি বিশেষজ্ঞ স্তরের অংশ।",
+"Open it at Expert level": "বিশেষজ্ঞ স্তরে খুলুন"
+});

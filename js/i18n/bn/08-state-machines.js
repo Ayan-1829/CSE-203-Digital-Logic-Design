@@ -152,3 +152,8 @@ I18N_BN_ADD({
 "removed from the flip-flops": "flip-flop থেকে সরিয়ে দেওয়া উচিত",
 "Otherwise noise can lock the machine.": "নইলে noise machine-কে আটকে দিতে পারে।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

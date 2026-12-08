@@ -306,3 +306,8 @@ I18N_BN_ADD({
 "For variables A, B, C the minterm m₅ is": "Variable A, B, C-র জন্য minterm m₅ হলো",
 "A + A′B simplifies to": "A + A′B সরল হয়"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

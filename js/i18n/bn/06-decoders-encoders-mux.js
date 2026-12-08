@@ -367,3 +367,8 @@ I18N_BN_ADD({
 "It resolves conflicts.": "এটি দ্বন্দ্ব মেটায়।",
 "An 8-to-1 MUX needs how many select lines?": "একটি 8-to-1 MUX-এ কতগুলো select লাইন লাগে?"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

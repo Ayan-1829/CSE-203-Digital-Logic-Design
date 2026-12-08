@@ -171,3 +171,8 @@ I18N_BN_ADD({
 "Only in POS": "কেবল POS-এ",
 "X is free to be 1 or 0, so use it only when it helps.": "X 1 বা 0 হতে স্বাধীন, তাই কেবল সাহায্য করলেই ব্যবহার করুন।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

@@ -160,3 +160,8 @@ I18N_BN_ADD({
 "Which device has a fixed AND array (a full decoder) and a programmable OR array?": "কোন device-এ একটি স্থির AND array (পূর্ণ decoder) ও একটি programmable OR array আছে?",
 "The ROM decoder makes every minterm.": "ROM decoder প্রতিটি minterm তৈরি করে।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

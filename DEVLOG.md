@@ -4,9 +4,55 @@ A running log of changes made to this site. Each entry records the date/time
 of the update, the prompt given to the AI assistant, and a summary of what
 was actually changed. New entries are added to the top.
 
-**Note:** this `v5` folder is a fork of `v4`, created for the slide-annotation feature below. Everything above this line is inherited history from `v4` (unchanged); `v4` itself was left untouched.
+**Note:** this `v6 Three levels` folder is a fork of `v5`, made for the three-levels feature below. The entries under it are inherited history from `v5`, which was left untouched (`v5` itself was a fork of `v4`).
 
 ---
+
+## 2026-12-08 12:10 UTC (local only, not published)
+
+**Prompt:** "For the tables, use the same georgia font as other text. Make sure, in normal view the width of the tables doesn't cutout the words. For example for some column width in normal window view (not zoomed), the table width cuts a word. Make sure no table has this problem."
+
+**Changes (shared `_tools/levels/tables.css`, appended to `css/levels.css` by the build; same fix in every course's Three-levels folder):**
+- Table cells now use Georgia, like the rest of the text. Before, truth tables, K-map tables, memory tables and the `table.doc` cells with formulas used IBM Plex Mono. `<code>` inside a cell keeps its code font. Georgia's numerals are old-style, the same as in headings and paragraphs; `tabular-nums` keeps columns of 0s and 1s aligned.
+- No word is split across two lines inside a table any more. The cause was `overflow-wrap:anywhere` on `table.doc` cells, which lets a column shrink below its longest word. Cells now break only between words, so a column is always at least as wide as its longest word.
+- Grid tables (`table.tt`) have slightly less side padding (8 px instead of 10 px), so wide tables fit a 1280-px window.
+- Checked in a browser on every slide and page at 1280×720, 1366×768 (English and Bengali), 1440×900, 1536×864 and 1920×1080: no split words and no table wider than its slide.
+
+## 2026-12-07 17:41 UTC (local only, not published)
+
+**Prompt:** "https://ayan-1829.github.io/ See the syllabus from this website for each course and keep them in intermediate level. Important topics in Beginner. And add more descriptions excepts these topics should be kept in the expert level. Recheck every slide, every contents and update"
+
+**Changes (levels rebuilt from `../_levels/`; v5 is unchanged):** compared every slide with the CSE 203 syllabus on the homepage (11 rows, 32 linked sub-topics).
+- **Beginner** now includes every sub-topic the syllabus links to; added "Subtraction needs a borrow" (Subtractors), which was Intermediate only. Beginner: 219 slides.
+- **Beyond the syllabus → Expert only** (Intermediate: 410 slides, was 451):
+  - Topic 10 (Registers) and topic 13 (Digital Systems & Practice) are not in the syllabus, so the whole chapters are Expert. At Beginner and Intermediate the chapter shows only its title slide, with a note and an "Open it at Expert level" button; links to them on the home, course and games pages carry an "Expert" tag.
+  - Topic 11: error detection and correction (Hamming code, SEC-DED, its truth table, Worked example 3 and the Hamming Fixer game). The syllabus lists only RAM and memory decoding. The chapter opener now has a memory-addressing hook below Expert (Bengali included), and the Beginner game is Memory Match.
+- **Expert:** 498 slides, unchanged — all of the above plus the in-depth slides and boxes from the previous entry.
+
+## 2026-12-07 16:50 UTC (local only, not published)
+
+**Prompt:** "For each course, make new folder (version) mentioning this change and apply this 3 level (v5 Three levels). Keep the option in the settings/menu icon. For expert and more descriptions, in depth knowledge. Take time to think compare and update for each course, each slide." Follow-up: "The contents inside the single slide should also change." (Earlier: "For beginner/easy level, keep less slides, less descriptions, only necessary things, then intermediate/mid level, add some advanced topics. and Expert/hard level keep full details of all topics in depth descriptions. … By default mid level will be selected.")
+
+**Changes (built with `_tools/levels/apply.py` from specs in `../_levels/`; v5 is unchanged):**
+- **Three learning levels.** Beginner, Intermediate (the default; the same content as v5) and Expert. The choice is in the ☰ menu (new "Level" section at the top) on deck pages and in book view. It is remembered per course, and `?level=beginner|intermediate|expert` also sets it. The footer next to the slide counter shows the current level.
+- **Beginner:** 248 of 451 slides. Kept: the concept slides, key circuits, one demo, Worked example 1, Practice (1 of 2) and the first game. Inside the kept slides, the "Explore further" app links and the Inside-the-Computer boxes are left out, and a few long slides are shortened.
+- **Expert:** 498 slides. Every deck has 3–4 new in-depth slides (badge "Expert") and "In depth" boxes on existing slides; the 7 boxes too long to fit under their slide got a slide of their own. Topics:
+  - 01: CMOS gates; abstraction and Moore's law; counting Boolean functions.
+  - 02: why 2's complement works; IEEE 754; parity and CRC.
+  - 03: functional completeness and Shannon expansion; delay and fan-out; XOR; hazards.
+  - 04: 5- and 6-variable maps; Quine–McCluskey; multi-level logic.
+  - 05: carry-lookahead; status flags; multipliers.
+  - 06: tri-state buses; barrel shifters; interrupt priority.
+  - 07: setup/hold timing; metastability; flip-flops in FPGAs.
+  - 08: Moore vs Mealy; FSMs in Verilog; real-world state machines.
+  - 09: counter speed; LFSRs; counters in real systems.
+  - 10: register files; datapath and control; SPI and the 74HC595.
+  - 11: memory hierarchy; inside DRAM; flash and ECC.
+  - 12: FPGAs; the HDL design flow; ROM uses.
+  - 13: a CPU built from the course's blocks; Verilog; where to go next.
+- Links: slide links use the full-deck number (`#n=`), so they land on the right slide at every level. Outline entries whose slides are all hidden at a level disappear.
+- New Expert text is English only (the "In depth" label and level names are translated). Bengali for the existing slides is unchanged.
+
 
 ## 2026-12-07 18:15 UTC (published)
 
