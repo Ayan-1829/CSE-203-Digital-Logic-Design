@@ -8,6 +8,16 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-08 13:18 UTC
+
+**Prompt:** "For any new updates, use small red circular notification on the area. For example, in menu new updates (levels) are added. so make it notified for the first time for the users. Update my portfolio with exact page locations with topics. new cards etc"
+
+**Changes (shared `_tools/levels/levels.js` and `levels.css`; same in every course):**
+- A small red dot now marks a new feature until the reader has seen it. For the learning levels it sits on the ☰ menu button and beside the "Level" heading inside the menu. Opening the menu and closing it again (or picking a level) counts as seen, remembered per course in this browser. The dot stops appearing after 8 March 2027.
+- To announce a later update, add a key to `NEWS` in `levels.js` and put `data-new="<key>"` on the new item.
+- This site's outline links were checked and already point at the right slides; no slide numbers changed. The portfolio's CSE 203 syllabus links now use full-deck numbers (`#n=`), so they open the same slide at every level.
+- The two entries below were published on 2026-12-08 with the three-levels release.
+
 ## 2026-12-08 12:10 UTC (local only, not published)
 
 **Prompt:** "For the tables, use the same georgia font as other text. Make sure, in normal view the width of the tables doesn't cutout the words. For example for some column width in normal window view (not zoomed), the table width cuts a word. Make sure no table has this problem."
