@@ -8,6 +8,21 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-08 13:34 UTC
+
+**Prompt:** "For in depth section in different slides, some descriptions in normal slides also have different topics written in para format. (Example: In depth / Integer overflow is silent in Java: Integer.MAX_VALUE + 1 is -2147483648 (two's-complement wrap-around). Math.addExact(a, b) throws ArithmeticException instead. Floating point never overflows to an exception either: 1.0 / 0 is Infinity and 0.0 / 0 is NaN — but 1 / 0 on ints throws.) There are two different types of topics). Rewrite these in separate point formats. Read each slide of each chapter of each course again. And if different topics written in same para style, separate them in different paragraphs and point style. For high-lighting texts/region/figure, instead of only changing background of that line, use red boundary, arrow, etc for more focus (line by line code example. push changes to github"
+
+**Changes:**
+- "In depth" boxes, all courses: each box that mixed topics is now a bullet list with one topic per point. A follow-on sentence, such as a fix or a reason, stays in the same point as the claim it belongs to. This affected 203 of the 243 boxes across the courses; 23 of them are in this course (in `_levels/*.py`).
+- Long slide paragraphs with several topics became bullet lists (`ul.lv-pts`). In this course that is 20 slides, for example "Analog and digital signals", "Binary codes: BCD, Gray and ASCII", "Karnaugh maps", "Master-slave JK flip-flop", "MOD-N and truncated counters", "RAM: SRAM and DRAM", "Error detection and correction" and "Inside a CPU". Where the last sentence introduces the figure below ("depends on the flip-flop's active edge:"), it stays a paragraph after the list.
+- The Bengali of every split paragraph was split the same way, sentence for sentence. The new keys are in `_tools/i18n/bn-master.json` and `v5/js/i18n/bn/*.js`, so Bengali mode shows the same points.
+- Highlights (shared `_tools/levels/focus.css`, appended to `css/levels.css`):
+  - A highlighted line, cell, row, region or figure part now gets a red boundary instead of only a tinted background.
+  - Highlighted lines also get a red arrow: code-tracer lines, step-through equations and list steps.
+  - This covers highlighted truth-table cells and rows, K-map cells, the memory table's selected row, block-diagram blocks in step-throughs and the circuit-figure highlights.
+  - The red is #D92D20 in light mode and #FF6A5E in dark mode.
+- Left as prose: "Why this matters" stories, quiz questions, and paragraphs that are one topic.
+
 ## 2026-12-08 13:18 UTC
 
 **Prompt:** "For any new updates, use small red circular notification on the area. For example, in menu new updates (levels) are added. so make it notified for the first time for the users. Update my portfolio with exact page locations with topics. new cards etc"

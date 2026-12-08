@@ -114,7 +114,10 @@ I18N_BN_ADD({
 "Clock and input assumptions": "Clock ও input সম্পর্কে অনুমান",
 "The package size": "Package-এর আকার",
 "Nothing": "কিছুই না",
-"Most faults are wrong clocks, inputs or reset.": "বেশিরভাগ ত্রুটি ভুল clock, input বা reset।"
+"Most faults are wrong clocks, inputs or reset.": "বেশিরভাগ ত্রুটি ভুল clock, input বা reset।",
+"A CPU has a <b>datapath</b> (registers, ALU, buses) and a <b>control unit</b>. The control unit is a finite state machine that decodes instructions and coordinates the datapath.": "একটি CPU-তে একটি <b>datapath</b> (register, ALU, bus) ও একটি <b>control unit</b> থাকে। Control unit হলো একটি finite state machine যা instruction decode করে datapath সমন্বয় করে।",
+"The CPU talks to memory over an address bus, a data bus and a control bus.": "CPU একটি address bus, একটি data bus ও একটি control bus দিয়ে memory-র সাথে কথা বলে।",
+"A 4-bit ALU combines an adder-subtractor and logic gates, with select lines that choose the result through multiplexers.": "একটি 4-bit ALU একটি adder-subtractor ও logic gate একত্র করে, select লাইন multiplexer-এর মাধ্যমে ফল বাছে।"
 });
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */

@@ -97,7 +97,13 @@ I18N_BN_ADD({
 "hold, shift left, shift right and load in parallel": "ধরে রাখতে, shift left, shift right এবং parallel-এ load করতে",
 "only load in parallel": "কেবল parallel-এ load করতে",
 "only count": "কেবল গুনতে",
-"It combines all the register operations.": "এটি register-এর সব operation একত্র করে।"
+"It combines all the register operations.": "এটি register-এর সব operation একত্র করে।",
+"An n-bit register is n flip-flops sharing a clock, each storing one bit.": "একটি n-bit register হলো একটি clock শেয়ার করা n টি flip-flop, প্রত্যেকে একটি bit রাখে।",
+"Common controls: <b>clear</b> (force 0), <b>load</b> (accept new data), <b>enable</b> (allow change). With load = 1 the register accepts data on the next clock edge, and with load = 0 it holds.": "সাধারণ control: <b>clear</b> (0 করা), <b>load</b> (নতুন ডেটা গ্রহণ), <b>enable</b> (পরিবর্তন অনুমোদন)। load = 1 হলে register পরের clock edge-এ ডেটা গ্রহণ করে, আর load = 0 হলে ধরে রাখে।",
+"Operations: load, clear, hold, shift, transfer. In <b>parallel load</b> all bits enter in the same clock cycle.": "Operation: load, clear, hold, shift, transfer। <b>Parallel load</b>-এ সব bit একই clock cycle-এ ঢোকে।",
+"CPUs use registers for operands, addresses, instructions and status: general-purpose registers, the program counter, the instruction register and the status register.": "CPU operand, address, instruction ও status-এর জন্য register ব্যবহার করে: general-purpose register, program counter, instruction register ও status register।",
+"A <b>register file</b> holds several registers, and selected ones feed the ALU.": "একটি <b>register file</b> কয়েকটি register রাখে, এবং বাছাই করাগুলো ALU-তে যায়।",
+"Registers are very fast and small. Main memory has more capacity and is slower.": "Register খুব দ্রুত ও ছোট। Main memory-র ধারণক্ষমতা বেশি এবং এটি ধীর।"
 });
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */

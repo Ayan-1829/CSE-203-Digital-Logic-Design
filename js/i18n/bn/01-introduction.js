@@ -100,7 +100,12 @@ I18N_BN_ADD({
 "Signals fall in discrete ranges, so small deviations decode to the same bit": "Signal বিচ্ছিন্ন পরিসরে পড়ে, তাই ছোট বিচ্যুতি একই bit-এ decode হয়",
 "They never use clocks": "এরা কখনো clock ব্যবহার করে না",
 "They store data as analog charge": "এরা ডেটা analog charge হিসেবে রাখে",
-"Thresholds absorb small deviations.": "Threshold ছোট বিচ্যুতি শোষণ করে।"
+"Thresholds absorb small deviations.": "Threshold ছোট বিচ্যুতি শোষণ করে।",
+"An analog signal changes continuously and can take any value in a range. Noise shifts the value and nothing in the signal tells you it happened.": "একটি analog signal নিরবচ্ছিন্নভাবে বদলায় এবং একটি পরিসরের যেকোনো মান নিতে পারে। Noise মান সরিয়ে দেয় এবং signal-এ কিছুই বলে না যে তা ঘটেছে।",
+"A digital signal uses ranges: any voltage below a low threshold reads as logic 0 (LOW), and any voltage above a high threshold reads as logic 1 (HIGH). Small noise leaves the decoded bit unchanged.": "একটি digital signal পরিসর ব্যবহার করে: নিম্ন সীমার নিচের যেকোনো voltage logic 0 (LOW), এবং উচ্চ সীমার ওপরের যেকোনো voltage logic 1 (HIGH) হিসেবে পড়া হয়। অল্প noise-এ decode করা bit বদলায় না।",
+"Each step is still just 1024 times the last one — a typical laptop drive is measured in GB or TB today, while PB and EB are the scale data centres and cloud-storage providers deal in (Google and Facebook each store several EB of data).": "প্রতিটি ধাপ এখনো আগেরটির ঠিক 1024 গুণ — আজকের একটি সাধারণ ল্যাপটপ ড্রাইভ মাপা হয় GB বা TB-তে, আর PB ও EB হলো ডেটা সেন্টার ও cloud-storage প্রদানকারীদের মাপকাঠি (Google ও Facebook প্রত্যেকে কয়েক EB ডেটা রাখে)।",
+"That's also why a drive advertised as “500 GB” shows up as less in your file explorer: storage manufacturers use the decimal definition (1 KB = 1000 bytes exactly, the SI prefix), while operating systems usually report the binary value above.": "এ কারণেই “500 GB” বলে বিজ্ঞাপিত ড্রাইভ আপনার file explorer-এ কম দেখায়: storage নির্মাতারা দশমিক সংজ্ঞা ব্যবহার করে (1 KB = ঠিক 1000 byte, SI prefix), আর অপারেটিং সিস্টেম সাধারণত ওপরের binary মান দেখায়।",
+"The unambiguous binary names are <b>KiB</b>, <b>MiB</b>, <b>GiB</b>, <b>TiB</b>, <b>PiB</b> and <b>EiB</b> (kibi-, mebi-, gibi-, tebi-, pebi-, exbi-byte) — but “KB/MB/GB/TB” gets used loosely for both in everyday speech, which is exactly where the confusion comes from.": "দ্ব্যর্থহীন binary নামগুলো হলো <b>KiB</b>, <b>MiB</b>, <b>GiB</b>, <b>TiB</b>, <b>PiB</b> ও <b>EiB</b> (kibi-, mebi-, gibi-, tebi-, pebi-, exbi-byte) — কিন্তু দৈনন্দিন কথায় “KB/MB/GB/TB” দুটোর জন্যই ঢিলেঢালাভাবে ব্যবহৃত হয়, আর বিভ্রান্তি ঠিক সেখান থেকেই আসে।"
 });
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */

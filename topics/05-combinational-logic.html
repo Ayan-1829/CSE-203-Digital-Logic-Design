@@ -317,7 +317,7 @@
 
 <div data-lv="2" class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/ic-74283.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">74LS283 chip (4-bit adder)</span></a></div>
 </div></section><section class="slide lv-x" data-lv="3" data-title="BCD adder — in depth" aria-label="BCD adder — in depth" tabindex="-1"><div class="slide-inner">
-<p class="kicker">BCD adder</p><h2>BCD adder — in depth</h2><p>Why add 6? A 4-bit group counts 0–15, but BCD uses only 0–9; the six codes 1010–1111 are skipped. Adding 0110 jumps over them and produces the decimal carry. The correction condition C = K + Z₈Z₄ + Z₈Z₂ is 1 when the binary sum is ≥ 10. Old CPUs had decimal-adjust instructions (x86 <code>DAA</code>) for exactly this.</p>
+<p class="kicker">BCD adder</p><h2>BCD adder — in depth</h2><ul><li>Why add 6? A 4-bit group counts 0–15, but BCD uses only 0–9; the six codes 1010–1111 are skipped. Adding 0110 jumps over them and produces the decimal carry.</li><li>The correction condition C = K + Z₈Z₄ + Z₈Z₂ is 1 when the binary sum is ≥ 10.</li><li>Old CPUs had decimal-adjust instructions (x86 <code>DAA</code>) for exactly this.</li></ul>
 </div></section>
 
 <section data-lv="2" class="slide " data-title="BCD correction: every sum" aria-label="BCD correction: every sum" tabindex="-1"><div class="slide-inner concept">

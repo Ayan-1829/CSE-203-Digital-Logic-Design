@@ -213,7 +213,11 @@ I18N_BN_ADD({
 "First bit 1; 1⊕1=0; 0⊕1=1; 1⊕0=1 → 1011.": "প্রথম bit 1; 1⊕1=0; 0⊕1=1; 1⊕0=1 → 1011।",
 "One hexadecimal digit represents how many bits?": "একটি hexadecimal অঙ্ক কতগুলো bit প্রকাশ করে?",
 "101.101₂ equals": "101.101₂ সমান",
-"4+1 = 5, and 0.5 + 0.125 = 0.625.": "4+1 = 5, এবং 0.5 + 0.125 = 0.625।"
+"4+1 = 5, and 0.5 + 0.125 = 0.625.": "4+1 = 5, এবং 0.5 + 0.125 = 0.625।",
+"<b>Gray code</b> changes only one bit between neighbouring values.": "<b>Gray code</b> পাশাপাশি মানের মধ্যে কেবল একটি bit বদলায়।",
+"Binary to Gray: keep the first bit, then XOR each bit with the bit to its left.": "Binary থেকে Gray: প্রথম bit রাখুন, তারপর প্রতিটি bit-কে তার বাঁয়ের bit-এর সাথে XOR করুন।",
+"Gray to binary: keep the first bit, then XOR the previous binary bit with the current Gray bit.": "Gray থেকে binary: প্রথম bit রাখুন, তারপর আগের binary bit-কে বর্তমান Gray bit-এর সাথে XOR করুন।",
+"It is used in rotary encoders and in K-map ordering.": "এটি rotary encoder ও K-map-এর ক্রমে ব্যবহৃত হয়।"
 });
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */

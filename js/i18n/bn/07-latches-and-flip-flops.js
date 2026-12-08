@@ -729,7 +729,16 @@ I18N_BN_ADD({
 "Which input combination is invalid for a NOR SR latch?": "একটি NOR SR latch-এর জন্য কোন input সংমিশ্রণ অবৈধ?",
 "Both outputs go to 0.": "দুটি output-ই 0 হয়ে যায়।",
 "The JK excitation for the transition 0 → 1 is": "0 → 1 পরিবর্তনের জন্য JK excitation হলো",
-"Set is J=1, and K does not matter.": "Set হলো J=1, এবং K-তে কিছু যায় আসে না।"
+"Set is J=1, and K does not matter.": "Set হলো J=1, এবং K-তে কিছু যায় আসে না।",
+"For each one we follow the same path: <b>1</b> block diagram, <b>2</b> circuit diagram and truth table, <b>3</b> characteristic equation step by step, <b>4</b> operation, then an interactive circuit.": "প্রতিটির জন্য আমরা একই পথে চলব: <b>1</b> block diagram, <b>2</b> circuit diagram ও truth table, <b>3</b> ধাপে ধাপে characteristic equation, <b>4</b> কার্যপ্রণালী, তারপর একটি interactive circuit।",
+"Preset and clear come after the SR flip-flop.": "SR flip-flop-এর পরে আসবে preset ও clear।",
+"After that: excitation tables, conversion between flip-flops and their applications.": "এরপর: excitation table, এক flip-flop থেকে আরেকটিতে রূপান্তর এবং তাদের প্রয়োগ।",
+"A master-slave JK flip-flop chains two clocked SR latches so the circuit changes state only once per clock cycle, even when J = K = 1.": "একটি master-slave JK flip-flop দুটি clocked SR latch যুক্ত করে, যাতে J = K = 1 হলেও circuit প্রতি clock cycle-এ একবারই অবস্থা বদলায়।",
+"The <b>master</b> latch is enabled while the clock is high and follows J and K; the <b>slave</b> latch is enabled while the clock is low (its clock input is the inverted clock) and simply copies whatever the master is holding.": "<b>master</b> latch clock উঁচু থাকার সময় enable থাকে এবং J ও K অনুসরণ করে; <b>slave</b> latch clock নিচু থাকার সময় enable থাকে (এর clock input উল্টানো clock) এবং master যা ধরে রেখেছে কেবল তা কপি করে।",
+"Because the master and slave are never active at the same time, the master's new output can't loop back through the slave and re-trigger itself — this is what removes the <b>race-around</b> problem of a plain level-triggered JK.": "Master ও slave কখনো একসাথে সক্রিয় নয় বলে master-এর নতুন output slave হয়ে ফিরে এসে নিজেকে আবার চালু করতে পারে না — এটাই সাধারণ level-triggered JK-র <b>race-around</b> সমস্যা দূর করে।",
+"With J = K = 1: while the clock is high, the master toggles once to its new value and then sits still for the rest of the high phase, since it cannot see its own new output until the next clock cycle.": "J = K = 1 হলে: clock উঁচু থাকার সময় master একবার নতুন মানে toggle করে তারপর উঁচু অংশের বাকি সময় স্থির থাকে, কারণ পরের clock cycle পর্যন্ত এটি নিজের নতুন output দেখতে পায় না।",
+"When the clock falls, the slave copies that single new value through to Q.": "Clock পড়লে slave সেই একক নতুন মান Q-তে কপি করে।",
+"Net result: exactly one toggle per clock cycle.": "মোট ফল: প্রতি clock cycle-এ ঠিক একটি toggle।"
 });
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */

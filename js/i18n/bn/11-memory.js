@@ -5,7 +5,6 @@ I18N_BN_ADD({
 "= XOR of bits 5, 6, 7, 12 = 1⊕0⊕0⊕0 = 1": "= বিট 5, 6, 7, 12-এর XOR = 1⊕0⊕0⊕0 = 1",
 "= XOR of bits 9, 10, 11, 12 = 0⊕1⊕0⊕0 = 1": "= বিট 9, 10, 11, 12-এর XOR = 0⊕1⊕0⊕0 = 1",
 "each check bit covers the positions whose number contains it: P1 → 1, 3, 5, 7, …": "প্রতিটি check বিট সেই অবস্থানগুলো ঢাকে যাদের নম্বরে সেটি আছে: P1 → 1, 3, 5, 7, …",
-
 "Topic 11 of 13": "টপিক 11 / 13",
 "How memory is organised, decoded and expanded, and how errors are detected and corrected.": "Memory কীভাবে সংগঠিত, decode ও প্রসারিত হয়, এবং error কীভাবে শনাক্ত ও সংশোধন করা হয়।",
 "When Voyager 1 beams a photo home from over 15 billion miles away and cosmic rays casually flip a few of its bits mid-flight, how does the picture still turn out fine?": "Voyager 1 যখন 15 বিলিয়ন মাইলেরও বেশি দূর থেকে একটি ছবি পাঠায় এবং মহাজাগতিক রশ্মি পথে এর কয়েকটি bit উল্টে দেয়, তবুও ছবিটি কীভাবে ঠিক আসে?",
@@ -157,7 +156,14 @@ I18N_BN_ADD({
 "Tri-state outputs, with only the selected device driving": "Tri-state output, কেবল বাছাই করা device চালায়",
 "Each uses a different clock": "প্রত্যেকে ভিন্ন clock ব্যবহার করে",
 "They cannot share": "এরা শেয়ার করতে পারে না",
-"Others stay in high impedance.": "অন্যরা high impedance-এ থাকে।"
+"Others stay in high impedance.": "অন্যরা high impedance-এ থাকে।",
+"Random-access memory can be read and written at any address in the same time.": "Random-access memory যেকোনো address-এ একই সময়ে পড়া ও লেখা যায়।",
+"<b>SRAM</b> uses bistable cells, needs no refresh and is fast, but its cost and size rule it out as a computer's main memory — it is used for the much smaller <b>cache</b> instead.": "<b>SRAM</b> bistable cell ব্যবহার করে, refresh লাগে না এবং দ্রুত, তবে এর খরচ ও আকারের জন্য এটি কম্পিউটারের main memory হতে পারে না — এর বদলে এটি অনেক ছোট <b>cache</b>-এ ব্যবহৃত হয়।",
+"<b>DRAM</b> stores charge in a capacitor, so it must be refreshed periodically, but it draws less power and packs more bits per chip, which is why it does the job of main memory.": "<b>DRAM</b> একটি capacitor-এ charge রাখে, তাই এটি নিয়মিত refresh করতে হয়, তবে এটি কম শক্তি নেয় এবং প্রতি chip-এ বেশি bit রাখে, তাই এটি main memory-র কাজ করে।",
+"Both lose their contents without power.": "দুটোই বিদ্যুৎ ছাড়া বিষয়বস্তু হারায়।",
+"A <b>parity</b> bit detects any single-bit error but cannot say which bit.": "একটি <b>parity</b> bit যেকোনো single-bit error শনাক্ত করে কিন্তু কোন bit তা বলতে পারে না।",
+"A <b>Hamming code</b> places check bits at the power-of-two positions (1, 2, 4, …). Recomputing the checks after a read gives a <b>syndrome</b>, which is the position of a single wrong bit, so it can be flipped back.": "একটি <b>Hamming code</b> 2-এর ঘাতের অবস্থানে (1, 2, 4, …) check bit রাখে। পড়ার পরে check আবার গণনা করলে একটি <b>syndrome</b> পাওয়া যায়, যা একটি ভুল bit-এর অবস্থান, তাই সেটি আবার উল্টে দেওয়া যায়।",
+"Adding one overall parity bit gives <b>SEC-DED</b>: single-error correction and double-error detection.": "একটি সামগ্রিক parity bit যোগ করলে পাওয়া যায় <b>SEC-DED</b>: single-error সংশোধন ও double-error শনাক্তকরণ।"
 });
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */

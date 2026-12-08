@@ -150,7 +150,12 @@ I18N_BN_ADD({
 "checked so the circuit recovers to a valid state": "যাচাই করা উচিত যাতে circuit একটি বৈধ state-এ ফেরে",
 "given the same code as S0": "S0-এর মতো একই code দেওয়া উচিত",
 "removed from the flip-flops": "flip-flop থেকে সরিয়ে দেওয়া উচিত",
-"Otherwise noise can lock the machine.": "নইলে noise machine-কে আটকে দিতে পারে।"
+"Otherwise noise can lock the machine.": "নইলে noise machine-কে আটকে দিতে পারে।",
+"Two states are <b>equivalent</b> if, for every input, they give the same output and go to the same or equivalent states. Equivalent states can be merged, which saves flip-flops and logic.": "দুটি state <b>সমতুল্য</b> যদি প্রতিটি input-এর জন্য এরা একই output দেয় এবং একই বা সমতুল্য state-এ যায়। সমতুল্য state মিলিয়ে দেওয়া যায়, যাতে flip-flop ও logic বাঁচে।",
+"Procedure: build the state table, find rows that match, merge them (replace the removed state everywhere), and repeat until nothing more merges.": "পদ্ধতি: state table তৈরি করুন, মিলে যাওয়া সারি খুঁজুন, এদের মেলান (সরানো state-কে সর্বত্র প্রতিস্থাপন করুন), এবং আর কিছু না মেলা পর্যন্ত পুনরাবৃত্তি করুন।",
+"A sequence detector watches a serial input and raises its output when a target pattern, such as 101, appears. It must remember recent bits, so it needs states.": "একটি sequence detector একটি serial input দেখে এবং 101-এর মতো একটি লক্ষ্য pattern এলে output তোলে। এটিকে সাম্প্রতিক bit মনে রাখতে হয়, তাই state লাগে।",
+"With <b>overlapping</b> detection, the tail of one match can begin the next: 10101 contains two matches of 101.": "<b>Overlapping</b> শনাক্তকরণে একটি মিলের লেজ পরেরটি শুরু করতে পারে: 10101-এ 101-এর দুটি মিল আছে।",
+"Try both machine types in the demo below and look at the D flip-flop equations it derives.": "নিচের ডেমোতে দুই ধরনের machine চেষ্টা করুন এবং এর বের করা D flip-flop সমীকরণ দেখুন।"
 });
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
