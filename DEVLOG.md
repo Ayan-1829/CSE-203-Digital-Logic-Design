@@ -8,6 +8,39 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-09 03:53 UTC
+
+**Prompt:** "In CSE-308 chapter 9, details about UX, UI is given about the experience and design. Can you check these courses agaist those laws, suggessions, colour checks. Pass them if it follows otherwise make changes to the UI for all courses."
+
+**Changes (shared across all course sites; new `_tools/levels/ux.css`, appended to `css/levels.css` by the build):**
+- **The audit:** every page was checked in light mode, dark mode and on a phone against the rules in CSE-308 Topic 9.
+  - The rules: WCAG 2.2 AA contrast; 24 px targets, 44 px on touch screens; body text of 16 px; 45–75 characters per line; no colour-only meaning; visible focus; labels and alt text.
+  - Already passing: focus outlines, field labels, alt text, icon contrast, Nielsen-style status (slide counter, progress bar), Back/Next and the 404 page.
+- **Contrast in this course:** the "1" bits in the binary converters were white on light blue in dark mode (2.6:1). They now use a deeper fill.
+- **Contrast fixes shared by all courses:**
+  - code line numbers and comments;
+  - in dark mode, a deeper accent fill behind white text: primary buttons, chapter badges, "Skip to content" and the "this site" tag.
+- **Touch screens (44 px targets):**
+  - toolbar icons, Slides/Book, Previous/Next;
+  - the converter mode buttons, Check / New question / Show answer and the answer and search fields.
+- **Small targets everywhere (now at least 24 px):**
+  - "Show the answer" toggles: an invisible larger hit area, so nothing moves;
+  - top links (All topics, Practice, Quick reference) and table links ("Open").
+  - Checklist boxes no longer shrink on phones.
+- **Readability:**
+  - Justified text stays, with hyphenation turned on to close wide word gaps on phones. Words inside tables are still never split.
+  - Reading-page paragraphs are limited to about 72 characters per line.
+  - Table text on non-slide pages is at least 16 px.
+  - The developer card's small labels and note are larger.
+- **Never colour alone:** the red "new" dot now also says "(new)" to screen readers.
+- **Course outline page:** a search script for a box that isn't on that page threw a JavaScript error; it is now skipped.
+- **Checks:**
+  - no contrast failures in light, dark or on the phone;
+  - JavaScript errors 0 on all 179 pages;
+  - overflowing slides at 1920×1080 unchanged from before: Intermediate 58 (Bengali 59), Expert 58, all on existing interactive slides.
+
+---
+
 ## 2026-12-08 15:23 UTC (published)
 
 **Prompt:** "For page 4, chapter 8, show two machines with figures. Add more details in moore, Mealy machines in intermediate and expert domain"
