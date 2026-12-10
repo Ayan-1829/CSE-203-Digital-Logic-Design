@@ -65,7 +65,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">How do those scrolling LED signs, or a string of slightly-too-enthusiastic Christmas lights, shuffle their pattern one step over, forever?</p><p>A shift register: a conga line of flip-flops, each one passing its bit to the next on every beat, with no one allowed to skip ahead. It's also, quite literally, how your CPU shuffles a byte of data from one corner of the chip to another. Let's get the conga line moving.</p></div>
 </div></section>
 <section data-lv="3" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Register structure</a></li><li><a href="#n=4">Clock, clear, load, and enable</a></li><li><a href="#n=4">Load, clear, hold, shift, and transfer</a></li><li><a href="#n=4">Parallel load</a></li><li><a href="#n=6">SISO</a></li><li><a href="#n=6">SIPO</a></li><li><a href="#n=6">PISO</a></li><li><a href="#n=6">PIPO</a></li><li><a href="#n=6">Bidirectional shift registers</a></li><li><a href="#n=6">Universal shift registers</a></li><li><a href="#n=9">Register Transfer Language (RTL)</a></li><li><a href="#n=10">Registers vs. memory</a></li><li><a href="#n=10">CPU register files</a></li></ol>
+<p class="kicker">Outline</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Register structure</a></li><li><a href="#n=4">Clock, clear, load, and enable</a></li><li><a href="#n=4">Load, clear, hold, shift, and transfer</a></li><li><a href="#n=4">Parallel load</a></li><li><a href="#n=6">SISO</a></li><li><a href="#n=6">SIPO</a></li><li><a href="#n=6">PISO</a></li><li><a href="#n=6">PIPO</a></li><li><a href="#n=6">Bidirectional shift registers</a></li><li><a href="#n=6">Universal shift registers</a></li><li><a href="#n=9">Register Transfer Language (RTL)</a></li><li><a href="#n=9">Registers vs. memory</a></li><li><a href="#n=9">CPU register files</a></li></ol>
 </div></section>
 <section data-lv="3" class="slide " data-title="Register structure and control" aria-label="Register structure and control" tabindex="-1"><div class="slide-inner concept">
 <p class="kicker">Concept 1 of 4</p><h2>Register structure and control</h2><ul class="lv-pts"><li>An n-bit register is n flip-flops sharing a clock, each storing one bit.</li><li>Common controls: <b>clear</b> (force 0), <b>load</b> (accept new data), <b>enable</b> (allow change). With load = 1 the register accepts data on the next clock edge, and with load = 0 it holds.</li><li>Operations: load, clear, hold, shift, transfer. In <b>parallel load</b> all bits enter in the same clock cycle.</li></ul>
@@ -88,10 +88,9 @@
 </div></section>
 <section data-lv="3" class="slide " data-title="Circuit: 4-bit shift register (serial in, parallel out)" aria-label="Circuit: 4-bit shift register (serial in, parallel out)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive circuit</p><h2>4-bit shift register (serial in, parallel out)</h2><p>Click the switches to change the inputs and watch the LEDs. Use “Show truth table” when it appears.</p>
+<div class="demo"><div data-circuit="shift-4"></div></div>
 </div></section>
-<section data-lv="3" class="slide " data-title="Circuit: 4-bit shift register (serial in, parallel out) (cont.)" aria-label="Circuit: 4-bit shift register (serial in, parallel out) (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Interactive circuit</p><h2>4-bit shift register (serial in, parallel out) (cont.)</h2><div class="demo"><div data-circuit="shift-4"></div></div>
-</div></section>
+
 <section data-lv="3" class="slide " data-title="Register transfer language" aria-label="Register transfer language" tabindex="-1"><div class="slide-inner concept">
 <p class="kicker">Concept 3 of 4</p><h2>Register transfer language</h2><p>RTL describes data movement between registers. R2 ← R1 copies R1 into R2. R1 ← R1 + 1 increments. R3 ← R1 AND R2 stores a logic result. A control condition can guard a transfer: P: R2 ← R1 happens only when P = 1.</p>
 
