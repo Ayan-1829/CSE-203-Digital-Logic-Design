@@ -28,12 +28,14 @@ was actually changed. New entries are added to the top.
 
 > use the portrait (face). Present figure has a background. I want to keep only the person.
 
+> curve the corners at bottom of the image to avoid sharp edges
+
 **Changes (shared across all courses):**
 
 - **Thin first pages merged.** Every slide was measured in slide mode. When a topic's first page held only its heading and a line or two, and the next page continued the same topic, the two now form one slide, as long as the merged slide does not scroll more than the two pages did on a 1920 × 1080 screen (the size the decks are laid out for). 64 pages were merged: CSE-201 33 (mostly "Trace:" pages, where the intro line now sits above the step-through tracer), CSE-202 1, CSE-203 3, CSE-308 1, CSE-309 4, CSE-315 13, Thesis 9. Eight merges were tried and dropped because they made a slide scroll more. In this course: "Demo: any base to any base", "Circuit: 3-bit synchronous counter" and "Circuit: 4-bit shift register" are now single slides.
 - How it works: `_tools/levels/apply.py` reads `_levels/_merge.txt` (deck | slide title | how many following slides it absorbs). The merged slide shows from the lower of the two levels, content from a higher-level page keeps its level, and layout classes such as "fit" come along. Every numbered slide link (outlines, "Start", cross-page links, book view) is renumbered; all 870 in-site links and all 257 portfolio links were checked against their target titles. The old → new numbers are saved in `_levels/_merge_map.json`.
 - On short screens (laptops), a merged trace slide's code panel gives back the intro line's height, so it scrolls no more than before.
-- **Developer section:** the apps sit on top in two columns, then all course sites in two columns, row by row (201 202 / 203 308 / 309 315 / 320 Thesis); one column on phones. Thumbnails are larger (136 × 72). The photo is now a cut-out of the person, without the background or frame.
+- **Developer section:** the apps sit on top in two columns, then all course sites in two columns, row by row (201 202 / 203 308 / 309 315 / 320 Thesis); one column on phones. Thumbnails are larger (136 × 72). The photo is now a cut-out of the person, without the background or frame, with rounded bottom corners.
 - **Design Project II is online** like the other courses (CSE 320 appears in every course list), with its share images and corrected outline and "See step N" links.
 - **Portfolio:** slide links follow the merged pages, and Design Project II has a card with a red "new" dot.
 
