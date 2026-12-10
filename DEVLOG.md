@@ -8,6 +8,39 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-10 04:31 UTC
+
+**Prompt:**
+
+> For the Now it looks professional
+> For the Annotation part, clearing documents in full screen pop-up browser warning and exits screen. Instead make a custom pop-up for confirmation rather than the browser notification and stay in the same more (if in full then full).
+> Add option for line along with line, rectangle, circle. To adjust the buttons to take space equally. Add any colour to adjust. Try to keep the annotation a bit smaller to show max space of the contents.
+
+> Page button taking two rows was better. Adjust the colours accordingly
+
+> After completion update both local git and github for all courses.
+
+**Changes (shared across all courses):**
+
+- **One annotation layer for every course.** `_tools/levels/annotate.js` and `anno.css` are now shared; the build copies them into every site that has annotation, so all nine courses get the same toolbar.
+- **Clear asks in the page, not the browser.** The browser's `confirm()` box (which pulled the page out of full screen) is replaced by an in-page dialog: "Clear all notes on this slide?" (or "Clear everything on the page?" in Page mode), with Cancel and Clear. It sits inside the full-screen view, so full screen stays on. Enter clears, Esc cancels, Tab moves between the two buttons.
+- **New Line tool.** A straight line sits next to Arrow, Rectangle and Circle; it can be drawn, erased, undone and redone like the other shapes.
+- **Equal-size buttons, smaller bar.** The toolbar is a grid of equal 30 px cells (36 px on touch screens, 31 px on small phones). Page is one tall button over both rows. Row 1: select, pencil, highlighter, line, arrow, rectangle, circle, eraser, clear. Row 2: 5 colours, any colour, undo, redo, fade time. The whole bar is now 364 × 78 px, leaving more of the slide visible.
+- **Any colour.** The rainbow button opens a small picker: 16 more swatches, Hue and Light sliders, and a hex box (type any `#RRGGBB`). Clicking outside or pressing Esc closes it.
+- Tested on all nine courses in light and dark, desktop and phone: shapes and custom colours are saved, the dialog clears or cancels correctly, `window.confirm` is never called, 0 JS errors on 179 pages.
+
+---
+
+## 2026-12-10 04:03 UTC
+
+**Prompt:** "for 5. paragraphs ran about 114 characters per line. They're now about 72, inside the chapter's 45–75 range. The right side remains empty that looks odd. make them like before. You can increase left and right gap to adjust less characters. But left and Right gap should be same"
+
+**Prompt (follow-up):** "The thing looks more odd now. Please return the the initial phase. The characters may take more than 72. Spread them equally with other sections."
+
+**Changes (shared `ux.css`):** the line-length rule is removed completely. Paragraphs span the full width again, the same as tables and other sections, as before the UX pass. They may run past 72 characters, by the user's choice. A narrower column with equal margins was tried in between and dropped.
+
+---
+
 ## 2026-12-09 03:53 UTC
 
 **Prompt:** "In CSE-308 chapter 9, details about UX, UI is given about the experience and design. Can you check these courses agaist those laws, suggessions, colour checks. Pass them if it follows otherwise make changes to the UI for all courses."
@@ -29,7 +62,7 @@ was actually changed. New entries are added to the top.
   - Checklist boxes no longer shrink on phones.
 - **Readability:**
   - Justified text stays, with hyphenation turned on to close wide word gaps on phones. Words inside tables are still never split.
-  - Reading-page paragraphs are limited to about 72 characters per line.
+  - Reading-page paragraphs are limited to about 72 characters per line (removed in the next entry).
   - Table text on non-slide pages is at least 16 px.
   - The developer card's small labels and note are larger.
 - **Never colour alone:** the red "new" dot now also says "(new)" to screen readers.
