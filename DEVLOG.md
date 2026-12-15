@@ -8,6 +8,27 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-15 13:47 UTC
+
+**Prompt:**
+
+> For the counter slides add mor circuit diagrams to demonstrate every type of counter. Add the bulb to right position (see wire connections)
+
+> this demonstration should be in both intermediate and expert level
+
+**Changes:**
+
+- **Bulbs:** in the 3-bit ripple and synchronous counters the wire used to join the bulb's lead halfway, with a loose end sticking out. Each bulb now sits exactly at the end of the wire that comes from its Q. The same was done for the divide-by-2 circuit (its Q′-to-D wire was hidden behind the flip-flop and is now drawn round the outside) and the 4-bit shift register in topic 10.
+- **Topic 9, 13 new live circuits (Intermediate and Expert):** ripple up and down (all four wirings: falling or rising edge, Q or Q′), 4-bit synchronous up and down, synchronous decade (BCD), 3-bit synchronous up/down, ripple up/down with XOR, MOD-6, ripple decade (MOD-10), MOD-5/7/12/14, synchronous MOD-6, ring, Johnson, LFSR, and the 3-bit Gray-code counter of the six-step design. The divide-by-2 slide now also has ÷ 4 and ÷ 8.
+- **In every counter circuit:** the states are listed in counting order with the present one in a red box, the value is shown beside the buttons, and one press of Step clock is one whole clock pulse, so one count. Slides with several circuits have a row of buttons to switch between them.
+- **Wires:** lines that are connected now meet in a dot, lines that only cross hop over each other. Seven older circuits in topics 5 and 6 (half adder, full adder, full subtractor, comparator, decoder, priority encoder, demultiplexer) had wires of different signals lying on top of each other; they were drawn again. Their truth tables are unchanged.
+- **Topic 7:** the 11 gate-by-gate walkthroughs are now at Intermediate too (they were Expert only).
+- Red "new" dot on the new circuits until one is used, at the latest until 2027-03-15. English and Bengali.
+- **How it works:** the circuits are presets in `js/lab.js`; a wire can have its own route (`via`), and `meta` gives the counting order. The slides are written by `_build/c09.py`. `at2(slide(...))` in `_tools/levels/kit.py` adds a slide for Intermediate and Expert.
+- Slide numbers in topic 9 moved; links were renumbered, also in the portfolio.
+
+---
+
 ## 2026-12-15 12:47 UTC
 
 **Prompt:**

@@ -234,6 +234,58 @@ I18N_BN_ADD({
 "A reset forces a known start state, usually all zeros.": "একটি reset একটি জানা শুরুর state-এ নিয়ে যায়, সাধারণত সব শূন্য।"
 });
 
+/* circuits:begin — from _build/c09.py */
+I18N_BN_ADD({
+"Ripple counters, up and down": "Ripple counter, up আর down",
+"Circuit: ripple counters, up and down": "Circuit: ripple counter, up আর down",
+"Two things set the direction: the active edge (falling or rising), and which output clocks the next stage.": "দিক ঠিক করে দুটি জিনিস: কোন edge সক্রিয় (falling নাকি rising), আর কোন output পরের stage-কে clock দেয়।",
+"4-bit synchronous counter, up and down": "4-bit synchronous counter, up আর down",
+"Circuit: 4-bit synchronous counter, up and down": "Circuit: 4-bit synchronous counter, up আর down",
+"Each AND gate finds “all lower bits are 1”. Feed the gates from Q′ and the same circuit counts down.": "প্রতিটি AND gate ধরে “নিচের সব bit 1”। Gate-এ Q-এর বদলে Q′ দিলে একই circuit উল্টো দিকে গোনে।",
+"Synchronous decade (BCD) counter": "Synchronous decade (BCD) counter",
+"Circuit: synchronous decade (BCD) counter": "Circuit: synchronous decade (BCD) counter",
+"After 1001: Q3′ = 0 holds Q1 (through G1), and G4 makes Q3 toggle to 0. So the next state is 0000.": "1001-এর পর: Q3′ = 0 তাই G1 Q1-কে থামায়, আর G4 Q3-কে toggle করে 0 করে। পরের state 0000।",
+"3-bit up/down counter": "3-bit up/down counter",
+"Circuit: 3-bit up/down counter": "Circuit: 3-bit up/down counter",
+"UP = 1 opens the upper gates (G1, G4), which read Q. UP = 0 opens the lower gates (G2, G5), which read Q′.": "UP = 1 হলে ওপরের gate (G1, G4) খোলে, এরা Q পড়ে। UP = 0 হলে নিচের gate (G2, G5) খোলে, এরা Q′ পড়ে।",
+"Ripple up/down counter": "Ripple up/down counter",
+"Circuit: ripple up/down counter": "Circuit: ripple up/down counter",
+"An XOR picks the next clock: Q′ for up, Q for down. Moving UP can add an edge: the count may jump.": "XOR পরের clock বাছে: up-এ Q′, down-এ Q। UP বদলালেও একটি edge হতে পারে, তখন গণনা লাফ দেয়।",
+"MOD-6 ripple counter": "MOD-6 ripple counter",
+"Circuit: MOD-6 ripple counter": "Circuit: MOD-6 ripple counter",
+"G1 watches Q2 and Q1. As soon as 110 appears, G1 gives 0 and clears every flip-flop: after 101 you see 000.": "G1 নজর রাখে Q2 আর Q1-এর ওপর। 110 আসামাত্র G1 0 দেয় আর সব flip-flop clear হয়ে যায়: তাই 101-এর পর দেখা যায় 000।",
+"Ripple decade counter (MOD-10)": "Ripple decade counter (MOD-10)",
+"Circuit: ripple decade counter (MOD-10)": "Circuit: ripple decade counter (MOD-10)",
+"1010 is the first count with Q3 = Q1 = 1. G1 clears all four flip-flops at once: after 1001 you see 0000.": "1010-ই প্রথম মান যেখানে Q3 = Q1 = 1। G1 তখনই চারটি flip-flop clear করে: তাই 1001-এর পর দেখা যায় 0000।",
+"MOD-5, MOD-7, MOD-12 and MOD-14": "MOD-5, MOD-7, MOD-12 আর MOD-14",
+"Circuit: MOD-5, MOD-7, MOD-12 and MOD-14": "Circuit: MOD-5, MOD-7, MOD-12 আর MOD-14",
+"Only the NAND inputs change. Connect the outputs that are 1 in N: 5 = 101, 7 = 111, 12 = 1100, 14 = 1110.": "শুধু NAND-এর input বদলায়। N-এ যে output-গুলো 1, সেগুলো জুড়ুন: 5 = 101, 7 = 111, 12 = 1100, 14 = 1110।",
+"Synchronous MOD-6 counter": "Synchronous MOD-6 counter",
+"Circuit: synchronous MOD-6 counter": "Circuit: synchronous MOD-6 counter",
+"No clear pulse here. The gates send 101 to 000 at the normal clock edge, so 110 never appears.": "এখানে clear pulse নেই। সাধারণ clock edge-এই gate-গুলো 101 থেকে 000-তে পাঠায়, তাই 110 কখনো আসে না।",
+"4-bit ring counter": "4-bit ring counter",
+"Circuit: 4-bit ring counter": "Circuit: 4-bit ring counter",
+"The last output Q0 goes back to the first D, so one 1 runs round the ring. START puts that 1 into FF3.": "শেষ output Q0 ফিরে যায় প্রথম D-তে, তাই একটি 1 ring ধরে ঘুরতে থাকে। START সেই 1-টি FF3-তে বসায়।",
+"4-bit Johnson counter": "4-bit Johnson counter",
+"Circuit: 4-bit Johnson counter": "Circuit: 4-bit Johnson counter",
+"Here Q0′, not Q0, goes back to the first D. The LEDs fill from the left, then empty: 8 states from 4 flip-flops.": "এখানে প্রথম D-তে ফেরে Q0 নয়, Q0′। LED-গুলো বাঁ দিক থেকে জ্বলে ওঠে, তারপর নেভে: 4টি flip-flop-এ 8টি state।",
+"4-bit LFSR counter": "4-bit LFSR counter",
+"Circuit: 4-bit LFSR counter": "Circuit: 4-bit LFSR counter",
+"A shift register (LFSR) with Q1 ⊕ Q0 sent back to the first D: 15 states in mixed order, never 0000.": "Shift register (LFSR), প্রথম D-তে ফেরে Q1 ⊕ Q0: এলোমেলো ক্রমে 15টি state, 0000 কখনো আসে না।",
+"3-bit Gray-code counter": "3-bit Gray-code counter",
+"Circuit: 3-bit Gray-code counter": "Circuit: 3-bit Gray-code counter",
+"Drawn from the equations: G1, G2 feed FF0; G3, G4 feed FF1; G5, G6 feed FF2. One LED changes per clock.": "সমীকরণ থেকে আঁকা: G1, G2 → FF0; G3, G4 → FF1; G5, G6 → FF2। প্রতি clock-এ একটি LED বদলায়।",
+"Up: gates on Q": "Up: gate-এ Q",
+"Down: gates on Q′": "Down: gate-এ Q′",
+"Circuits of every counter type": "প্রতিটি ধরনের counter-এর circuit",
+"Each Q′ clocks the next flip-flop, so a change runs from stage to stage. Press <b>Step clock</b> once for each count.": "প্রতিটি Q′ পরের flip-flop-কে clock দেয়। প্রতি গণনায় একবার <b>Clock এক ধাপ</b> চাপুন।",
+"One clock reaches all three flip-flops, so the LEDs change together. G1 lets Q2 toggle only when Q0 = Q1 = 1.": "একটি clock তিনটি flip-flop-এই যায়, তাই LED-গুলো একসঙ্গে বদলায়। শুধু Q0 = Q1 = 1 হলে G1 Q2-কে toggle করতে দেয়।",
+"Each D flip-flop with Q′ back to D halves its clock. Compare the lines of the timing diagram.": "Q′ থেকে D-তে ফেরা প্রতিটি D flip-flop তার clock-কে অর্ধেক করে। Timing diagram-এর রেখাগুলো মিলিয়ে দেখুন।",
+"Frequency dividers (÷ 2, ÷ 4, ÷ 8)": "Frequency divider (÷ 2, ÷ 4, ÷ 8)",
+"Circuit: frequency dividers (÷ 2, ÷ 4, ÷ 8)": "Circuit: frequency divider (÷ 2, ÷ 4, ÷ 8)"
+});
+/* circuits:end */
+
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
 I18N_BN_ADD({
 "<b>A counter is a state machine without data inputs:</b> the only thing that moves it is the clock (or a count pulse).": "<b>Counter হলো data input ছাড়া state machine:</b> একে এগিয়ে নেয় শুধু clock (বা count pulse)।",

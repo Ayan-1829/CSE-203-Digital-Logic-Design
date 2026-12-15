@@ -1576,3 +1576,22 @@ html[data-lang="bn"] .slide table.gw-t td,html[data-lang="bn"] .slide table.gw-t
 @media (max-height:860px),(max-width:900px){.slide .gw-c>div:last-child{display:flex;flex-direction:column}.slide .gw-c>div:last-child>.gw-card{order:-1;margin:0 0 12px;min-height:170px}}
 @media (max-width:600px){.gw>.nd-dot{top:-8px;left:0}.slide table.gw-t td,.slide table.gw-t th{padding:2px 3px;font-size:15px}.slide table.gw-t td:last-child,.slide table.gw-t th:last-child{white-space:normal}.gw-card{gap:10px}}
 /* /gate walks */
+
+/* ---- counter circuits (js/lab.js): junction dots, gate names, the strip of states, several circuits on one slide ---- */
+.jn{fill:var(--lo);stroke:none}
+.jn.hi{fill:var(--hi)}
+.labcanvas .lt.gn{font-size:13px;font-weight:700;fill:var(--ink)}
+.lab .lab-ctl .cread{margin-left:auto;font:700 var(--fs-sm)/1.4 var(--f-mono);color:var(--ink);white-space:nowrap}
+.cstrip{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 8px}
+.cs{font:600 max(16px,calc(var(--fs-sm)*.9))/1.35 var(--f-mono);padding:1px 7px;border:2px solid var(--line);border-radius:4px;color:var(--ink);background:var(--sheet)}
+.cs.now{border-color:var(--fx,#D92D20);box-shadow:0 0 0 1px var(--fx,#D92D20);font-weight:800}
+.cs-back{font-size:var(--fs-sm);line-height:1;color:var(--ink-2)}
+.cs-bad{margin-left:12px;border-style:dashed;border-color:var(--ink-3);color:var(--ink-2)}
+.lab-ctl .lab-set{margin:0 16px 0 0;gap:6px}
+.lab-count>[role=status],.lab-count>[role=status]+div:empty{display:none}   /* a counter circuit has nothing to report below the diagram */
+.lab-set .btn.on{background:var(--accent-soft,var(--sheet-2));border-color:var(--accent);color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
+.labscroll{overflow-x:auto}
+.labscroll .labcanvas{touch-action:manipulation}   /* a fixed circuit can be swiped sideways */
+@media (max-width:760px){.labscroll .lab-wide{min-width:780px;max-height:none!important}}
+.demo[data-new]{position:relative}
+.demo[data-new]>.nd-dot{position:absolute;top:-5px;left:-5px;margin:0}
