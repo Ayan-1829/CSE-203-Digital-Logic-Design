@@ -122,6 +122,22 @@ I18N_BN_ADD({
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
 I18N_BN_ADD({
+"<b>Why a state table is not enough for a whole system:</b> a machine with 32 flip-flops has more than 4 billion states. So we split it into a datapath and a small controller, and only the controller gets a state diagram.": "<b>পুরো system-এর জন্য state table যথেষ্ট নয় কেন:</b> 32টি flip-flop-এর machine-এ 400 কোটির বেশি state। তাই একে datapath আর ছোট controller-এ ভাগ করা হয়, আর state diagram আঁকা হয় শুধু controller-এর।",
+"<b>Top-down design:</b> start with the whole task, cut it into blocks, and cut each block again until every part is something you already know.": "<b>Top-down design:</b> পুরো কাজ থেকে শুরু করুন, তাকে block-এ ভাগ করুন, প্রতিটি block আবার ভাগ করুন, যতক্ষণ না প্রতিটি অংশ আপনার চেনা কিছু হয়।",
+"<b>ASM chart:</b> an algorithmic state machine chart is a flowchart for hardware. A state box is one clock, a decision box tests an input, and a conditional box gives a Mealy output.": "<b>ASM chart:</b> algorithmic state machine chart হলো hardware-এর flowchart। State box মানে এক clock, decision box একটি input পরীক্ষা করে, আর conditional box দেয় Mealy output।",
+"<b>How it differs from a normal flowchart:</b> everything in one ASM block happens at the same clock edge, not one step after another.": "<b>সাধারণ flowchart থেকে পার্থক্য:</b> একটি ASM block-এর সব কাজ একই clock edge-এ ঘটে, একটির পর একটি নয়।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.1 and §8.4": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.1 and §8.4",
+"In more detail": "আরও বিস্তারিত",
+"<b>One instruction as register transfers:</b> fetch: IR ← M[PC], PC ← PC + 1. Execute an ADD: R1 ← R1 + R2. The control unit sends the signals for one line in each clock.": "<b>Register transfer হিসেবে একটি instruction:</b> fetch: IR ← M[PC], PC ← PC + 1। ADD চালানো: R1 ← R1 + R2। Control unit প্রতি clock-এ এক লাইনের signal পাঠায়।",
+"<b>Two ways to build the control unit:</b> gates and flip-flops from a state table (hardwired), or a ROM that stores the control signals of every step (microprogrammed).": "<b>Control unit বানানোর দুটি উপায়:</b> state table থেকে gate আর flip-flop (hardwired), অথবা এমন ROM যেখানে প্রতি ধাপের control signal জমা থাকে (microprogrammed)।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.1 and §8.2": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.1 and §8.2",
+"<b>It describes, it does not run:</b> the lines of an HDL are not carried out one after another like a C program. They describe parts that all work at the same time.": "<b>HDL বর্ণনা করে, চলে না:</b> HDL-এর লাইনগুলো C program-এর মতো একটির পর একটি চলে না। এগুলো এমন অংশের বর্ণনা যা সব একসঙ্গে কাজ করে।",
+"<b>Two main uses:</b> simulation tests the circuit before it is built, and synthesis turns the text into gates.": "<b>প্রধান দুটি ব্যবহার:</b> simulation circuit বানানোর আগেই পরীক্ষা করে, আর synthesis লেখাকে gate-এ বদলায়।",
+"<b>Testbench:</b> a second HDL file that feeds inputs to the design and checks its outputs. It is never turned into hardware.": "<b>Testbench:</b> আরেকটি HDL file যা design-কে input দেয় আর output যাচাই করে। এটি কখনো hardware হয় না।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §3.9": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §3.9",
+"<b>Work from the middle:</b> test a point halfway through the circuit. If it is right, the fault is after it, if it is wrong, the fault is before it. Each test removes half of the circuit.": "<b>মাঝখান থেকে শুরু:</b> circuit-এর মাঝামাঝি একটি জায়গা পরীক্ষা করুন। ঠিক থাকলে সমস্যা তার পরে, ভুল থাকলে তার আগে। প্রতি পরীক্ষায় অর্ধেক circuit বাদ যায়।",
+"<b>Inputs must not float:</b> an input pin with no connection can read as 0 or 1 at random. Connect every unused input to 0 or 1.": "<b>Input ঝুলে থাকা চলবে না:</b> কোথাও না জোড়া input pin এলোমেলোভাবে 0 বা 1 পড়তে পারে। প্রতিটি অব্যবহৃত input 0 বা 1-এ জুড়ুন।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §3.9 and §8.1": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §3.9 and §8.1",
 "In depth": "আরও গভীরে",
 "This chapter goes beyond the course syllabus, so it is part of the Expert level.": "এই অধ্যায়টি কোর্সের সিলেবাসের বাইরে, তাই এটি বিশেষজ্ঞ স্তরের অংশ।",
 "Open it at Expert level": "বিশেষজ্ঞ স্তরে খুলুন"

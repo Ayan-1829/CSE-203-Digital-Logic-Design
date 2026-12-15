@@ -8,6 +8,28 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-15 12:47 UTC
+
+**Prompt:**
+
+> For the advanced section in flip-flops, show the step of 0,1 demonstration for latches, flip-flops. show how NAND outputs 1 with 0, 1 inputs, 1, 0 inputs etc. Show all cases for all flip-flops.
+>
+> In book view add more description to describe things that might be absent in Slide view. Do it for all chapter of CSE-203. I have added a book reference. Take only the necessary portions
+
+> keep the 3 levels too
+
+**Changes:**
+
+- **Topic 7, Expert: 11 gate-by-gate walkthroughs.** One for the single gates (NAND, NOR, AND: every input pair), then SR latch (NOR), SR latch (NAND), gated SR latch, gated D latch, SR / JK / D / T flip-flop, preset and clear, and the master-slave JK. Each covers every row of its truth table. The gated latches and the flip-flops can be switched between NAND and NOR gates.
+- In a walkthrough you pick a row and press Next (or Play, or Result). The 0 or 1 of every wire is written on the drawing, one gate at a time is boxed in red, and a card gives the sum, for example "Q (G3) = NAND(G1, Q') = NAND(0, 1) = 1", the reason, and the gate's own truth table with the row in use marked. The buttons and the card are also in the zoomed view. English and Bengali.
+- **Book view: "In more detail" notes in all 13 chapters.** They explain what the slides leave out and are hidden in slide view. The notes are written in our own words; each one names the sections to read in Mano & Ciletti, *Digital Design*, 5th ed. English and Bengali.
+- **The notes follow the three levels:** Beginner sees the basic points, Intermediate more, Expert all of them. Chapters 10 and 13 are Expert-only, so their notes are too.
+- Red "new" dots on the Book button (until the book view is opened) and on the walkthroughs (until one is used), both until 2027-03-15.
+- **How it works:** the walkthroughs come from `_build/gw07.py` (every case is checked against the characteristic equations when it is built) and `js/steps.js` (GATEWALK). The notes are in `_levels/_book/<deck>.py` (`note`, `BI`, `BX` in `_tools/levels/kit.py`); `_tools/levels/apply.py` puts each one at the end of its slide as `.bk-more`.
+- Slide numbers in topic 7 moved at Expert level; links were renumbered, also in the portfolio.
+
+---
+
 ## 2026-12-10 05:09 UTC
 
 **Prompt:**

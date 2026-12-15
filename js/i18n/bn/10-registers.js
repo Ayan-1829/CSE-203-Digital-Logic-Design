@@ -108,6 +108,24 @@ I18N_BN_ADD({
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
 I18N_BN_ADD({
+"<b>Register or counter?</b> A register stores any value you give it. A counter is a register whose own gates move it through a fixed sequence.": "<b>Register না counter?</b> Register-কে যে মান দেন সেটিই রাখে। Counter হলো এমন register যার নিজের gate তাকে নির্দিষ্ট sequence-এ চালায়।",
+"<b>How “hold” works:</b> a D flip-flop loads at every edge, so each bit gets a 2-to-1 MUX. Load = 1 passes the new data, load = 0 sends the old Q back to D.": "<b>“Hold” কীভাবে হয়:</b> D flip-flop প্রতি edge-এ load করে, তাই প্রতি bit-এ একটি 2-to-1 MUX থাকে। Load = 1 হলে নতুন data যায়, load = 0 হলে পুরোনো Q আবার D-তে ফেরে।",
+"<b>Do not put a gate in the clock line:</b> it delays the clock of that register only. Then the flip-flops of the system no longer change together. Control D and leave the clock alone.": "<b>Clock-এর তারে gate বসাবেন না:</b> তাতে শুধু ওই register-এর clock দেরিতে আসে, system-এর flip-flop-গুলো আর একসঙ্গে বদলায় না। D নিয়ন্ত্রণ করুন, clock-কে ছেড়ে দিন।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §6.1": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §6.1",
+"In more detail": "আরও বিস্তারিত",
+"<b>Serial or parallel:</b> a serial transfer moves one bit per clock on one wire. A parallel transfer moves all bits in one clock on n wires. The choice is between wires and time.": "<b>Serial না parallel:</b> serial transfer-এ এক তারে প্রতি clock-এ এক bit যায়। Parallel transfer-এ n তারে এক clock-এ সব bit যায়। হয় তার বাঁচে, নয় সময়।",
+"<b>Copying without losing:</b> while register A shifts into B, connect A’s serial output back to its own input. After n clocks both hold the same word.": "<b>না হারিয়ে কপি:</b> A থেকে B-তে shift করার সময় A-র serial output আবার A-র input-এ দিন। n clock পরে দুটিতেই একই word থাকে।",
+"<b>Shifting is arithmetic too:</b> one place to the left multiplies a binary number by 2, one place to the right divides it by 2.": "<b>Shift মানে হিসাবও:</b> binary সংখ্যা এক ঘর বাঁয়ে সরালে 2 দিয়ে গুণ হয়, এক ঘর ডানে সরালে 2 দিয়ে ভাগ হয়।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §6.2": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §6.2",
+"<b>Serial adder:</b> two shift registers feed one full adder bit by bit, and a D flip-flop keeps the carry for the next clock. It is slow (n clocks) but needs only one full adder.": "<b>Serial adder:</b> দুটি shift register একটি full adder-কে এক bit করে দেয়, আর একটি D flip-flop carry-কে পরের clock-এর জন্য রাখে। এটি ধীর (n clock), কিন্তু full adder লাগে মাত্র একটি।",
+"<b>Universal shift register:</b> one 4-to-1 MUX in front of each flip-flop gives four operations, chosen by two control bits.": "<b>Universal shift register:</b> প্রতিটি flip-flop-এর সামনে একটি 4-to-1 MUX থাকলে চারটি কাজ করা যায়, যা দুটি control bit দিয়ে বাছা হয়।",
+"<b>Three things describe a digital system:</b> its registers, the operations on their data, and the control that decides the order of the operations.": "<b>Digital system-এর বর্ণনায় তিনটি জিনিস:</b> register, register-এর data-র ওপর operation, আর কোনটির পর কোনটি হবে তা ঠিক করা control।",
+"<b>The source does not change:</b> R2 ← R1 is a copy. R1 keeps its value, and only R2 gets a new one.": "<b>উৎস বদলায় না:</b> R2 ← R1 মানে কপি। R1-এর মান একই থাকে, শুধু R2 নতুন মান পায়।",
+"<b>A swap in one clock:</b> R1 ← R2, R2 ← R1, written with a comma, happen at the same edge. Both read the old values, so no third register is needed.": "<b>এক clock-এ অদলবদল:</b> comma দিয়ে লেখা R1 ← R2, R2 ← R1 একই edge-এ ঘটে। দুটিই পুরোনো মান পড়ে, তাই তৃতীয় register লাগে না।",
+"<b>Four kinds of operation:</b> transfer (copy), arithmetic (add, subtract, count), logic (AND, OR, NOT on each bit) and shift.": "<b>চার ধরনের operation:</b> transfer (কপি), arithmetic (যোগ, বিয়োগ, গোনা), logic (প্রতি bit-এ AND, OR, NOT) আর shift।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.2": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.2",
+"<b>Information flows both ways:</b> the control unit sends commands to the datapath, and the datapath sends back status bits such as “the result is zero”. The next step depends on them.": "<b>তথ্য দুই দিকে যায়:</b> control unit datapath-কে নির্দেশ দেয়, আর datapath “ফল শূন্য”-এর মতো status bit ফেরত পাঠায়। পরের ধাপ তার ওপর নির্ভর করে।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.2 and §8.4": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.2 and §8.4",
 "In depth": "আরও গভীরে",
 "This chapter goes beyond the course syllabus, so it is part of the Expert level.": "এই অধ্যায়টি কোর্সের সিলেবাসের বাইরে, তাই এটি বিশেষজ্ঞ স্তরের অংশ।",
 "Open it at Expert level": "বিশেষজ্ঞ স্তরে খুলুন"

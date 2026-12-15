@@ -1526,3 +1526,53 @@ html.fz-lock,html.fz-lock body{overflow:hidden}
 .xwhy-p{margin:0;padding-left:18px}
 .xwhy-p li{margin:0 0 4px}
 .xwhy-x{position:absolute;top:6px;right:6px;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--sheet-2);color:var(--ink);cursor:pointer}
+
+/* ---- gate walks: latches and flip-flops gate by gate (js/steps.js GATEWALK, built by _build/gw07.py) ---- */
+.gw-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.gw-bar .fsel-g{margin-right:10px}
+.gw{position:relative}
+.gw>.nd-dot{position:absolute;top:15px;left:-20px;margin:0;box-shadow:none}
+.gw-p[hidden]{display:none!important}
+.gw .fig{margin:0 0 10px;padding:8px 10px}
+.gw .fig svg{max-height:min(56vh,600px)}
+.gw .gw-ms .fig svg{max-height:min(36.5vh,440px)}
+.gw .gw-u .fig svg{max-height:min(35.5vh,400px)}
+.slide .cols.tcols.gw-ms{grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:24px}
+.slide .cols.tcols.gw-c{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:28px;align-items:start}
+.gw .gbox{fill:none;stroke:transparent;stroke-width:3}
+.gw .gbox.cur,.fz-item .gbox.cur{stroke:var(--fx,#D92D20)}
+.fz-item .gbox{fill:none;stroke:transparent;stroke-width:3}
+.gv rect{fill:var(--sheet);stroke:var(--ink-2);stroke-width:2}
+.gv text{font:700 17px var(--f-mono);fill:var(--ink)}
+.gv.one rect{fill:var(--ac);stroke:var(--ac)}
+.gv.one text{fill:#fff}
+.gv.chg rect{stroke:var(--fx,#D92D20);stroke-width:3.5}
+.gv.none{visibility:hidden}
+.gd{font:700 17px var(--f-mono);fill:var(--ink)}
+.gd.cur{fill:var(--fx,#D92D20);font-weight:800}
+.gw-card{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;min-height:206px;margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--sheet-2);color:var(--ink)}
+.gw-tx{flex:1;min-width:0}
+body.deck-page .gw-card p{margin:0 0 6px;text-align:left;hyphens:manual;font-size:calc(var(--pj-body,24px) * .78)!important;line-height:1.4;max-width:none}
+body.deck-page .gw-card p.gw-h{font:700 calc(var(--pj-body,24px) * .85)/1.3 var(--f-ui)!important;color:var(--accent-ink)}
+body.deck-page .gw-card p.gw-e{font:600 calc(var(--pj-body,24px) * .82)/1.45 var(--f-mono)!important}
+.gw-card.bad{border:2px solid var(--fx,#D92D20)}
+.gw-mm{flex:none}
+.gw-e span{white-space:nowrap}
+.gw-card table.gw-m{margin:0;background:var(--sheet)}
+.slide .gw-card table.gw-m td,.slide .gw-card table.gw-m th,.fz-ctl table.gw-m td,.fz-ctl table.gw-m th{padding:2px 7px}
+body.deck-page .gw-card p.gw-mc{font:700 16px/1.2 var(--f-ui)!important;color:var(--ink-2);margin:0 0 4px;text-align:center}
+.slide table.gw-t{width:100%}
+.gw-t tbody tr{cursor:pointer}
+.gw-t tbody tr:hover td{background:var(--sheet-2)}
+.gw-t tbody tr:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+table.gw-t .gw-l{border-right:2.5px solid var(--ink-2)}
+.slide table.gw-t td,.slide table.gw-t th{padding:1px 6px;line-height:25px}
+html[data-lang="bn"] .slide table.gw-t td,html[data-lang="bn"] .slide table.gw-t th{line-height:26px}
+.slide table.gw-t td:last-child,.slide table.gw-t th:last-child{text-align:left;white-space:nowrap}
+.fz-ctl .gw-card{min-height:120px;margin-top:8px;justify-content:flex-start;gap:48px}
+.fz-ctl .gw-tx{flex:0 1 auto}
+@media (max-width:900px){.slide .cols.tcols.gw-ms,.slide .cols.tcols.gw-c{grid-template-columns:minmax(0,1fr)}.gw-card{flex-wrap:wrap}}
+/* short or narrow screens: the explanation comes before the case table, so it stays in view while stepping */
+@media (max-height:860px),(max-width:900px){.slide .gw-c>div:last-child{display:flex;flex-direction:column}.slide .gw-c>div:last-child>.gw-card{order:-1;margin:0 0 12px;min-height:170px}}
+@media (max-width:600px){.gw>.nd-dot{top:-8px;left:0}.slide table.gw-t td,.slide table.gw-t th{padding:2px 3px;font-size:15px}.slide table.gw-t td:last-child,.slide table.gw-t th:last-child{white-space:normal}.gw-card{gap:10px}}
+/* /gate walks */

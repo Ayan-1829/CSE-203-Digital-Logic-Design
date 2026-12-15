@@ -252,3 +252,148 @@
   }, true);
   window.FFSIM = { state, step };
 })();
+
+/* ---------- GATEWALK: latches and flip-flops gate by gate (div.gw, built by _build/gw07.py). Each case of the truth
+   table is a list of steps: inputs go on, one gate is evaluated at a time, the clock pulse ends, the result. The 0/1 of
+   every wire is written on the drawing; the card shows the gate's own little truth table with the row in use marked.
+   Every copy of a drawing (the slide and the zoomed view) is painted; "gw:change" tells the zoom view to follow. ---------- */
+(function () {
+  const bn = () => document.documentElement.getAttribute('data-lang') === 'bn';
+  const FN = { NAND: (a) => (a.every(Boolean) ? 0 : 1), NOR: (a) => (a.some(Boolean) ? 0 : 1), AND: (a) => (a.every(Boolean) ? 1 : 0), NOT: (a) => 1 - a[0] };
+  const join = (xs, B) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + (B ? ' আর ' : ' and ') + xs[xs.length - 1]);
+
+  function init(root) {
+    if (root.dataset.on) return; root.dataset.on = '1';
+    const D = JSON.parse(root.querySelector('.gw-data').textContent), id = root.dataset.gw;
+    const panels = [...root.querySelectorAll(':scope > .gw-p')];
+    let p = 0, c = +root.dataset.first || 0, k = 0, timer = 0;
+    const bar = root.querySelector('.gw-bar');
+
+    const val = (cs, upto) => { const v = Object.assign({}, cs.v0); for (let i = 0; i <= upto; i++) Object.assign(v, cs.s[i].v); return v; };
+    const steps = () => D[p].c[c].s;
+
+    /* ---- the words of one step ---- */
+    function words(d, cs, st, v, old) {
+      const B = bn(), g = d.g, m = d.m;
+      const stored = B ? `জমা আছে Q = ${cs.v0.Q}, Q′ = ${cs.v0['Q′']}।` : `Stored now: Q = ${cs.v0.Q}, Q′ = ${cs.v0['Q′']}.`;
+      const set = (o) => join(Object.keys(o).map((n) => `<b>${n} = ${o[n]}</b>`), B);
+      const eq = (n, w) => { const [t, ins, out] = g[n]; const lead = out === n || t === 'NOT' ? out : `${out} (${n})`; return `<span>${lead} = ${t}(${ins.join(', ')})</span> <span>= ${t}(${ins.map((i) => (w || v)[i]).join(', ')}) = <b>${FN[t](ins.map((i) => (w || v)[i]))}</b></span>`; };
+      if (st.k === 'g') {
+        const [t, ins, out] = g[st.g], a = ins.map((i) => v[i]), y = st.v[out], f = t === 'NOR' ? 1 : 0, hit = ins.filter((i) => v[i] === f);
+        let why;
+        if (t === 'NOT') why = B ? `NOT gate উল্টো মান দেয়: ${a[0]} ঢুকলে ${y} বের হয়।` : `A NOT gate gives the opposite: ${a[0]} in, ${y} out.`;
+        else if (hit.length) why = B ? `${join(hit, B)} = ${f}। ${t} gate-এর একটি input ${f} হলেই output <b>${y}</b>, অন্য input যা-ই হোক।`
+          : `${join(hit)} ${hit.length > 1 ? 'are' : 'is'} ${f}. One ${f} makes ${/^A/.test(t) ? 'an' : 'a'} ${t} gate give <b>${y}</b>, whatever the other input${ins.length > 2 ? 's are' : ' is'}.`;
+        else why = B ? `সব input ${1 - f}। শুধু এই অবস্থাতেই ${t} gate <b>${y}</b> দেয়।` : `All inputs are ${1 - f}. Only then does ${/^A/.test(t) ? 'an' : 'a'} ${t} gate give <b>${y}</b>.`;
+        const ch = st.was === '' ? '' : st.was === y ? (B ? `${out} আগের মতোই ${y} থাকে।` : `${out} stays ${y}.`) : (B ? `${out} বদলায়: ${st.was} → ${y}।` : `${out} changes: ${st.was} → ${y}.`);
+        return { h: (/^G\d/.test(st.g) ? st.g + ' · ' : '') + `${t} gate`, e: eq(st.g, v), p: [why, ch].filter(Boolean) };
+      }
+      if (st.k === 'in1') return { h: B ? 'Input বসান' : 'Put the inputs on', e: `A = ${v.A}, B = ${v.B}`, p: [B ? 'এখন gate-টি দুটি input একসঙ্গে দেখে।' : 'The gate looks at both inputs at once.'] };
+      if (st.k === 'in') {
+        if (m === 'pc') return { h: B ? 'PRE′ আর CLR′ বসান' : 'Put PRE′ and CLR′ on', e: set(st.v), p: [stored, B ? 'কোনো clock edge নেই (P = 0), তাই G1 = G2 = 1। PRE′ আর CLR′ সরাসরি latch-এর gate-এ যায়।' : 'There is no clock edge (P = 0), so G1 = G2 = 1. PRE′ and CLR′ go straight into the latch gates.'] };
+        if (m === 'en') return { h: B ? 'Input বসান' : 'Put the inputs on', e: set(st.v), p: [stored, v.EN ? (B ? 'EN = 1: steering gate দুটি খোলা, input ভেতরে যেতে পারে।' : 'EN = 1: the steering gates are open, so the inputs can pass.') : (B ? 'EN = 0: steering gate দুটি বন্ধ থাকবে।' : 'EN = 0: the steering gates will stay shut.')] };
+        const r = d.fam === 'nand' ? 1 : 0;
+        return { h: B ? 'Input বসান' : 'Put the inputs on', e: set(st.v), p: [stored, B ? `বিশ্রামের মান ${r}; কাজের মান ${1 - r}।` : `${r} is the rest value of these inputs, ${1 - r} is the value that acts.`] };
+      }
+      const shut = d.fam === 'nand' ? 1 : 0, St = d.fam === 'nand' ? 'NAND' : 'AND';
+      if (st.k === 'ready') return cs.x
+        ? { h: B ? 'Clock edge নেই' : 'No clock edge', e: set(st.v) + ', <b>P = 0</b>', p: [stored, B ? 'এখানে input-এর একটি উদাহরণ নেওয়া হলো; P = 0 থাকলে যেকোনো input-এ ফল একই।' : 'One example of the inputs; with P = 0 the result is the same for any inputs.'] }
+        : { h: B ? 'Edge-এর আগে' : 'Before the edge', e: set(st.v) + ', <b>P = 0</b>', p: [stored, B ? `P = 0 বলে দুটি steering gate-ই ${shut} দেয়, latch আগের মান ধরে রাখে।` : `P = 0 makes both steering gates give ${shut}, so the latch holds.`] };
+      if (st.k === 'edge') return { h: B ? 'Rising edge ↑' : 'Rising edge ↑', e: '<b>P = 1</b>', p: [B ? 'Edge detector খুব ছোট একটি pulse দেয়। এই সময়টুকুতেই steering gate input পড়ে।' : 'The edge detector gives one very short pulse. Only during it do the steering gates read the inputs.',
+        g.G1[1].length > 2 ? (B ? 'Feedback তারে এখনো পুরোনো Q আর Q′ আছে।' : 'The feedback wires still carry the old Q and Q′.') : ''].filter(Boolean) };
+      if (st.k === 'fall') {
+        const bad = old.Q === old['Q′'];
+        const l1 = B ? `Steering gate আবার একটি 0 পায়, তাই G1 = G2 = ${shut}।` : `Each steering gate has a 0 on an input again, so G1 = G2 = ${shut}.`;
+        if (bad) return { h: B ? 'Pulse শেষ: P = 0' : 'The pulse ends: P = 0', e: `G3: ${d.g.G3[0]}(${d.g.G3[1].map((i) => v[i]).join(', ')}), &nbsp;G4: ${d.g.G4[0]}(${d.g.G4[1].map((i) => v[i]).join(', ')})`,
+          p: [l1, B ? `এখন দুটি latch gate একসঙ্গে ${1 - old.Q}-এ যেতে চায়। যে gate আগে বদলায় সে-ই জেতে।` : `Now both latch gates want to go to ${1 - old.Q} at the same time. The faster gate wins.`], bad: 1 };
+        return { h: B ? 'Pulse শেষ: P = 0' : 'The pulse ends: P = 0', e: eq('G3') + '<br>' + eq('G4'), p: [l1, B ? 'দুটি latch gate একে অন্যের মান ধরে রাখে: bit জমা হয়ে গেল।' : 'The two latch gates now hold each other’s value: the bit is stored.'] };
+      }
+      if (st.k === 'msin') return { h: B ? 'CLK = 0, input বসান' : 'CLK = 0, put the inputs on', e: set(st.v), p: [stored, B ? 'CLK = 0 বলে master বন্ধ: G1 = G2 = 1। J আর K অপেক্ষা করে।' : 'CLK = 0 shuts the master: G1 = G2 = 1. J and K have to wait.'] };
+      if (st.k === 'up') return { h: 'CLK: 0 → 1', e: '<b>CLK = 1</b>', p: [B ? 'Master খোলে, slave বন্ধ হবে।' : 'The master opens and the slave is about to shut.'] };
+      if (st.k === 'iso') return { h: B ? 'Slave বন্ধ' : 'The slave is shut', e: 'G5 = NAND(Y, 0) = <b>1</b><br>G6 = NAND(0, Y′) = <b>1</b>', p: [B ? `CLK′ = 0, তাই G5 = G6 = 1। Slave ধরে রাখে Q = ${v.Q}; master যা-ই করুক Q বদলায় না।` : `CLK′ = 0, so G5 = G6 = 1. The slave holds Q = ${v.Q}, whatever the master does.`] };
+      if (st.k === 'down') return { h: 'CLK: 1 → 0', e: '<b>CLK = 0</b>', p: [B ? 'Master বন্ধ হয়, slave খোলে।' : 'The master shuts and the slave opens.'] };
+      if (st.k === 'miso') return { h: B ? 'Master বন্ধ' : 'The master is shut', e: 'G1 = NAND(Q′, J, 0) = <b>1</b><br>G2 = NAND(0, K, Q) = <b>1</b>', p: [B ? `CLK = 0, তাই G1 = G2 = 1। Master ধরে রাখে Y = ${v.Y}; Q বদলালেও আর ফিরে আসতে পারে না।` : `CLK = 0, so G1 = G2 = 1. The master holds Y = ${v.Y}, so a new Q cannot race around.`] };
+      /* the result */
+      const W = { hold: B ? 'ধরে রাখা (hold)' : 'hold', set: 'set', reset: 'reset', toggle: 'toggle', bad: B ? 'অনুমোদিত নয়' : 'not allowed' }[st.w];
+      if (st.w === 'bad') {
+        const nd = d.fam === 'nand', same = nd ? 1 : 0;
+        return { h: (B ? 'ফল: ' : 'Result: ') + W, e: m === 'edge' ? (B ? 'Q = অনিশ্চিত' : 'Q = unpredictable') : `Q = Q′ = <b>${same}</b>`, bad: 1,
+          p: [m === 'edge' ? (B ? `Pulse চলার সময় Q = Q′ = ${same} ছিল; পরে Q 0 বা 1 যেকোনোটি হতে পারে।` : `During the pulse Q = Q′ = ${same}; afterwards Q can end at 0 or at 1.`)
+            : (B ? `Q আর Q′ উল্টো হওয়ার কথা, কিন্তু দুটিই ${same}।` : `Q and Q′ should be opposites, but both are ${same}.`),
+          m === 'edge' ? (B ? 'তাই S = R = 1 কখনো দেওয়া যায় না।' : 'That is why S = R = 1 must never be used.') : (B ? 'দুটি input একসঙ্গে বিশ্রামে ফিরলে কোন gate জিতবে বলা যায় না।' : 'If both inputs go back to rest together, the winner cannot be predicted.')] };
+      }
+      const line = st.q0 === st.q1 ? (B ? `Q = ${st.q1} ছিল, ${st.q1}-ই থাকে।` : `Q was ${st.q0} and stays ${st.q1}.`) : (B ? `Q বদলে গেছে: ${st.q0} → ${st.q1}।` : `Q has changed: ${st.q0} → ${st.q1}.`);
+      const keep = m === 'latch' || m === 'en' || m === 'pc' ? (B ? 'কোনো gate-এর output আর বদলায় না, তাই circuit স্থির।' : 'No gate output changes any more, so the circuit is stable.') : m === 'ms' ? (B ? 'পুরো একটি clock pulse-এ Q একবারই বদলাতে পারে।' : 'Q can change only once in a whole clock pulse.') : '';
+      return { h: (B ? 'ফল: ' : 'Result: ') + W, e: `Q = <b>${st.q1}</b>, Q′ = <b>${st.qb}</b>`, p: [line, keep].filter(Boolean), ok: 1 };
+    }
+
+    /* the gate's own truth table, with the row in use marked. Three inputs: the rule in four rows (– = any value), every row that applies marked */
+    function mini(d, st, v) {
+      if (st.k !== 'g') return '';
+      const [t, ins] = d.g[st.g], a = ins.map((i) => v[i]), n = ins.length, f = t === 'NOR' ? 1 : 0;
+      const all = n === 1 ? [[0], [1]] : n === 2 ? [[0, 0], [0, 1], [1, 0], [1, 1]] : [...ins.map((_, r) => ins.map((_, j) => (j === r ? f : '–'))), ins.map(() => 1 - f)];
+      const out = (x) => FN[t](x.map((b) => (b === '–' ? 1 - f : b)));
+      const tab = (rows) => `<table class="tt tight gw-m"><thead><tr>${(n === 1 ? ['in'] : ins).concat('out').map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map((x) => `<tr${x.every((b, j) => b === '–' || b === a[j]) ? ' class="act"' : ''}>${x.concat(out(x)).map((y) => `<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      return `<div class="gw-mm"><p class="gw-mc">${t}</p>${tab(all)}</div>`;
+    }
+
+    function paint() {
+      const d = D[p], cs = d.c[c], st = cs.s[k], v = val(cs, k), old = k ? val(cs, k - 1) : cs.v0;
+      const gid = `${id}-${p}`;
+      document.querySelectorAll(`svg[data-gwid="${gid}"]`).forEach((svg) => {
+        svg.querySelectorAll('.gv').forEach((g) => {
+          const n = g.dataset.net, x = v[n];
+          g.querySelector('text').textContent = x === '' || x == null ? '' : x;
+          g.classList.toggle('one', x === 1); g.classList.toggle('none', x === '');
+          g.classList.toggle('chg', n in st.v && (st.k !== 'g' || st.v[n] !== st.was));
+        });
+        svg.querySelectorAll('.gd').forEach((t) => { const x = v[t.dataset.net]; t.textContent = x === '' || x == null ? '' : x; t.classList.toggle('cur', st.k === 'g' && st.g === t.dataset.g); });
+        const on = st.k === 'g' ? [st.g] : st.k === 'iso' ? ['G5', 'G6'] : st.k === 'miso' || st.k === 'fall' ? ['G1', 'G2'] : [];
+        svg.querySelectorAll('.gbox').forEach((b) => b.classList.toggle('cur', on.includes(b.dataset.g)));
+      });
+      const w = words(d, cs, st, v, old), card = panels[p].querySelector('.gw-card');
+      card.classList.toggle('bad', !!w.bad); card.classList.toggle('ok', !!w.ok);
+      card.innerHTML = `<div class="gw-tx"><p class="gw-h">${w.h}</p><p class="gw-e">${w.e}</p>${w.p.map((x) => `<p class="gw-w">${x}</p>`).join('')}</div>${mini(d, st, v)}`;
+      panels[p].querySelectorAll('.gw-t tbody tr').forEach((r, i) => { r.classList.toggle('act', i === c); r.setAttribute('aria-selected', String(i === c)); });
+      drawBar();
+      root.dispatchEvent(new CustomEvent('gw:change', { bubbles: true }));
+    }
+
+    function drawBar() {
+      const B = bn(), n = steps().length, m = D[p].c.length, T = (e, b) => (B ? b : e);
+      const btn = (key, txt, off, cls) => `<button type="button" class="btn sm${cls || ''}" data-gwb="${key}"${off ? ' disabled' : ''}>${txt}</button>`;
+      const fams = panels.length < 2 ? '' : `<span class="fsel-g"><span class="fsel-l">${T('Gates', 'Gate')}</span><span class="seg" role="group">${panels.map((x, i) => `<button type="button" data-gwb="p${i}" class="${i === p ? 'on' : ''}" aria-pressed="${i === p}">${x.dataset.name}</button>`).join('')}</span></span>`;
+      const was = bar.contains(document.activeElement) ? document.activeElement.dataset.gwb : null;
+      bar.innerHTML = fams + btn('back', T('◀ Back', '◀ আগের'), k === 0 && c === 0) + btn('next', k === n - 1 ? T('Next case ▶', 'পরের case ▶') : T('Next ▶', 'পরের ▶'), k === n - 1 && c === m - 1, ' pri')
+        + btn('play', timer ? T('❚❚ Pause', '❚❚ থামান') : T('▶ Play', '▶ চালান')) + btn('end', T('Result', 'ফল'), k === n - 1)
+        + `<span class="st-n" aria-live="polite">${T(`Case ${c + 1} of ${m} · step ${k + 1} of ${n}`, `Case ${c + 1} / ${m} · ধাপ ${k + 1} / ${n}`)}</span>`;
+      if (was) { const b = bar.querySelector(`[data-gwb="${was}"]:not([disabled])`) || bar.querySelector('[data-gwb="next"]:not([disabled])') || bar.querySelector('[data-gwb="back"]'); if (b) b.focus({ preventScroll: true }); }
+    }
+    const stop = () => { clearInterval(timer); timer = 0; };
+    function act(key) {
+      const n = steps().length, m = D[p].c.length;
+      if (key === 'play') {
+        if (timer) { stop(); paint(); return; }
+        if (k === n - 1) k = 0;
+        timer = setInterval(() => { if (!root.isConnected) { stop(); return; } if (k < steps().length - 1) k++; if (k === steps().length - 1) stop(); paint(); }, 2600);
+        paint(); return;
+      }
+      stop();
+      if (key === 'next') { if (k < n - 1) k++; else if (c < m - 1) { c++; k = 0; } }
+      else if (key === 'back') { if (k > 0) k--; else if (c > 0) { c--; k = steps().length - 1; } }
+      else if (key === 'end') k = n - 1;
+      else if (/^p\d$/.test(key)) { p = +key[1]; panels.forEach((x, i) => { x.hidden = i !== p; }); c = Math.min(c, D[p].c.length - 1); k = Math.min(k, steps().length - 1); }
+      paint();
+    }
+    bar.addEventListener('click', (e) => { const b = e.target.closest('[data-gwb]'); if (b && !b.disabled) act(b.dataset.gwb); });
+    const pick = (r) => { stop(); c = +r.dataset.i; k = 0; paint(); };
+    root.addEventListener('click', (e) => { const r = e.target.closest('.gw-t tbody tr'); if (r) pick(r); });
+    root.addEventListener('keydown', (e) => { const r = e.target.closest && e.target.closest('.gw-t tbody tr'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); pick(r); } });
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+    window.addEventListener('hashchange', () => { if (timer) { stop(); paint(); } });
+    root.gwAct = act;
+    paint();
+  }
+  const all = () => document.querySelectorAll('.gw').forEach(init);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+})();

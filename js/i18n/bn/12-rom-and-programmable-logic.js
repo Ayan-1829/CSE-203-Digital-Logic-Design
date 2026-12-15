@@ -164,5 +164,24 @@ I18N_BN_ADD({
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
 I18N_BN_ADD({
+"<b>There are no data inputs:</b> a ROM has only address inputs, outputs and perhaps an enable. Its contents are put in before it is used.": "<b>Data input নেই:</b> ROM-এ শুধু address input, output আর হয়তো একটি enable থাকে। ব্যবহারের আগেই ভেতরের মান বসানো হয়।",
+"<b>Two ways to see a ROM:</b> as a memory that gives back a stored word, or as a circuit that gives the outputs of a truth table. Both describe the same chip.": "<b>ROM-কে দুভাবে দেখা যায়:</b> এমন memory যা জমা word ফেরত দেয়, অথবা এমন circuit যা truth table-এর output দেয়। দুটিই একই chip-এর বর্ণনা।",
+"<b>Counting the links:</b> a 32 × 8 ROM has a 5-to-32 decoder and 8 OR gates with 32 inputs each, so 32 × 8 = 256 programmable crossings.": "<b>Link-এর হিসাব:</b> 32 × 8 ROM-এ একটি 5-to-32 decoder আর 32-input-এর 8টি OR gate থাকে, তাই programmable সংযোগ 32 × 8 = 256টি।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §7.5": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §7.5",
+"In more detail": "আরও বিস্তারিত",
+"<b>No K-map is needed:</b> the truth table is copied into the ROM as it is. Each input row is an address and each output row is a word.": "<b>K-map লাগে না:</b> truth table যেমন আছে তেমনই ROM-এ বসে। Input-এর প্রতিটি সারি একটি address, output-এর প্রতিটি সারি একটি word।",
+"<b>Look for free outputs first:</b> a ROM that squares a 3-bit number seems to need 6 output bits. But the last bit always equals A₀ and the next one is always 0, so an 8 × 4 ROM is enough.": "<b>আগে বিনা খরচের output খুঁজুন:</b> 3-bit সংখ্যার বর্গ দেওয়া ROM-এ মনে হয় 6টি output bit লাগবে। কিন্তু শেষ bit সবসময় A₀-এর সমান আর তার আগেরটি সবসময় 0, তাই 8 × 4 ROM-ই যথেষ্ট।",
+"<b>Which one to choose:</b> mask ROM is cheapest in very large numbers. PROM suits small numbers. Use EEPROM or flash when the contents must be changed later.": "<b>কোনটি নেবেন:</b> অনেক বেশি সংখ্যায় লাগলে mask ROM সবচেয়ে সস্তা। অল্প সংখ্যায় PROM। পরে বদলাতে হলে EEPROM বা flash।",
+"<b>Programming a PROM is permanent:</b> a high voltage blows tiny fuses. A blown fuse cannot be repaired, so a mistake means a new chip.": "<b>PROM-এ লেখা স্থায়ী:</b> বেশি voltage দিয়ে ছোট ছোট fuse পোড়ানো হয়। পোড়া fuse সারানো যায় না, তাই ভুল হলে নতুন chip লাগে।",
+"<b>Why not always a ROM:</b> a ROM makes all 2ⁿ minterms, needed or not. A PLA makes only the product terms you use.": "<b>সবসময় ROM নয় কেন:</b> ROM দরকার থাক বা না থাক সব 2ⁿ-টি minterm বানায়। PLA শুধু যে product term লাগে সেগুলোই বানায়।",
+"<b>What to simplify:</b> in a PLA the number of different product terms counts, because each one uses an AND gate. The number of literals in a term does not matter.": "<b>কী কমাতে হবে:</b> PLA-তে আলাদা product term-এর সংখ্যাই আসল, কারণ প্রতিটিতে একটি AND gate লাগে। Term-এর ভেতরে literal কয়টি তাতে কিছু আসে যায় না।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §7.6 and §7.7": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §7.6 and §7.7",
+"<b>A typical size:</b> 16 inputs, 48 product terms and 8 outputs. A ROM with 16 inputs would need 65,536 words.": "<b>সাধারণ মাপ:</b> 16টি input, 48টি product term আর 8টি output। 16 input-এর ROM-এ 65,536টি word লাগত।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §7.6": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §7.6",
+"<b>Designing for a PAL:</b> terms cannot be shared, so simplify each function on its own. If a function has too many terms, send one output back as an input and build it in two steps.": "<b>PAL-এর জন্য design:</b> term ভাগ করা যায় না, তাই প্রতিটি function আলাদাভাবে ছোট করুন। Term বেশি হয়ে গেলে একটি output-কে input হিসেবে ফিরিয়ে এনে দুই ধাপে বানান।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §7.7": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §7.7",
+"<b>From PAL to FPGA:</b> an SPLD adds a flip-flop to each PAL output, and this unit is called a macrocell. A CPLD puts many of these on one chip with a switch matrix between them. An FPGA replaces them with thousands of small lookup-table cells.": "<b>PAL থেকে FPGA:</b> SPLD প্রতিটি PAL output-এ একটি flip-flop যোগ করে, এই অংশের নাম macrocell। CPLD এমন অনেকগুলোকে এক chip-এ switch matrix দিয়ে জোড়ে। FPGA-তে এদের জায়গায় থাকে হাজার হাজার ছোট lookup-table cell।",
+"<b>Memory decides the circuit:</b> in most FPGAs the configuration is held in SRAM. It is lost at power-off and loaded again from a flash chip at start.": "<b>Memory-ই circuit ঠিক করে:</b> বেশির ভাগ FPGA-তে configuration থাকে SRAM-এ। Power গেলে তা হারায়, আর চালু হলে flash chip থেকে আবার load হয়।",
+"Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §7.8": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §7.8",
 "In depth": "আরও গভীরে"
 });

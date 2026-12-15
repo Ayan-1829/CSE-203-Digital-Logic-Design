@@ -527,6 +527,7 @@ function gateSvg(type, opts = {}) {
     stage = ov.querySelector('.fz-stage'); inner = ov.querySelector('.fz-inner'); pct = ov.querySelector('.fz-pct'); ctl = ov.querySelector('.fz-ctl');
     /* the figure's own buttons / check boxes, copied into the zoom view: they drive the slide's switcher and the view follows */
     ctl.addEventListener('click', function (e) {
+      var w = e.target.closest('button[data-gwb]'); if (w && fsBox && fsBox.gwAct) { fsBox.gwAct(w.dataset.gwb); return; }   /* a gate walk: "gw:change" makes the view follow */
       var b = e.target.closest('button[data-k]'); if (!b || !fsBox) return;
       var o = fsBox.querySelector('.fsel-bar button[data-k="' + b.dataset.k + '"][data-v="' + b.dataset.v + '"]'); if (o) o.click();
       follow();
@@ -536,6 +537,14 @@ function gateSvg(type, opts = {}) {
       var o = fsBox.querySelector('.fsel-bar input[data-k="' + c.dataset.k + '"]');
       if (o) { o.checked = c.checked; o.dispatchEvent(new Event('change', { bubbles: true })); }
       follow();
+    });
+    document.addEventListener('gw:change', function (e) {
+      if (!ov.classList.contains('on') || e.target !== fsBox) return;
+      var f = document.activeElement && ctl.contains(document.activeElement) ? document.activeElement.dataset.gwb : null;
+      syncCtl();
+      if (f) { var nb = ctl.querySelector('[data-gwb="' + f + '"]:not([disabled])') || ctl.querySelector('[data-gwb="next"]:not([disabled])') || ctl.querySelector('[data-gwb="back"]'); if (nb) nb.focus({ preventScroll: true }); }
+      var sv = fsBox.querySelector('.gw-p:not([hidden]) svg.gw-svg');
+      if (sv && item.dataset && item.dataset.gwid !== sv.dataset.gwid) { var rel = k / fit; render(sv.closest('.fig')); measureFit(); setK(fit * rel); }   /* other gates picked */
     });
     ov.querySelector('.fz-tools').addEventListener('click', function (e) {
       var z = e.target.closest('[data-z]'); if (!z) return; z = z.getAttribute('data-z');
@@ -608,6 +617,9 @@ function gateSvg(type, opts = {}) {
     return Array.prototype.filter.call(el.querySelectorAll(SEL), function (b) { return b.querySelector(':scope > .fz-btn'); });
   }
   function syncCtl() {
+    if (fsBox && fsBox.classList.contains('gw')) {
+      ctl.hidden = false; ctl.innerHTML = fsBox.querySelector('.gw-bar').outerHTML + fsBox.querySelector('.gw-p:not([hidden]) .gw-card').outerHTML; return;
+    }
     var bar = fsBox && fsBox.querySelector('.fsel-bar');
     ctl.hidden = !bar; ctl.innerHTML = bar ? bar.outerHTML : '';
     if (bar) {   /* copy the live state: which buttons are on, which boxes are ticked */
@@ -653,8 +665,8 @@ function gateSvg(type, opts = {}) {
   function open(box, btn) {
     if (!ov) build();
     opener = btn;
-    fsBox = box.closest('[data-fsel]'); noteOn = false; lastRel = 1;
-    if (fsBox) { var fig = box.closest('[data-fig]'); figIdx = fig ? Math.max(0, figsOf(fig).indexOf(box)) : 0; }
+    fsBox = box.closest('[data-fsel], .gw'); noteOn = false; lastRel = 1;
+    if (fsBox && !fsBox.classList.contains('gw')) { var fig = box.closest('[data-fig]'); figIdx = fig ? Math.max(0, figsOf(fig).indexOf(box)) : 0; }
     syncCtl();
     render(box);
     ov.querySelector('.fz-w').textContent = bn() ? 'মানানসই' : 'Fit';
