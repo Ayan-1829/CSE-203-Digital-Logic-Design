@@ -846,7 +846,7 @@ DEMOS[10] = (root) => {
 
 /* ---------- Chapter 11: memory ---------- */
 DEMOS[11] = (root) => {
-  const expert = LEVEL() >= 3;
+  const expert = LEVEL() >= 3, decoding = LEVEL() >= 2;   /* memory expansion: Intermediate and Expert */
   /* a row of bits that can be flipped; a flipped bit is marked */
   const flipRow = (names, tops, onFlip) => {
     const cells = names.map((nm, i) => h('button', { type: 'button', class: 'bit', 'aria-label': 'Flip ' + nm, onclick: () => onFlip(i) }));
@@ -854,7 +854,7 @@ DEMOS[11] = (root) => {
       paint(w, ok) { cells.forEach((b, i) => { b.textContent = w[i]; b.classList.toggle('on', !!w[i]); b.classList.toggle('bad', w[i] !== ok[i]); }); } };
   };
   const D8 = range(8).map((i) => 'D' + (i + 1)), DATA8 = [1, 1, 0, 0, 0, 1, 0, 0];
-  const t = tabs([{ id: 'rw', label: 'Read and write' }, { id: 'cap', label: expert ? 'Capacity and expansion' : 'Capacity' }, { id: 'par', label: 'Parity check' }, LEVEL() > 1 ? { id: 'ham', label: '12-bit Hamming code' } : null, expert ? { id: 'ecc', label: 'Hamming (7,4)' } : null].filter(Boolean), 'rw', (id, body) => {
+  const t = tabs([{ id: 'rw', label: 'Read and write' }, { id: 'cap', label: decoding ? 'Capacity and expansion' : 'Capacity' }, { id: 'par', label: 'Parity check' }, LEVEL() > 1 ? { id: 'ham', label: '12-bit Hamming code' } : null, expert ? { id: 'ecc', label: 'Hamming (7,4)' } : null].filter(Boolean), 'rw', (id, body) => {
     if (id === 'rw') {
       const mem = [0x3C, 0xA5, 0x00, 0xFF, 0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0, 0x01, 0x02, 0x04, 0x08];
       let addr = 0, data = 0x5A, cs = 1, wr = 0, bus = 'Hi-Z';
@@ -900,8 +900,8 @@ DEMOS[11] = (root) => {
           ex.replaceChildren(h('div', null, `Target ${T[0]} from ${C[0]} chips: `, h('b', null, rows * cols + ' chips')), h('div', null, `Word expansion: ${rows} chip${rows > 1 ? 's' : ''} deep`, k ? ` (${k} extra address bit${k > 1 ? 's' : ''} into a ${k}-to-${rows} decoder driving chip selects).` : ' (no extra decoding needed).'), h('div', null, `Bit expansion: ${cols} chip${cols > 1 ? 's' : ''} wide`, cols > 1 ? ' (chips share address lines; their data lines are placed side by side).' : '.'), h('div', { class: 'muted' }, `Total address lines: ${clog2(T[1])}, of which ${clog2(C[1])} go to every chip.`));
         }
       }
-      body.append(h('p', { class: 'sub' }, expert ? 'Capacity from address and data lines, then how many chips a larger memory needs.' : 'Work out the capacity from the address lines and the bits per word.'), h('div', { class: 'row', style: { gap: '22px' } }, fld('Address lines n', ni), fld('Bits per word', ms.el)), out);
-      if (expert) body.append(h('h4', { style: { margin: '20px 0 8px' } }, 'Memory expansion'), h('div', { class: 'row' }, fld('Available chip', cSel), fld('Memory to build', tSel)), ex);
+      body.append(h('p', { class: 'sub' }, decoding ? 'Capacity from address and data lines, then how many chips a larger memory needs.' : 'Work out the capacity from the address lines and the bits per word.'), h('div', { class: 'row', style: { gap: '22px' } }, fld('Address lines n', ni), fld('Bits per word', ms.el)), out);
+      if (decoding) body.append(h('h4', { style: { margin: '20px 0 8px' } }, 'Memory expansion'), h('div', { class: 'row' }, fld('Available chip', cSel), fld('Memory to build', tSel)), ex);
       calc();
     } else if (id === 'par') {
       let data = DATA8.slice(), ok, w;
@@ -1092,10 +1092,10 @@ function ex2k(root, which, first) {
 
   /* right: the K-map, a grid so that a group can be drawn as one frame over its cells */
   const map = h('div', { class: 'xk-map', role: 'img', 'aria-label': 'K-map' }), cells = {}, at = (el, r, c, rs, cs) => { el.style.gridRow = r + ' / span ' + (rs || 1); el.style.gridColumn = c + ' / span ' + (cs || 1); return el; };
-  map.append(at(h('span', { class: 'xk-h' }, 'Q2 \\ Q1Q0'), 1, 1));
+  map.append(at(kmapCorner(h('span', { class: 'xk-h' }), 'Q2', 'Q1Q0'), 1, 1));
   const heads = GC.map((g, i) => at(h('span', { class: 'xk-h' }, bin(g, 2)), 1, i + 2)), sides = [0, 1].map((r) => at(h('span', { class: 'xk-h' }, String(r)), r + 2, 1));
   map.append(...heads, ...sides);
-  [0, 1].forEach((r) => GC.forEach((g, i) => { const m = r * 4 + g; cells[m] = at(h('span', { class: 'xk-c' }, h('i', null, String(m)), h('b')), r + 2, i + 2); map.append(cells[m]); }));
+  [0, 1].forEach((r) => GC.forEach((g, i) => { const m = r * 4 + g; cells[m] = at(h('span', { class: 'xk-c' }, h('i', { 'data-no-i18n': '' }, 'm', h('sub', null, String(m))), h('b')), r + 2, i + 2); map.append(cells[m]); }));
   const frames = h('div', { style: { display: 'contents' } }); map.append(frames);
 
   /* the reading of one row, and the message */
@@ -1131,7 +1131,7 @@ function ex2k(root, which, first) {
     });
     read.classList.toggle('off', row < 0);
     val.p.textContent = row < 0 ? '–' : bin(seq[row], 3); val.r.textContent = row < 0 ? '–' : String(seq[row] >> 2); val.c.textContent = row < 0 ? '–' : bin(seq[row] & 3, 2); val.w.textContent = row < 0 ? '–' : inp[seq[row]][col];
-    msg.textContent = step === 0 ? 'Take one input column. It makes one K-map. The map has one empty cell for each present state.'
+    msg.innerHTML = step === 0 ? 'Take one input column. It makes one K-map. Each present state has its own cell: state 110 is 6, so its cell is m<sub>6</sub>.'
       : row >= 0 ? 'One table row fills one cell. The present state finds the cell; copy the value into it.'
         : xStep ? 'These states are not in the table, so they are unused. Write X in their cells.'
           : step === n - 1 && G.length === 1 ? 'The group gives the equation of the input.'

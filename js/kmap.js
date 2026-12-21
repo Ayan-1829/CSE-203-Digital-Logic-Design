@@ -92,7 +92,7 @@ function mountKMap(root, opts = {}) {
 
     // ----- map
     const grid = h('div', { class: 'kmap', role: 'grid', 'aria-label': n + ' variable Karnaugh map', style: { gridTemplateColumns: `auto repeat(${C}, auto)` } });
-    grid.append(h('div', { class: 'kcorner' }, L.rv.join('') + ' \\ ' + L.cv.join('')));
+    grid.append(kmapCorner(h('div', { class: 'kcorner' }), L.rv.join(''), L.cv.join('')));
     for (let ci = 0; ci < C; ci++) grid.append(h('div', { class: 'kh' }, bin(L.cg[ci], L.cb)));
     for (let ri = 0; ri < R; ri++) {
       grid.append(h('div', { class: 'kh' }, bin(L.rg[ri], L.rb)));
@@ -100,7 +100,7 @@ function mountKMap(root, opts = {}) {
         const mi = kMin(L, ri, ci), v = st.cells[mi];
         const b = h('button', { type: 'button', class: 'kcell' + (v === 1 ? ' v1' : v === 2 ? ' vx' : '') + (mi === cur && st.showCur ? ' cur' : ''), 'data-m': mi,
           'aria-label': `Cell m${mi}, value ${v === 2 ? 'don\u2019t care' : v}. Click to change.`,
-          onclick: () => { st.cells[mi] = (st.cells[mi] + 1) % 3; st.step = 0; focusM = mi; render(); } }, h('small', null, 'm' + mi), v === 2 ? 'X' : String(v));
+          onclick: () => { st.cells[mi] = (st.cells[mi] + 1) % 3; st.step = 0; focusM = mi; render(); } }, h('small', { 'data-no-i18n': '' }, 'm', h('sub', null, String(mi))), v === 2 ? 'X' : String(v));
         groups.forEach((g, gi) => {
           if (!g.set.has(mi)) return;
           const nb = [ri > 0 ? kMin(L, ri - 1, ci) : null, ci < C - 1 ? kMin(L, ri, ci + 1) : null, ri < R - 1 ? kMin(L, ri + 1, ci) : null, ci > 0 ? kMin(L, ri, ci - 1) : null];
@@ -168,7 +168,7 @@ function mountKMap(root, opts = {}) {
     const outLed = led(val);
     const swRow = h('div', { class: 'row' }, vars.map((vn) => { const s = tsw(vn, st.env[vn], (x) => { st.env[vn] = x; st.showCur = true; render(); }); return s.el; }),
       h('span', { class: 'row tight' }, outLed.el, h('span', { class: 'mono' }, 'F = ' + (val === null ? '–' : val))),
-      h('span', { class: 'small muted' }, `Input ${bin(cur, n)} is cell m${cur}, which holds ${cv === 2 ? 'X (don\u2019t care)' : cv}.`));
+      h('span', { class: 'small muted', html: `Input ${bin(cur, n)} is cell m<sub>${cur}</sub>, which holds ${cv === 2 ? 'X (don\u2019t care)' : cv}.` }));
     const tester = h('div', { class: 'ktester' }, h('h4', null, 'Test the result with switches'),
       h('p', { class: 'small muted', style: { margin: '0 0 8px', maxWidth: '68ch' } }, 'Flip the input switches. The yellow outline shows which cell the inputs select, and the LED shows what the simplified expression outputs.'),
       swRow,

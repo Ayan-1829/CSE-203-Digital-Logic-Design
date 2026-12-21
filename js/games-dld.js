@@ -43,9 +43,10 @@ const visTable = (heads, rows) => h('div', { class: 'qg-tt' }, tableEl(heads, ro
 function visKmap(n, fn) {   /* fn indexed by minterm: 0, 1 or 2 (don't care) */
   const L = kLayout(n), cell = (v) => (v === 2 ? 'X' : String(v));
   const gray = (bits, w) => bits.map((g) => bin(g, w));
-  const heads = [L.rv.join('') + ' \\ ' + L.cv.join('')].concat(gray(L.cg, L.cb));
+  const heads = [''].concat(gray(L.cg, L.cb));
   const rows = gray(L.rg, L.rb).map((rl, r) => [h('b', null, rl)].concat(L.cg.map((_, c) => cell(fn[kMin(L, r, c)]))));
   const t = tableEl(heads, rows, 'tt qg-km');
+  kmapCorner(t.querySelector('th'), L.rv.join(''), L.cv.join(''));
   t.querySelectorAll('tbody td').forEach((td) => { if (td.textContent === '1') td.classList.add('hl'); });
   return h('div', { class: 'qg-tt' }, t);
 }
@@ -278,10 +279,10 @@ function hamming(d) {   /* d = [d1, d2, d3, d4] → positions 1..7 = p1 p2 d1 p3
   return [p1, p2, d1, p3, d2, d3, d4];
 }
 DEMOS['mem-map'] = (root) => quickGame(root, 'mem-map', {
-  title: 'Memory Match', sub: LEVEL() < 2 ? 'Address lines and capacity.' : LEVEL() < 3 ? 'Address lines, capacity, parity and Hamming codes.' : 'Address lines, capacity, chip counts, parity and Hamming codes.',
+  title: 'Memory Match', sub: LEVEL() < 2 ? 'Address lines and capacity.' : 'Address lines, capacity, chip counts, parity and Hamming codes.',
   outro: LEVEL() < 2 ? 'n address lines select 2ⁿ words. Words × bits gives the capacity.' : 'n address lines select 2ⁿ words. Words × bits gives the capacity. A Hamming syndrome is the position of the wrong bit.',
   make() {
-    const t = pick(LEVEL() < 2 ? [0, 1] : LEVEL() < 3 ? [0, 1, 3, 6, 7] : [0, 1, 2, 3, 5, 6, 7]);   /* chip counts (2) and the 7-bit code (5) are Expert; 4 (the 7-bit code word) is left to the Hamming Fixer game */
+    const t = pick(LEVEL() < 2 ? [0, 1] : LEVEL() < 3 ? [0, 1, 2, 3, 6, 7] : [0, 1, 2, 3, 5, 6, 7]);   /* the 7-bit code (5) is Expert; 4 (the 7-bit code word) is left to the Hamming Fixer game */
     if (t === 0) { const a = ri(8, 16), w = 1 << a, b = pick([4, 8, 16]);
       return { key: ['al', a, b].join('|'), vis: () => visBits('memory', `${kfmt(w)} × ${b}`), ask: 'How many address lines does it need?', right: a, wrong: [a + 1, a - 1, b, a + Math.log2(b)],
         why: `${kfmt(w)} = ${w} = 2^${a} words, so ${a} address lines. The ${b} is the word width: that is the number of data lines.` }; }

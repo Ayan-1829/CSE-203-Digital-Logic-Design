@@ -15,6 +15,7 @@
   if (!deck) return;
   const me = document.currentScript && document.currentScript.src || '';
   const BASE = me.replace(/lang\.js(\?.*)?$/, '') + 'i18n/bn/';
+  const VER = (me.match(/\?v=\w+$/) || [''])[0];   /* set by the build, see version_assets() in _tools/levels/apply.py */
   const PAGE = decodeURIComponent((location.pathname.split('/').pop() || '').replace(/\.html?$/, ''));
 
   const DICT = Object.create(null), PATTERNS = [];
@@ -164,7 +165,7 @@
       document.head.appendChild(l);
     }
     const one = (src) => new Promise((ok) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
-    loading = Promise.all([one(BASE + 'common.js'), one(BASE + encodeURIComponent(PAGE) + '.js')]);
+    loading = Promise.all([one(BASE + 'common.js' + VER), one(BASE + encodeURIComponent(PAGE) + '.js' + VER)]);
     return loading;
   }
   function paint() {

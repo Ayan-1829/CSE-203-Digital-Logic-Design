@@ -177,6 +177,12 @@ function bitRow(n, value, onChange, opts = {}) {
   paint();
   return { el, get: () => v, set(x, silent) { v = x & ((1 << n) - 1); paint(); if (!silent && onChange) onChange(v); }, mark(i, on) { cells[i].classList.toggle('mk', on); } };
 }
+/* the corner of a K-map: a diagonal line (.kx), with the column variables above it and the row variables below it */
+function kmapCorner(el, rows, cols) {
+  el.classList.add('kx'); el.setAttribute('data-no-i18n', ''); el.setAttribute('aria-label', 'rows ' + rows + ', columns ' + cols);
+  el.replaceChildren(h('span', { class: 'kx-in' }, h('span', { class: 'kx-c' }, cols), h('span', { class: 'kx-r' }, rows)));
+  return el;
+}
 function tableEl(headers, rows, cls) {
   return h('table', { class: cls || 'tt' },
     h('thead', null, h('tr', null, headers.map((x) => h('th', null, x)))),

@@ -213,7 +213,7 @@ DEMOS['kmap-group'] = (root) => roundGame(root, 'kmap-group', {
     do { fn = range(N).map(() => 0); shuffle(range(N)).slice(0, n === 3 ? ri(3, 5) : ri(5, 9)).forEach((i) => { fn[i] = 1; }); if (n === 4 && rnd(2)) shuffle(range(N).filter((i) => !fn[i])).slice(0, 2).forEach((i) => { fn[i] = 2; }); m = minimize(V, fn); } while (m.sop.cover.length < 2 || m.sop.cover.length > 4);
     const best = m.sop.cover.length, groups = [], sel = new Set();
     const cells = {}, grid = h('div', { class: 'kg-grid', style: { gridTemplateColumns: `auto repeat(${L.cg.length}, 1fr)` } });
-    grid.append(h('div', { class: 'kg-corner' }, L.rv.join('') + ' \\ ' + L.cv.join('')));
+    grid.append(kmapCorner(h('div', { class: 'kg-corner' }), L.rv.join(''), L.cv.join('')));
     L.cg.forEach((g) => grid.append(h('div', { class: 'kg-h' }, bin(g, L.cb))));
     L.rg.forEach((rg, ri2) => {
       grid.append(h('div', { class: 'kg-h' }, bin(rg, L.rb)));

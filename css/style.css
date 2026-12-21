@@ -1601,15 +1601,23 @@ html[data-lang="bn"] .slide table.gw-t td,html[data-lang="bn"] .slide table.gw-t
 
 /* ---------- from an excitation table to a K-map (demos.js, ex2k) ---------- */
 .xk-pick{gap:10px;align-items:center;margin-bottom:10px}
-.xk-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.xk-two{display:grid;grid-template-columns:minmax(max-content,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
 .xk table.xk-t{width:100%}
 .xk table.xk-t td,.xk table.xk-t th{padding:5px 8px;white-space:nowrap}
 .xk th.xk-on,.xk table.tt td.xk-on{background:var(--blue-soft);color:var(--ac-ink);font-weight:700}
 .xk-map{display:grid;grid-template-columns:auto repeat(4,minmax(2.4em,1fr));font-family:var(--f-mono,monospace)}
 .xk-h{display:flex;align-items:center;justify-content:center;padding:4px 8px;font-size:.85em;font-weight:600;color:var(--ink-2);border-radius:4px}
 .xk-h.xk-on{background:var(--mark-soft);color:var(--ink)}
-.xk-c{position:relative;display:flex;align-items:center;justify-content:center;min-height:3.4em;border:1px solid var(--line-2,var(--line));margin:0 -1px -1px 0;background:var(--sheet)}
-.xk-c i{position:absolute;right:10px;bottom:7px;line-height:1;font-size:.62em;font-style:normal;color:var(--ink-3)}
+/* the corner of a K-map: the line runs from corner to corner, columns above it, rows below it */
+.kx{background-image:linear-gradient(to top right,transparent calc(50% - .8px),var(--ink-3) calc(50% - .8px),var(--ink-3) calc(50% + .8px),transparent calc(50% + .8px))!important}
+.kx-in{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:100%;height:100%;line-height:1.15;white-space:nowrap}
+.kx-c{grid-area:1/2;justify-self:end;align-self:start}.kx-r{grid-area:2/1;justify-self:start;align-self:end}
+table.tt th.kx,body.deck-page .slide table.kmapt th.kx{padding:2px 5px}
+table.tt tr:has(>th.kx)>th:not(.kx){vertical-align:bottom}
+.xk-h.kx,.kcorner.kx,.kg-corner.kx{display:block;padding:2px 5px;border-radius:0}
+.xk-c{position:relative;display:flex;align-items:center;justify-content:center;min-height:3.6em;border:1px solid var(--line-2,var(--line));margin:0 -1px -1px 0;background:var(--sheet)}
+.xk-c i{position:absolute;right:13px;bottom:12px;line-height:1;font-size:.74em;font-style:normal;color:var(--ink-3)}
+.xk-c i sub,.kcell small sub{font-size:.76em;line-height:0;vertical-align:-.28em}
 .xk-c.one b{color:var(--ac-ink)}
 .xk-c.hl{outline:3px solid var(--fx,#D42B2B);outline-offset:-3px}
 .xk-g{pointer-events:none;margin:3px;border:3px solid #D42B2B;border-radius:12px;background:rgba(212,43,43,.10);z-index:1}
@@ -1625,7 +1633,9 @@ html[data-lang="bn"] .slide table.gw-t td,html[data-lang="bn"] .slide table.gw-t
 .xk-msg{margin:12px 0 0!important;min-height:3em;font-weight:600}
 body.deck-page .slide .xk p.xk-msg,body.deck-page .slide .xk p.xk-eq{font-size:var(--pj-body)!important;text-align:left}
 body.deck-page .slide .xk p.xk-eq{text-align:center}
-@media (max-width:860px){.xk-two{grid-template-columns:1fr;gap:14px}}
+@media (max-width:1080px){.xk-two{gap:16px}.xk table.xk-t td,.xk table.xk-t th{padding:5px 6px}.xk-h{padding:4px}.xk-read{gap:8px 9px}.xk-f{padding:3px 8px}}
+@media (max-width:860px){.xk-two{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media (max-width:600px){.xk table.xk-t,.xk table.xk-t td,.xk table.xk-t th{font-size:14px}.xk table.xk-t th{white-space:normal;line-height:1.15}.xk table.xk-t td,.xk table.xk-t th{padding:4px 3px;min-width:0}}
 
 /* right and wrong K-map groups (_build/mid_add.py) */
 .krules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px}

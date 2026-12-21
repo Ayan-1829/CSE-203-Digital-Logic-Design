@@ -8,6 +8,27 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-21 12:56 UTC
+
+**Prompt:**
+
+> yes, move Memory Decoding and ROM Types back to Intermediate
+>
+> slide 47, counters K-map is not rendered properly.
+
+> use m0, m1 notation inside instead of 0, 1 in the k-map cells. Use subscripts m\subscript(0) for better representation.
+
+> At the top left of the k-map instead of only using \, use proper diagonal dividation and proper positions.
+
+**Changes:**
+
+- **Memory decoding (topic 11) and types of ROM (topic 12) are Intermediate again**, with their worked example, practice and quiz questions, summary lines, the memory expansion part of the demo and the chip-count rounds of Memory Match. Beginner is unchanged.
+- **K-map demos in topic 9:** they could appear without their layout when the browser still had the old stylesheet. Every page now asks for its css and js files with a version number, so a page and its files always match. In narrow windows the table no longer hides its last columns.
+- **K-map cells** are named m₀, m₁, m₂ … with real subscripts (topics 4, 5 and 9). The "steps" slide of topic 9 lists the cell of every table row.
+- **K-map corners** have a diagonal line: column variables above it, row variables below it. This covers all K-map tables, drawings, demos and games that used "\" before (topics 4, 7, 8, 9 and 12).
+
+---
+
 ## 2026-12-21 12:40 UTC
 
 **Prompt:**
