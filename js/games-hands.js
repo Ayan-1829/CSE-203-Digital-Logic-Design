@@ -54,6 +54,7 @@ const stars = (n) => '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n);
    cfg.make(level) → { key, el, check() → { ok, msg, marks? }, answer() → msg, auto? }  (auto: the round calls api.solved itself)
    api passed to make: { solved(msg), mistake() } */
 function roundGame(root, id, cfg) {
+  if (cfg.hex) root.setAttribute('data-no-subs', '');   /* hex numbers such as B2 are not names (subs.js) */
   const ROUNDS = cfg.rounds || 5, T = gmTimer(), used = new Set();
   let n, solved, miss, cur, tries, state;   /* state: 'play' | 'won' | 'shown' | 'end' */
   const stats = h('div', { class: 'row tight' }), stage = h('div', { class: 'hg-stage' }), foot = h('div', { class: 'hg-foot' });
@@ -147,6 +148,7 @@ DEMOS['bin-sort'] = (root) => roundGame(root, 'bin-sort', {
 /* ================= Topic 2: Base Match (drag to pair equal values) ================= */
 const BASES = [[2, '₂'], [8, '₈'], [10, '₁₀'], [16, '₁₆']];
 DEMOS['base-match'] = (root) => roundGame(root, 'base-match', {
+  hex: true,
   title: 'Base Match', sub: 'Every card on the left equals one card on the right, written in another base. Drag each card onto its twin.', rounds: 4, hint: 'Drag a card onto its twin, or click it and then click the twin.',
   outro: 'To compare bases, convert both to decimal, or group binary digits in 3s (octal) and 4s (hex).',
   make(api, r) {
@@ -387,7 +389,7 @@ DEMOS['state-fill'] = (root) => roundGame(root, 'state-fill', {
     const tbody = h('tbody');
     range(n + 1).forEach((k) => {
       const tds = [0, 1].map((b) => { const i = k * 2 + b; return h('td', null, blank.has(i) ? slotEl({ i }, 'sf-slot', ['?']) : h('b', { class: 'mono' }, 'S' + next[k][b])); });
-      tbody.append(h('tr', null, h('td', null, h('b', { class: 'mono' }, 'S' + k), h('small', { class: 'muted' }, ' ' + meaning(k))), ...tds, h('td', { class: 'mono' }, k === n ? '1' : '0')));
+      tbody.append(h('tr', null, h('td', null, h('b', { class: 'mono' }, 'S' + k), ' ', h('small', { class: 'muted' }, meaning(k))), ...tds, h('td', { class: 'mono' }, k === n ? '1' : '0')));
     });
     const tbl = h('table', { class: 'tt sf-tt' }, h('thead', null, h('tr', null, ['Present state', 'x = 0', 'x = 1', 'y'].map((t) => h('th', null, t)))), tbody);
     const pal = h('div', { class: 'sf-pal' }, range(n + 1).map((k) => tok('S' + k, { k }, 'sf-tok mono')));

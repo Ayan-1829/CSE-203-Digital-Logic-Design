@@ -8,6 +8,21 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-21 13:22 UTC
+
+**Prompt:**
+
+> for all places where Q0, Q1 or any similar notations are present, use subscripts for the numbers. To every places in the CSE-203
+
+**Changes:**
+
+- **Names with a number have a real subscript** on every page: Q₀, J₂, D₃, A₁B₀, m₆, S₀, FF₁, G₂, CLK₀ and so on, and also the letter indices Aᵢ, Bᵢ, Gᵢ, Sₖ. This covers slides, tables, circuits, waveforms, demos, games, quizzes, the reference and practice pages and the book view, in English and Bengali.
+- **Number bases** (44₁₀, A6₁₆) are lowered in the same way. Before, the small numbers stood on the line and were easy to misread.
+- The new file `js/subs.js` does this while the page is shown, so the sources keep the plain "Q0". Its list of exceptions: code, hexadecimal values, x86, FP16, DDR5, L1 cache, CC0 and the don't-care pairs X0 and X1.
+- **State table game (topic 8):** the Bengali rows have a space after the state name again.
+
+---
+
 ## 2026-12-21 12:56 UTC
 
 **Prompt:**

@@ -62,6 +62,7 @@ function fillers(R) {
    cfg.make() returns { key, vis, ask, right, wrong: [...], why, mono }; vis() builds the picture on the left (optional).
    The right answer and up to three different wrong ones are shuffled. */
 function quickGame(root, id, cfg) {
+  if (cfg.hex) root.setAttribute('data-no-subs', '');   /* hex numbers such as B2 are not names (subs.js) */
   const ROUNDS = cfg.rounds || 10, T = gmTimer();
   let n, score, streak, cur, picked, started = false;
   const used = new Set();   /* every question of this game so far: none is asked twice until the pool runs dry */
@@ -172,6 +173,7 @@ DEMOS['bit-switch'] = (root) => {
 
 /* ================= Topic 2: Base Race ================= */
 DEMOS['base-race'] = (root) => quickGame(root, 'base-race', {
+  hex: true,
   title: 'Base Race', sub: 'Binary, octal, decimal, hex, two’s complement, Gray code and BCD: convert as fast as you can.',
   outro: 'Group binary in 3s for octal and 4s for hex. A two’s-complement byte with a leading 1 is negative: subtract 256.',
   make() {

@@ -100,13 +100,17 @@
       s.dataset.pad = (lead ? 'l' : '') + (trail ? 't' : '');
     } else if (n.nodeType === 1 && !n.matches(SKIP)) Array.from(n.childNodes).forEach((c) => granular(c, n));
   }
+  /* subs.js shows Q0 with a subscript; the keys have the plain text */
+  const subs = (f, root) => { if (window.SUBS) window.SUBS[f](root); };
   function translate(root) {
+    subs('off', root);
     collect(root).forEach((r) => {
       if (!r.nodes[0].parentNode) return;
       const t = look(r.key);
       if (t != null) swap(r.nodes, span(t, r.parent));
       else r.nodes.forEach((n) => granular(n, r.parent));
     });
+    subs('on', root);
   }
   function restore() {
     document.querySelectorAll('span.i18n').forEach((s) => {
@@ -140,7 +144,7 @@
     return out;
   }
   /* used by the extraction tool (_tools/i18n): every key on this page */
-  window.I18N = { collect: () => { const set = new Set(); roots().forEach((r) => collect(r).forEach((x) => set.add(x.key))); quizKeys().forEach((k) => set.add(k)); animKeys().forEach((k) => set.add(k)); return Array.from(set); }, dict: DICT };
+  window.I18N = { collect: () => { const set = new Set(); roots().forEach((r) => { subs('off', r); collect(r).forEach((x) => set.add(x.key)); subs('on', r); }); quizKeys().forEach((k) => set.add(k)); animKeys().forEach((k) => set.add(k)); return Array.from(set); }, dict: DICT };
 
   /* translate what the slides' tools draw later (demos re-render, the quiz moves on) */
   let lang = 'en', busy = false, pending = new Set(), raf = 0;

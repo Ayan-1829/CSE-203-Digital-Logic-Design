@@ -250,6 +250,7 @@ function digitExpandBlock(ip, fp, base, size, toName, cardCls) {
   return { cards: [node], ivBits, fracBits };
 }
 DEMOS[2] = (root) => {
+  root.setAttribute('data-no-subs', '');   /* hex numbers such as B2 are not names (subs.js) */
   let base = 10, nb = 8;
   const inp = h('input', { type: 'text', value: '45.625', size: 16, 'aria-label': 'Number to convert', oninput: () => run() });
   const out = h('div'), signed = h('div');
