@@ -161,5 +161,8 @@ I18N_BN_ADD({
 "Describing what a circuit must do before it is built.": "বানানোর আগেই circuit-টির কাজ বোঝাতে।",
 "Checking a finished circuit.": "তৈরি circuit ঠিক আছে কি না দেখতে।",
 "A lamp that is on only when switches A and B are both on: the output is 1 only in the row A = 1, B = 1.": "A আর B দুটি switch-ই on হলে তবেই বাতি জ্বলে: output 1 হয় শুধু A = 1, B = 1 সারিতে।",
+"<b>Digital</b> means only two values: 0 (LOW, off) and 1 (HIGH, on).": "<b>Digital</b> মানে শুধু দুটি মান: 0 (LOW, off) আর 1 (HIGH, on)।",
+"<b>Logic</b> means that the output follows from the inputs by a fixed rule.": "<b>Logic</b> মানে input থেকে output আসে একটি নির্দিষ্ট নিয়মে।",
+"<b>Design</b> means finding a circuit for the rule we want, with as few parts as possible.": "<b>Design</b> মানে যে নিয়ম চাই তার জন্য circuit বের করা, যত কম অংশ দিয়ে সম্ভব।",
 "In depth": "আরও গভীরে"
 });

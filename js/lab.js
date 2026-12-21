@@ -362,15 +362,6 @@ PRESETS['seq3560-sync'] = ['Synchronous 0 → 3 → 5 → 6 counter (JK)', () =>
     ['f2', 1, 'f0', 0, [X[2] + 116, 62, 150]], ['f2', 0, 'f0', 2, [X[2] + 100, 256, 150]]],
   { bits: ['l2', 'l1', 'l0'], seq: ['000', '011', '101', '110'], dec: 1 });
 }];
-/* asynchronous, falling edge, every J = K = 1: CLK → FF1, Q1 → FF2, Q1′ → FF0. FF1 stands first because it gets the clock */
-PRESETS['seq3560-async'] = ['Asynchronous 0 → 3 → 5 → 6 counter (JK)', () => {
-  const X = [170, 390, 610], y = 96, N = [1, 2, 0];
-  return NL([['one', 'SWITCH', 30, 54, 'HIGH', 1, { nt: 1 }], ['k', 'CLOCK', 30, 126, 'CLK'], ...X.map((x, i) => ['f' + N[i], 'JKFFN', x, y, 'FF' + N[i]]), ...X.map((x, i) => BULB('l' + N[i], x, 44, 'Q' + N[i]))],
-  [...X.flatMap((x, i) => [['one', 0, 'f' + N[i], 0, [x - 30]], ['one', 0, 'f' + N[i], 2, [x - 30]]]), ['k', 0, 'f1', 1],
-    ['f1', 0, 'f2', 1, [X[0] + 116]], ['f1', 1, 'f0', 1, [X[0] + 116, 216, X[2] - 44]], ...X.map((x, i) => ['f' + N[i], 0, 'l' + N[i], 0, [x + 100]])],
-  { bits: ['l2', 'l1', 'l0'], seq: ['000', '011', '101', '110'], dec: 1 });
-}];
-
 /* frequency dividers: each D flip-flop with Q′ back to D halves its clock */
 function divider(k) {
   const X = upTo(k).map((i) => 170 + 170 * i), y = 96;
@@ -413,7 +404,7 @@ const CIRCUIT_SETS = {
   'mod-n': [['mod-5', 'MOD-5'], ['mod-7', 'MOD-7'], ['mod-12', 'MOD-12']],
   'dividers': [['div2', '÷ 2'], ['div4', '÷ 4'], ['div8', '÷ 8']]
 };
-const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'comparator-2bit', 'bin-to-gray-3', 'gray-to-bin-4', 'aoi-bcac', 'nand-bcac', 'nor-bcac', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'sr-ff', 'jk-ff', 'd-ff', 't-ff', 'div2', 'div4', 'div8', 'ripple-3', 'ripple-neg-up', 'ripple-neg-down', 'ripple-pos-up', 'ripple-pos-down', 'ripple-updown', 'sync-3', 'sync-4', 'sync-4-down', 'sync-decade', 'updown-3', 'mod-5', 'mod-6', 'mod-7', 'mod-10', 'mod-12', 'mod-14', 'mod-16', 'sync-mod6', 'ring-4', 'johnson-4', 'lfsr-4', 'gray-3', 'seq3560-sync', 'seq3560-async', 'analysis-ab', 'shift-4'];
+const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'comparator-2bit', 'bin-to-gray-3', 'gray-to-bin-4', 'aoi-bcac', 'nand-bcac', 'nor-bcac', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'sr-ff', 'jk-ff', 'd-ff', 't-ff', 'div2', 'div4', 'div8', 'ripple-3', 'ripple-neg-up', 'ripple-neg-down', 'ripple-pos-up', 'ripple-pos-down', 'ripple-updown', 'sync-3', 'sync-4', 'sync-4-down', 'sync-decade', 'updown-3', 'mod-5', 'mod-6', 'mod-7', 'mod-10', 'mod-12', 'mod-14', 'mod-16', 'sync-mod6', 'ring-4', 'johnson-4', 'lfsr-4', 'gray-3', 'seq3560-sync', 'analysis-ab', 'shift-4'];
 const presetNetlist = (k) => PRESETS[k][1]();
 
 /* ---------- expression -> netlist ---------- */
@@ -774,7 +765,7 @@ function createLab(root, opts) {
     return d;
   }
   function drawComp(c) {
-    const d = pinDefs(c.type), g = sv('g', { class: 'comp', 'data-id': c.id, transform: `translate(${c.x},${c.y})` });
+    const d = pinDefs(c.type), g = sv('g', { class: 'comp', 'data-id': c.id, 'data-t': c.type, transform: `translate(${c.x},${c.y})` });
     const T = (x, y, txt, cls, anchor) => sv('text', { class: cls || 'lt', x, y, 'text-anchor': anchor || 'middle' }, txt);
     if (isGate(c.type)) {
       g.append(sv('rect', { x: -4, y: -4, width: d.w + 8, height: 48, fill: 'transparent' }));

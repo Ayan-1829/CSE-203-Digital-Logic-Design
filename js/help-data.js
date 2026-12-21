@@ -21,6 +21,7 @@
     "h": "Using the circuits and simulators",
     "deck": true,
     "items": [
+     "Rest the mouse on any button for 1.5 seconds to read what it does.",
      "Click a switch or an input bit to toggle it between 0 and 1; outputs, LEDs and truth tables update at once.",
      "K-maps: click a cell to set it to 1, twice for X (don’t care), three times for 0. The grouping and the simplified expression follow.",
      "Sequential circuits (flip-flops, counters, timing diagrams) have a clock: <b>Step clock</b> gives one pulse, <b>Run clock</b> runs it at the chosen speed, <b>Pause clock</b> stops it and <b>Reset</b> clears the state. Step first and predict the next state.",
@@ -55,6 +56,7 @@
     "h": "সার্কিট ও সিমুলেটর ব্যবহার",
     "deck": true,
     "items": [
+     "যেকোনো বোতামের উপর মাউস ১.৫ সেকেন্ড রাখলে সেটি কী করে তা লেখা দেখায়।",
      "কোনো সুইচ বা ইনপুট বিটে ক্লিক করে 0 ও 1-এর মধ্যে বদলান; আউটপুট, LED ও ট্রুথ টেবিল সঙ্গে সঙ্গে বদলায়।",
      "K-map: একটি ঘরে একবার ক্লিক করলে 1, দুবার X (don’t care), তিনবার 0। গ্রুপিং ও সরল রাশি সেই অনুযায়ী আসে।",
      "সিকোয়েনশিয়াল সার্কিটে (ফ্লিপ-ফ্লপ, কাউন্টার, টাইমিং ডায়াগ্রাম) একটি ক্লক আছে: <b>Step clock</b> একটি পালস দেয়, <b>Run clock</b> নির্বাচিত গতিতে চালায়, <b>Pause clock</b> থামায় এবং <b>Reset</b> অবস্থা মুছে দেয়। আগে Step দিন ও পরের অবস্থা অনুমান করুন।",

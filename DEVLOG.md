@@ -8,6 +8,29 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-21 14:46 UTC
+
+**Prompt:**
+
+> arrange the sections of the website's order according to the new combined notes. Add enough texts. Keep the external links of the website a bit distant from the main contents. Reduce less necessary links.
+
+> Remove the content for Asynchronous versionn of 0>3>5>6>0 from the combined note. Also remove from the website if necessary.
+>
+> For every buttons on the website. hovering over them will explain what it does in 1.5 seconds. See CSE-308 contents for reference
+
+**Changes:**
+
+- **The slides follow the order of the combined notes** in topics 3 to 9 and 12, and "Topics in this chapter" lists the sections in that order for topics 2 to 9, 11 and 12. For example, topic 3 starts with the gates and then goes on to Boolean algebra, topic 6 starts with the decoder, and topic 9 explains MOD-N and frequency division before the ripple counters.
+- **More text on 76 slides**, most of them slides with only a figure, a circuit or a table: short points beside or below it that say what to look at, why it works and what to try. In English and Bengali.
+- **New slides:** "State reduction example: from 7 states to 5" and "Binary state assignment" (topic 8). Two long "In depth" boxes became Expert slides of their own: "MOD-N counters: a safe reset" (topic 9) and "SRAM and DRAM cells in depth" (topic 11).
+- **Links to other sites:** 23 are left on the slides, from 131. Each slide keeps only the one or two that show the same thing as the slide. They stand in one quiet line at the very end of the slide, with a clear gap after the content.
+- **Asynchronous 0 → 3 → 5 → 6:** its four slides and its circuit are removed from topic 9. The synchronous version stays, with the table, K-maps, equations and circuit.
+- **Every button explains itself:** rest the mouse on it for 1.5 seconds and a small box says what it does, in English or Bengali. It works for all pages, demos, circuits, games, menus and the zoomed view, and also with the Tab key. The box goes away on a click, a scroll or when the mouse leaves. It is not shown on touch screens. The new file is `js/btntips.js`.
+- **Fixes:** the Run clock and Step clock buttons of topic 8 are now in Bengali too, and the heading of the DeMorgan circuit has its spaces back.
+- Slide numbers changed because of the new order, so an old link or bookmark with a slide number can open a different slide.
+
+---
+
 ## 2026-12-21 13:22 UTC
 
 **Prompt:**

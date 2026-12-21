@@ -178,7 +178,7 @@
      counts as new; mark its place with data-new="<key>" (the Level switch is marked here). The ☰ button carries a dot
      while its menu holds an unseen feature; opening the menu and closing it again (or clicking the marked item) counts
      as seen, remembered per course in this browser. To announce a later update, add a key and put data-new on it. */
-  var NEWS = { levels: '2027-03-08', booknotes: '2027-03-15', gatewalk: '2027-03-15', counters: '2027-03-15', easycode: '2027-03-31', uxfigs: '2027-03-31', anyseq: '2027-03-21' };
+  var NEWS = { levels: '2027-03-08', booknotes: '2027-03-15', gatewalk: '2027-03-15', counters: '2027-03-15', easycode: '2027-03-31', uxfigs: '2027-03-31', anyseq: '2027-03-21', btntips: '2027-03-21' };
   var NK = 'course-new-seen:' + ROOTP;
   function seenList() { try { return JSON.parse(localStorage.getItem(NK) || '[]') || []; } catch (e) { return []; } }
   function isNew(k) {

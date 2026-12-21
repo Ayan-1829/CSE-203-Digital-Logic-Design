@@ -779,15 +779,29 @@ body.deck-page .title-slide h1{font-size:var(--pj-h1)!important}
 .slide pre.code .cl{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:4.2em;text-indent:-4.2em}
 .slide pre.code .cl .cn{text-indent:0}
 .slide pre.code.nonum .cl{padding-left:14px;text-indent:0}
-/* "Explore further" strip: links to Inside the Computer and Gate Forge (see _tools/applinks) */
-.applinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:20px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
-.applinks .al-h{font-weight:700;font-size:15px;font-family:var(--f-head,var(--f-ui,system-ui,sans-serif));color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
-.applinks .al{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;line-height:1.25;font-family:var(--f-head,var(--f-ui,system-ui,sans-serif))}
-.applinks .al:hover,.applinks .al:focus-visible{border-color:var(--ac);color:var(--ac)}
-.applinks .al-app{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;border-radius:999px;padding:3px 8px;white-space:nowrap}
-.applinks .al-itc .al-app{background:#2557c7}
-.applinks .al-gf .al-app{background:#0d7a5f}
-.applinks .al-n{font-size:13.5px;font-weight:500;color:var(--ink-3)}
+/* "Explore further" strip: the few links to Inside the Computer and Gate Forge (see _tools/applinks). It stands well
+   below the slide's own content and looks quieter than it (user, 2026-12-21). */
+.applinks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin:clamp(44px,7.5vh,84px) 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.applinks .al-h{font-weight:600;font-size:15px;font-family:var(--f-head,var(--f-ui,system-ui,sans-serif));color:var(--ink-3)}
+.applinks .al{display:inline-flex;align-items:baseline;gap:8px;padding:6px 2px;color:var(--ink-2);text-decoration:none;font-weight:500;font-size:16px;line-height:1.3;font-family:var(--f-head,var(--f-ui,system-ui,sans-serif))}
+.applinks .al:hover .al-t,.applinks .al:focus-visible .al-t{text-decoration:underline;text-underline-offset:3px;color:var(--ac)}
+.applinks .al-app{color:var(--ink-3)}
+.applinks .al-app::after{content:":"}
+.applinks .al-n{font-size:15px;color:var(--ink-3)}
+.slide .lv-more~.applinks{margin-top:26px}   /* the box already keeps them apart */
+/* a circuit with its explanation beside it (_levels/_text.py, place 'side'); below it on a narrow screen */
+.slide .cols.ckt{grid-template-columns:minmax(0,1fr) minmax(300px,390px);gap:30px;align-items:start;margin-top:.8em}
+.slide .cols.ckt .demo{margin-top:0}
+.slide .cols.ckt .xt{margin:2px 0 0}
+.nb{white-space:nowrap}
+.slide .cols>:has(>.scrollx){min-width:0}
+.slide .slide-inner>:not(p,h2,ul,ol)+ul.xt{margin-top:18px}
+/* beside a slide's older list the added points look the same as that list */
+.slide .slide-inner:has(>ul:not(.pts,.sumlist),>ol)>ul.xt{list-style:disc;display:block;padding-left:22px;margin-bottom:1em}
+.slide .slide-inner:has(>ul:not(.pts,.sumlist),>ol)>ul.xt li{padding-left:0;margin-bottom:.3em}
+.slide .slide-inner:has(>ul:not(.pts,.sumlist),>ol)>ul.xt li::before{display:none}
+.slide .slide-inner>ul+ul.xt,.slide .slide-inner>ul.xt+ul{margin-top:-.7em}
+@media (max-width:1180px),(pointer:coarse) and (max-height:540px){.slide .cols.ckt{grid-template-columns:minmax(0,1fr);gap:14px}}
 /* developer section at the bottom of each home page (see _tools/devfooter) */
 .devcard{margin:48px 0 8px;padding:24px 26px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
 .dev-top{display:flex;gap:22px;align-items:flex-start}
@@ -975,8 +989,6 @@ details.reveal .ans{border-left-color:var(--line)}
 .anno-page-btn{border-radius:4px}
 .anno-page{border-radius:4px}
 .anno-page-close{border-radius:4px}
-.applinks .al{border-radius:3px}
-.applinks .al-app{border-radius:3px}
 .devcard{border-radius:4px}
 .dev-links a{border-radius:3px}
 .dev-tag{border-radius:3px}
@@ -996,7 +1008,7 @@ ol.st-log li{border-radius:4px}
 /* -- by hand -- */
 /* headings: no coloured bar beside slide titles and section titles; a hairline under section titles */
 .slide h2::before,.sec>h2::before{display:none}
-.slide h2{gap:0}
+.slide h2{display:block}
 .sec>h2{display:block;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:16px}
 /* topic cards: one hairline border, small corners, plain number, quiet meta line */
 .tlist a{border:1px solid var(--line);border-radius:4px;background:var(--sheet);transition:border-color .15s,box-shadow .15s}
@@ -1649,3 +1661,19 @@ body.deck-page .slide .xk p.xk-eq{text-align:center}
 @media (max-width:640px){.krules{grid-template-columns:1fr}.krules .kr p{min-height:0}}
 table.tt.big{width:100%}
 body.deck-page .slide table.tt.big td,body.deck-page .slide table.tt.big th{font-size:calc(var(--pj-body)*.86);padding:7px 10px;line-height:1.4}
+
+/* ===== js/btntips.js: what a button does, shown after the mouse has rested on it for 1.5 s (user, 2026-12-21) ===== */
+.btip{position:fixed;inset:auto;left:0;top:0;margin:0;border:0;z-index:2147483000;width:max-content;max-width:min(360px,calc(100vw - 16px));padding:11px 15px;border-radius:10px;overflow:visible;
+  background:var(--ink);color:var(--paper);font:500 17px/1.45 var(--f-ui,system-ui,sans-serif);text-align:left;letter-spacing:0;text-transform:none;box-shadow:0 10px 28px rgba(0,0,0,.32);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .16s}
+.btip.on{opacity:1;visibility:visible}
+.btip b{display:block;margin-bottom:2px;font-weight:700}
+.btip:lang(bn){font-family:'Noto Sans Bengali',var(--f-ui,system-ui,sans-serif);line-height:1.6}
+.btip::after{content:"";position:absolute;width:12px;height:12px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.btip[data-side="up"]::after{left:calc(var(--ax) - 6px);bottom:-5px}
+.btip[data-side="down"]::after{left:calc(var(--ax) - 6px);top:-5px}
+.btip[data-side="right"]::after{top:calc(var(--ay) - 6px);left:-5px}
+.btip[data-side="left"]::after{top:calc(var(--ay) - 6px);right:-5px}
+.btip[data-side="none"]::after{display:none}
+.btip-on[data-bk-tip]::after{opacity:0!important;visibility:hidden!important}   /* its short name label gives way */
+@media (prefers-reduced-motion:reduce){.btip{transition:none}}
+@media print{.btip{display:none}}

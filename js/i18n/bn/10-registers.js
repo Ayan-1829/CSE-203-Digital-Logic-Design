@@ -126,6 +126,9 @@ I18N_BN_ADD({
 "Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.2": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.2",
 "<b>Information flows both ways:</b> the control unit sends commands to the datapath, and the datapath sends back status bits such as “the result is zero”. The next step depends on them.": "<b>তথ্য দুই দিকে যায়:</b> control unit datapath-কে নির্দেশ দেয়, আর datapath “ফল শূন্য”-এর মতো status bit ফেরত পাঠায়। পরের ধাপ তার ওপর নির্ভর করে।",
 "Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.2 and §8.4": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §8.2 and §8.4",
+"At each clock edge every bit moves one place to the right.": "প্রতি clock edge-এ সব bit এক ঘর ডানে সরে।",
+"The new bit from D enters FF0.": "D থেকে নতুন bit ঢোকে FF0-তে।",
+"After four clocks a whole 4-bit word is inside, and all its bits can be read at once.": "চার clock পরে পুরো 4-bit word ভেতরে, আর সব bit একসাথে পড়া যায়।",
 "In depth": "আরও গভীরে",
 "This chapter goes beyond the course syllabus, so it is part of the Expert level.": "এই অধ্যায়টি কোর্সের সিলেবাসের বাইরে, তাই এটি বিশেষজ্ঞ স্তরের অংশ।",
 "Open it at Expert level": "বিশেষজ্ঞ স্তরে খুলুন"

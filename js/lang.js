@@ -76,6 +76,7 @@
     return out;
   }
   const ORIG = new WeakMap();
+  window.I18N_ORIG = (el) => ORIG.get(el);   /* the English nodes behind a translated span (btntips.js) */
   function span(html, parent) {
     const s = document.createElement('span');
     s.className = 'i18n'; s.lang = 'bn'; s.innerHTML = html; s.style.fontFamily = fontFor(parent);
