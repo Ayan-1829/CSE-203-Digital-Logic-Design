@@ -558,6 +558,8 @@ kbd{font:600 var(--fs-sm) var(--f-mono);background:var(--sheet-2);border:1px sol
 .rl-outstate{font:700 var(--fs-sm) var(--f-ui)}
 .rl-outstate b{font-family:var(--f-mono)}
 .rl-analogy{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.rl-analogy.three{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.rl-analogy.three p{margin:4px 0}
 .rl-analogy h4{margin:0 0 6px;font:650 var(--fs-base) var(--f-display);color:var(--ac-ink)}
 .gatesum td:first-child{font-weight:700}
 
@@ -1596,3 +1598,41 @@ html[data-lang="bn"] .slide table.gw-t td,html[data-lang="bn"] .slide table.gw-t
 @media (max-width:760px){.labscroll .lab-wide{min-width:780px;max-height:none!important}}
 .demo[data-new]{position:relative}
 .demo[data-new]>.nd-dot{position:absolute;top:-5px;left:-5px;margin:0}
+
+/* ---------- from an excitation table to a K-map (demos.js, ex2k) ---------- */
+.xk-pick{gap:10px;align-items:center;margin-bottom:10px}
+.xk-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.xk table.xk-t{width:100%}
+.xk table.xk-t td,.xk table.xk-t th{padding:5px 8px;white-space:nowrap}
+.xk th.xk-on,.xk table.tt td.xk-on{background:var(--blue-soft);color:var(--ac-ink);font-weight:700}
+.xk-map{display:grid;grid-template-columns:auto repeat(4,minmax(2.4em,1fr));font-family:var(--f-mono,monospace)}
+.xk-h{display:flex;align-items:center;justify-content:center;padding:4px 8px;font-size:.85em;font-weight:600;color:var(--ink-2);border-radius:4px}
+.xk-h.xk-on{background:var(--mark-soft);color:var(--ink)}
+.xk-c{position:relative;display:flex;align-items:center;justify-content:center;min-height:3.4em;border:1px solid var(--line-2,var(--line));margin:0 -1px -1px 0;background:var(--sheet)}
+.xk-c i{position:absolute;right:10px;bottom:7px;line-height:1;font-size:.62em;font-style:normal;color:var(--ink-3)}
+.xk-c.one b{color:var(--ac-ink)}
+.xk-c.hl{outline:3px solid var(--fx,#D42B2B);outline-offset:-3px}
+.xk-g{pointer-events:none;margin:3px;border:3px solid #D42B2B;border-radius:12px;background:rgba(212,43,43,.10);z-index:1}
+.xk-g.g2{border-color:#1F6FD0;background:rgba(31,111,208,.12)}
+.xk-eq{margin:12px 0 0!important;font-size:1.1em!important;font-family:var(--f-mono,monospace);font-weight:700;text-align:center}
+.xk-term{padding:1px 8px;border:2px solid #D42B2B;border-radius:8px}
+.xk-term.g2{border-color:#1F6FD0}
+.xk-read{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 0}
+.xk-read.off{opacity:.45}
+.xk-read>i{font-style:normal;font-weight:700}
+.xk-f{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:4px 10px;background:var(--sheet)}
+.xk-f b{font-family:var(--f-mono,monospace);min-width:1.2em;text-align:center}
+.xk-msg{margin:12px 0 0!important;min-height:3em;font-weight:600}
+body.deck-page .slide .xk p.xk-msg,body.deck-page .slide .xk p.xk-eq{font-size:var(--pj-body)!important;text-align:left}
+body.deck-page .slide .xk p.xk-eq{text-align:center}
+@media (max-width:860px){.xk-two{grid-template-columns:1fr;gap:14px}}
+
+/* right and wrong K-map groups (_build/mid_add.py) */
+.krules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px}
+.krules .kr{border:1px solid var(--line);border-radius:6px;background:var(--sheet);padding:10px 12px}
+.krules .kr p{margin:0 0 6px;text-align:left;min-height:3em;line-height:1.4}
+.krules .fig{margin:0;padding:0;border:0;background:none}
+@media (max-width:1000px){.krules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.krules{grid-template-columns:1fr}.krules .kr p{min-height:0}}
+table.tt.big{width:100%}
+body.deck-page .slide table.tt.big td,body.deck-page .slide table.tt.big th{font-size:calc(var(--pj-body)*.86);padding:7px 10px;line-height:1.4}

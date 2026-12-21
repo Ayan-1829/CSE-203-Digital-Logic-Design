@@ -47,6 +47,17 @@ html[data-lang="bn"] a[data-lv-deck="3"] b::after,html[data-lang="bn"] a[data-lv
 @media (prefers-reduced-motion:no-preference){#bk-menu-btn>.nd-dot{animation:nd-pulse 2s ease-out 1s 3}}
 @keyframes nd-pulse{0%{box-shadow:0 0 0 2px var(--sheet,#fff),0 0 0 2px rgba(229,50,45,.55)}100%{box-shadow:0 0 0 2px var(--sheet,#fff),0 0 0 9px rgba(229,50,45,0)}}
 
+/* the opening of a topic: what it is, where it is used, an example (kit.intro_slide) */
+.topin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin:1em 0 .4em;border:1px solid var(--line);border-radius:4px;background:var(--sheet)}
+.topin .ti{padding:.8em 1em 1em;min-width:0}
+.topin .ti+.ti{border-left:1px solid var(--line)}
+.topin .ti-e{background:var(--sheet-2);border-radius:0 3px 3px 0}
+.topin .ti-h{margin:0 0 .5em!important;font-family:var(--f-display,var(--f-head,inherit));font-weight:700;color:var(--ac-ink,var(--accent-ink,var(--ink)))}
+.topin p,.topin li{text-align:left;hyphens:manual;line-height:1.5}
+body.deck-page .slide .topin p,body.deck-page .slide .topin li{font-size:calc(var(--pj-body)*1.1)!important}
+.topin p{margin:0}.topin ul{margin:0;padding-left:1.1em}.topin li+li{margin-top:.45em}
+@media (max-width:860px){.topin{grid-template-columns:1fr}.topin .ti+.ti{border-left:0;border-top:1px solid var(--line)}.topin .ti-e{border-radius:0 0 3px 3px}}
+
 /* ---- tables (_tools/levels/tables.css, appended to levels.css by apply.py) ----
    1. Same Georgia as the rest of the text (cells used IBM Plex Mono). <code> inside a cell keeps its own font, and the
       LaTeX page previews (.tx-tab) keep Latin Modern on purpose. Georgia's figures are old-style; tabular-nums keeps

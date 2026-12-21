@@ -241,6 +241,31 @@ function xorXnorAnalogy(root) {
   root.append(box); draw();
 }
 
+/* ---------- three switches: series, parallel, and both together ---------- */
+function threeSwitches(root) {
+  const st = { s: [1, 1, 0], p: [0, 0, 0], m: [1, 0, 0] }, box = h('div', { class: 'scrollx' });
+  const sw = (x, y, k, i, on) => swX(x, y, !!st[k][i], on, 'S' + (i + 1), () => { st[k][i] ^= 1; draw(); });
+  const fig = (label, ...kids) => sv('svg', { viewBox: '0 0 400 250', style: { width: '100%', maxWidth: 'calc(400 * var(--u))' }, role: 'img', 'aria-label': label }, ...kids);
+  const loop = (on, y, x) => [wireX(`M${x},${y} H370 V112`, on), wireX('M370,148 V225 H30 V130', on), wireX(`M30,110 V${y}`, on)];
+  function draw() {
+    const S = st.s, P = st.p, M = st.m, so = !!(S[0] && S[1] && S[2]), po = !!(P[0] || P[1] || P[2]), mo = !!(M[0] && (M[1] || M[2]));
+    const a = fig('Three switches in series with a lamp', ...loop(so, 50, 334), wireX('M30,50 H48', so), wireX('M120,50 H155', so), wireX('M227,50 H262', so),
+      batteryX(30, 112), sw(48, 50, 's', 0, so), sw(155, 50, 's', 1, so), sw(262, 50, 's', 2, so), lampX(370, 130, so));
+    const b = fig('Three switches in parallel with a lamp', ...loop(po, 40, 270), wireX('M30,40 H120', po),
+      ...[40, 105, 170].flatMap((y, i) => { const on = !!P[i]; return [wireX(i ? `M120,40 V${y} H146` : 'M120,40 H146', on), wireX(i ? `M218,${y} H262 V40` : 'M218,40 H270', on)]; }),
+      batteryX(30, 112), ...[40, 105, 170].map((y, i) => sw(146, y, 'p', i, !!P[i])), lampX(370, 130, po));
+    const c = fig('Switch S1 in series with S2 and S3 in parallel', ...loop(mo, 60, 330), wireX('M30,60 H50', mo), wireX('M122,60 H165', mo),
+      ...[60, 140].flatMap((y, i) => { const on = mo && !!M[i + 1]; return [wireX(i ? `M165,60 V${y} H210` : 'M165,60 H210', on), wireX(i ? `M282,${y} H320 V60` : 'M282,60 H330', on)]; }),
+      batteryX(30, 112), sw(50, 60, 'm', 0, mo), sw(210, 60, 'm', 1, mo && !!M[1]), sw(210, 140, 'm', 2, mo && !!M[2]), lampX(370, 130, mo));
+    const card = (title, svg, eq, on, why) => h('div', null, h('h4', null, title), svg, h('p', { class: 'eqline' }, h('b', null, eq)), h('p', { class: 'small' }, on ? 'Lamp is ON.' : 'Lamp is OFF.'), h('p', { class: 'small' }, why));
+    clear(box).append(h('div', { class: 'rl-analogy three' },
+      card('Series', a, 'L = S1 · S2 · S3', so, 'All three switches must be closed.'),
+      card('Parallel', b, 'L = S1 + S2 + S3', po, 'One closed switch is enough.'),
+      card('Series and parallel together', c, 'L = S1 · (S2 + S3)', mo, 'S1 must be closed, and at least one of S2 and S3.')));
+  }
+  root.append(box); draw();
+}
+
 /* ---------- mount everything on a topic page ---------- */
 function mountPage() {
   const seen = {};
@@ -252,6 +277,7 @@ function mountPage() {
   document.querySelectorAll('[data-circuit]').forEach((ph) => { const g = ph.getAttribute('data-circuit'), set = CIRCUIT_SETS[g], k = set ? set[0][0] : g; try { createLab(ph, { compact: true, locked: true, preset: k, set, wave: /^(sr-latch|sr-latch-nand|d-latch)$/.test(k), noTable: /^(sr-latch|sr-latch-nand|d-latch)$/.test(k) }); } catch (e) { ph.append(h('p', { class: 'bad' }, e.message)); } });
   document.querySelectorAll('[data-reallife]').forEach((ph) => realLife(ph, ph.getAttribute('data-reallife')));
   document.querySelectorAll('[data-switch-analogy]').forEach((ph) => switchAnalogy(ph));
+  document.querySelectorAll('[data-switch-three]').forEach((ph) => threeSwitches(ph));
   document.querySelectorAll('[data-switch-analogy-bufnot]').forEach((ph) => bufferNotAnalogy(ph));
   document.querySelectorAll('[data-switch-analogy-nandnor]').forEach((ph) => nandNorAnalogy(ph));
   document.querySelectorAll('[data-switch-analogy-xorxnor]').forEach((ph) => xorXnorAnalogy(ph));

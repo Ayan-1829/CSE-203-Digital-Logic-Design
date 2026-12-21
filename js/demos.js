@@ -433,7 +433,7 @@ DEMOS[3] = (root) => {
             h('div', null, 'Dual:  ', h('b', null, astStr(dualAst(ast)))),
             h('div', null, 'Complement (DeMorgan):  ', h('b', null, astStr(nnf(ast, true))))),
           h('p', { class: 'small muted', style: { margin: '8px 0' } }, ls < lo ? `The minimal SOP uses ${ls} literals, ${lo - ls} fewer than what you typed.` : 'Your expression is already as small as the minimal SOP.'),
-          h('div', { class: 'row tight' }, h('button', { type: 'button', class: 'btn sm pri', onclick: () => { showC = !showC; run(); } }, showC ? 'Hide the circuit' : 'Show minimal SOP as a circuit'), vars.length <= 4 ? h('a', { class: 'btn sm', href: '04-universal-gates-and-k-maps.html#n=14' }, 'Try it on a K-map') : null),
+          h('div', { class: 'row tight' }, h('button', { type: 'button', class: 'btn sm pri', onclick: () => { showC = !showC; run(); } }, showC ? 'Hide the circuit' : 'Show minimal SOP as a circuit'), vars.length <= 4 ? h('a', { class: 'btn sm', href: '04-universal-gates-and-k-maps.html#n=19' }, 'Try it on a K-map') : null),
           circ)));
     if (showC) { try { createLab(circ, { compact: true, locked: true, netlist: layoutExpr(parseExpr(m.sop.expr)) }); } catch (e) { circ.append(h('p', { class: 'bad' }, e.message)); } }
     eq();
@@ -1062,3 +1062,100 @@ DEMOS[13] = (root) => {
   });
   root.append(panel('Mini digital systems', 'Blocks from earlier chapters working together.', t.el));
 };
+
+/* ---------- From an excitation table to a K-map, one step at a time (topic 9). seq = the count sequence of a 3-bit
+   JK counter; groups[column] = [[cells], product term]. Steps: empty map, one step per table row, X for the unused
+   states, one step per group, the equation. ---------- */
+const EX2K = {
+  gray: { seq: [0, 1, 3, 2, 6, 7, 5, 4], groups: { J2: [[[2, 6], 'Q1·Q0′']], K2: [[[0, 4], 'Q1′·Q0′']], J1: [[[1, 3], 'Q2′·Q0']], K1: [[[5, 7], 'Q2·Q0']], J0: [[[0, 1], 'Q2′·Q1′'], [[6, 7], 'Q2·Q1']], K0: [[[2, 3], 'Q2′·Q1'], [[4, 5], 'Q2·Q1′']] } },
+  3560: { seq: [0, 3, 5, 6], groups: { J2: [[[2, 3, 6, 7], 'Q1']], K2: [[[2, 3, 6, 7], 'Q1']], J1: [[range(8), '1']], K1: [[range(8), '1']], J0: [[[0, 1, 2, 3], 'Q2′']], K0: [[[4, 5, 6, 7], 'Q2']] } }
+};
+const EX2K_COLS = ['J2', 'K2', 'J1', 'K1', 'J0', 'K0'];
+function ex2kInputs(seq) {           /* {state: {J2:.., K2:.., …}} from the JK transition table */
+  const out = {};
+  seq.forEach((s, i) => {
+    const n = seq[(i + 1) % seq.length]; out[s] = { next: n };
+    [2, 1, 0].forEach((k) => { const a = s >> k & 1, b = n >> k & 1; out[s]['J' + k] = a ? 'X' : String(b); out[s]['K' + k] = a ? String(1 - b) : 'X'; });
+  });
+  return out;
+}
+function ex2k(root, which, first) {
+  const { seq, groups } = EX2K[which], inp = ex2kInputs(seq), unused = range(8).filter((m) => !seq.includes(m)), GC = [0, 1, 3, 2];
+  let col = first, step = 0, timer = 0;
+  const spaced = (v) => bin(v, 3).split('').join(' ');
+  const nSteps = () => 1 + seq.length + (unused.length ? 1 : 0) + groups[col].length + 1;
+
+  /* left: the excitation table */
+  const ths = {}, tds = {};
+  const rows = seq.map((s) => h('tr', null, h('td', null, spaced(s)), h('td', null, spaced(inp[s].next)), EX2K_COLS.map((c) => { const d = h('td', null, inp[s][c]); (tds[c] = tds[c] || []).push(d); return d; })));
+  const table = h('table', { class: 'tt xk-t' }, h('thead', null, h('tr', null, h('th', null, 'Present state'), h('th', null, 'Next state'), EX2K_COLS.map((c) => (ths[c] = h('th', null, c))))), h('tbody', null, rows));
+
+  /* right: the K-map, a grid so that a group can be drawn as one frame over its cells */
+  const map = h('div', { class: 'xk-map', role: 'img', 'aria-label': 'K-map' }), cells = {}, at = (el, r, c, rs, cs) => { el.style.gridRow = r + ' / span ' + (rs || 1); el.style.gridColumn = c + ' / span ' + (cs || 1); return el; };
+  map.append(at(h('span', { class: 'xk-h' }, 'Q2 \\ Q1Q0'), 1, 1));
+  const heads = GC.map((g, i) => at(h('span', { class: 'xk-h' }, bin(g, 2)), 1, i + 2)), sides = [0, 1].map((r) => at(h('span', { class: 'xk-h' }, String(r)), r + 2, 1));
+  map.append(...heads, ...sides);
+  [0, 1].forEach((r) => GC.forEach((g, i) => { const m = r * 4 + g; cells[m] = at(h('span', { class: 'xk-c' }, h('i', null, String(m)), h('b')), r + 2, i + 2); map.append(cells[m]); }));
+  const frames = h('div', { style: { display: 'contents' } }); map.append(frames);
+
+  /* the reading of one row, and the message */
+  const val = {}, box = (k, label) => h('div', { class: 'xk-f' }, h('span', null, label), val[k] = h('b'));
+  const read = h('div', { class: 'xk-read' }, box('p', 'Present state'), h('i', { 'aria-hidden': 'true' }, '→'), box('r', 'Map row (Q2)'), box('c', 'Map column (Q1Q0)'), h('i', { 'aria-hidden': 'true' }, '→'), box('w', 'Write'));
+  const msg = h('p', { class: 'xk-msg', 'aria-live': 'polite' }), eq = h('p', { class: 'xk-eq' });
+
+  const back = h('button', { type: 'button', class: 'btn sm', onclick: () => { stop(); go(step - 1); } }, '◀ Back');
+  const next = h('button', { type: 'button', class: 'btn sm pri', onclick: () => { stop(); go(step + 1); } }, 'Next ▶');
+  const play = h('button', { type: 'button', class: 'btn sm', onclick: () => (timer ? stop() : start()) }, '▶ Play');
+  const all = h('button', { type: 'button', class: 'btn sm', onclick: () => { stop(); go(nSteps() - 1); } }, 'Show all');
+  const count = h('span', { class: 'st-n', 'aria-live': 'polite' });
+  const pickCol = seg(EX2K_COLS.map((c) => ({ v: c, l: c })), col, (v) => { stop(); col = v; go(0); });
+
+  function go(k) {
+    const n = nSteps(), r = seq.length, u = unused.length ? 1 : 0, G = groups[col];
+    step = Math.max(0, Math.min(n - 1, k));
+    const row = step >= 1 && step <= r ? step - 1 : -1, xStep = u && step === r + 1, g = step - r - u;   /* g = how many groups are drawn */
+    EX2K_COLS.forEach((c) => { ths[c].classList.toggle('xk-on', c === col); tds[c].forEach((d, i) => { d.classList.toggle('xk-on', c === col); d.classList.toggle('hl', c === col && i === row); }); });
+    rows.forEach((t, i) => t.classList.toggle('act', i === row));
+    range(8).forEach((m) => {
+      const i = seq.indexOf(m), v = i >= 0 ? (i < step ? inp[m][col] : '') : (u && step > r ? 'X' : '');
+      cells[m].lastChild.textContent = v;
+      cells[m].classList.toggle('one', v === '1');
+      cells[m].classList.toggle('hl', row >= 0 ? m === seq[row] : !!xStep && i < 0);
+    });
+    heads.forEach((e, i) => e.classList.toggle('xk-on', row >= 0 && GC[i] === (seq[row] & 3)));
+    sides.forEach((e, i) => e.classList.toggle('xk-on', row >= 0 && i === seq[row] >> 2));
+    clear(frames);
+    G.slice(0, Math.max(0, g)).forEach(([ms], i) => {
+      const rs = ms.map((m) => m >> 2), cs = ms.map((m) => GC.indexOf(m & 3)), r0 = Math.min(...rs), c0 = Math.min(...cs);
+      frames.append(at(h('span', { class: 'xk-g g' + (i + 1) }), r0 + 2, c0 + 2, Math.max(...rs) - r0 + 1, Math.max(...cs) - c0 + 1));
+    });
+    read.classList.toggle('off', row < 0);
+    val.p.textContent = row < 0 ? '–' : bin(seq[row], 3); val.r.textContent = row < 0 ? '–' : String(seq[row] >> 2); val.c.textContent = row < 0 ? '–' : bin(seq[row] & 3, 2); val.w.textContent = row < 0 ? '–' : inp[seq[row]][col];
+    msg.textContent = step === 0 ? 'Take one input column. It makes one K-map. The map has one empty cell for each present state.'
+      : row >= 0 ? 'One table row fills one cell. The present state finds the cell; copy the value into it.'
+        : xStep ? 'These states are not in the table, so they are unused. Write X in their cells.'
+          : step === n - 1 && G.length === 1 ? 'The group gives the equation of the input.'
+          : step === n - 1 ? 'Join the terms of the groups with +. This is the equation of the input.'
+            : G[0][0].length === 8 ? 'Every cell is 1 or X, so one group covers the whole map and the input is always 1.'
+              : g > 1 ? 'Group the 1s that are left. Keep only the variables that do not change in the group.'
+                : 'Group the 1s. An X may join if it makes the group larger. Keep only the variables that do not change.';
+    clear(eq);
+    if (g >= 1) {
+      eq.append(col + ' = ');
+      G.slice(0, g).forEach(([, term], i) => { if (i) eq.append(' + '); eq.append(h('span', { class: 'xk-term g' + (i + 1) }, term)); });
+      if (g < G.length) eq.append(' + …');
+    } else eq.append(col + ' = ?');
+    back.disabled = step === 0; next.disabled = all.disabled = step === n - 1;
+    count.textContent = 'Step ' + (step + 1) + ' of ' + n;
+  }
+  function start() { if (step === nSteps() - 1) go(0); play.textContent = '❚❚ Pause'; timer = setInterval(() => { go(step + 1); if (step === nSteps() - 1) stop(); }, 1800); }
+  function stop() { clearInterval(timer); timer = 0; play.textContent = '▶ Play'; }
+  App.onCleanup(stop);
+  root.append(h('div', { class: 'demo xk' },
+    h('div', { class: 'row xk-pick' }, h('span', { class: 'small' }, 'Column:'), pickCol.el),
+    h('div', { class: 'st-bar' }, back, next, play, all, count),
+    h('div', { class: 'xk-two' }, h('div', { class: 'scrollx' }, table), h('div', null, map, eq)), read, msg));
+  go(0);
+}
+DEMOS.ex2k = (root) => ex2k(root, 'gray', 'J0');
+DEMOS['ex2k-3560'] = (root) => ex2k(root, 3560, 'J2');

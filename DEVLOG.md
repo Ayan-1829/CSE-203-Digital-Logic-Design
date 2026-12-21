@@ -8,6 +8,31 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-21 12:40 UTC
+
+**Prompt:**
+
+> Observe that, before every topic, the description, use, examples are given in the notes. Do the same for the online slides. Do for all the mid and final syllabus.
+>
+> for mid, make combined notes containing the contents like final then update the website.
+
+> For the counter slides, explain in steps how the k-map is produced from the excitation table.
+
+**Changes:**
+
+- **Every topic now opens with a short introduction slide** (topics 1 to 9, 11 and 12): what it is, where it is used, and one example. In English and Bengali. The links in "Topics in this chapter" lead to these slides.
+- **Topic 9, three new slides on getting a K-map from an excitation table:** the steps in words, a demo for the 3-bit Gray-code counter, and a demo for 0 → 3 → 5 → 6. In the demos the reader picks one flip-flop input and steps through it: table row, map cell, X for unused states, groups, equation.
+- **Topics 2 to 5 now follow the mid lecture files**, as topics 6 to 12 already did. Beginner and Intermediate hold only what the lecture files cover; extras are Expert only.
+- **New slides in topics 2 to 5 (Intermediate and Expert):**
+  - Topic 2: a live circuit for binary to Gray and back.
+  - Topic 3: three switches, six useful results, two more simplifications, from a truth table to an expression, standard POS to canonical POS.
+  - Topic 4: NAND-only implementation step by step, one function built with AOI, NAND and NOR gates (live), right and wrong groups, a don’t-care example with two right answers, a K-map from a truth table.
+  - Topic 5: overflow, and a live 2-bit magnitude comparator.
+- **Moved to Expert:** the any-base demo and ASCII (topic 2); switch analogies for buffer/NOT, NAND/NOR and XOR/XNOR (topic 3); prime and essential prime implicants (topic 4); chained full subtractors, comparing multi-bit numbers, the 4-bit comparator, cascading comparator chips and worked example 4 (topic 5).
+- **Slide numbers changed** in all these topics.
+
+---
+
 ## 2026-12-21 05:02 UTC
 
 **Prompt:**

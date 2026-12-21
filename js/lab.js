@@ -10,7 +10,7 @@ const hasAsync = (t) => /A/.test(ffMod(t));
 const isWide = (t) => /[CPNW]/.test(ffMod(t));
 const isNeg = (t) => /N/.test(ffMod(t));
 const FF_NAME = { DFF: 'D flip-flop', JKFF: 'JK flip-flop', TFF: 'T flip-flop', SRFF: 'SR flip-flop' };
-const GATE3 = { AND3: 'AND', NAND3: 'NAND' };   // three inputs, same body
+const GATE3 = { AND3: 'AND', NAND3: 'NAND', OR3: 'OR' };   // three inputs, same body
 const isGate = (t) => GATE_W[t] !== undefined || GATE3[t] !== undefined;
 const isLED = (t) => t === 'LED' || t === 'LEDU';   // LEDU: the bulb sits on top of a rising wire
 const CLK_PIN = 1;
@@ -130,6 +130,43 @@ const PRESETS = {
       ['n2', 0, 'p', 1, [270]], ['d1', 0, 'p', 0, [270]], ['d3', 0, 'a0', 1, [112, 284, 420]], ['p', 0, 'a0', 0],
       ['o1', 0, 'v', 0, [420]], ['a1', 0, 'v', 1, [390]], ['v', 0, 'lv', 0], ['a1', 0, 'la1', 0], ['a0', 0, 'la0', 0]])]
 };
+/* the same function Z = BC′ + AC with three kinds of gates (topic 4) */
+PRESETS['aoi-bcac'] = ['AND, OR and NOT gates', () => NL([['b', 'SWITCH', 30, 14, 'B'], ['c', 'SWITCH', 30, 94, 'C'], ['a', 'SWITCH', 30, 174, 'A'],
+  ['n', 'NOT', 150, 50], ['g1', 'AND', 290, 20], ['g2', 'AND', 290, 150], ['o', 'OR', 430, 85], ['z', 'LED', 550, 89, 'Z']],
+[['b', 0, 'g1', 0], ['c', 0, 'n', 0, [110]], ['n', 0, 'g1', 1, [250]], ['c', 0, 'g2', 0, [110]], ['a', 0, 'g2', 1, [200]], ['g1', 0, 'o', 0, [390]], ['g2', 0, 'o', 1, [390]], ['o', 0, 'z', 0]])];
+PRESETS['nand-bcac'] = ['Only NAND gates', () => NL([['b', 'SWITCH', 30, 14, 'B'], ['c', 'SWITCH', 30, 94, 'C'], ['a', 'SWITCH', 30, 174, 'A'],
+  ['n', 'NAND', 150, 50], ['g1', 'NAND', 290, 20], ['g2', 'NAND', 290, 150], ['o', 'NAND', 430, 85], ['z', 'LED', 550, 89, 'Z']],
+[['b', 0, 'g1', 0], ['c', 0, 'n', 0, [110]], ['c', 0, 'n', 1, [110]], ['n', 0, 'g1', 1, [250]], ['c', 0, 'g2', 0, [110]], ['a', 0, 'g2', 1, [200]], ['g1', 0, 'o', 0, [390]], ['g2', 0, 'o', 1, [390]], ['o', 0, 'z', 0]])];
+PRESETS['nor-bcac'] = ['Only NOR gates', () => NL([['b', 'SWITCH', 30, 4, 'B'], ['c', 'SWITCH', 30, 84, 'C'], ['a', 'SWITCH', 30, 174, 'A'],
+  ['nb', 'NOR', 150, 0], ['nc', 'NOR', 150, 110], ['na', 'NOR', 150, 180], ['g1', 'NOR', 290, 40], ['g2', 'NOR', 290, 140], ['g3', 'NOR', 410, 90], ['g4', 'NOR', 520, 90], ['z', 'LED', 630, 94, 'Z']],
+[['b', 0, 'nb', 0, [110]], ['b', 0, 'nb', 1, [110]], ['c', 0, 'nc', 0, [110]], ['c', 0, 'nc', 1, [110]], ['a', 0, 'na', 0, [110]], ['a', 0, 'na', 1, [110]],
+  ['nb', 0, 'g1', 0, [250]], ['c', 0, 'g1', 1, [110, 70]], ['nc', 0, 'g2', 0, [250]], ['na', 0, 'g2', 1, [250]], ['g1', 0, 'g3', 0, [376]], ['g2', 0, 'g3', 1, [376]],
+  ['g3', 0, 'g4', 0, [490]], ['g3', 0, 'g4', 1, [490]], ['g4', 0, 'z', 0]])];
+
+/* Gray code converters (topic 2): every lamp stands at the end of its own wire */
+PRESETS['bin-to-gray-3'] = ['3-bit binary to Gray', () => NL([['b2', 'SWITCH', 30, 10, 'B2', 1], ['b1', 'SWITCH', 30, 98, 'B1'], ['b0', 'SWITCH', 30, 186, 'B0', 1],
+  ['x1', 'XOR', 220, 84], ['x0', 'XOR', 220, 172], ['g2', 'LED', 380, 10, 'G2'], ['g1', 'LED', 380, 88, 'G1'], ['g0', 'LED', 380, 176, 'G0']],
+[['b2', 0, 'g2', 0], ['b2', 0, 'x1', 0, [150]], ['b1', 0, 'x1', 1], ['b1', 0, 'x0', 0, [150]], ['b0', 0, 'x0', 1], ['x1', 0, 'g1', 0], ['x0', 0, 'g0', 0]])];
+PRESETS['gray-to-bin-4'] = ['4-bit Gray to binary', () => NL([['g3', 'SWITCH', 30, 0, 'G3', 1], ['g2', 'SWITCH', 30, 78, 'G2', 1], ['g1', 'SWITCH', 30, 156, 'G1', 1], ['g0', 'SWITCH', 30, 234, 'G0'],
+  ['x2', 'XOR', 190, 64], ['x1', 'XOR', 320, 142], ['x0', 'XOR', 450, 220], ['b3', 'LED', 590, 0, 'B3'], ['b2', 'LED', 590, 68, 'B2'], ['b1', 'LED', 590, 146, 'B1'], ['b0', 'LED', 590, 224, 'B0']],
+[['g3', 0, 'b3', 0], ['g3', 0, 'x2', 0, [150]], ['g2', 0, 'x2', 1], ['x2', 0, 'b2', 0], ['x2', 0, 'x1', 0, [280]], ['g1', 0, 'x1', 1], ['x1', 0, 'b1', 0], ['x1', 0, 'x0', 0, [410]], ['g0', 0, 'x0', 1], ['x0', 0, 'b0', 0]])];
+
+/* 2-bit comparator (topic 5): every input and its complement runs down its own rail, x = 190, 206 … */
+PRESETS['comparator-2bit'] = ['2-bit magnitude comparator', () => {
+  const V = ['a1', 'a0', 'b1', 'b0'], R = {}, L = [], W = [];
+  V.forEach((v, i) => { const y = 6 + i * 104; R[v] = 196 + i * 32; R['n' + v] = 212 + i * 32;
+    L.push([v, 'SWITCH', 30, y, v.toUpperCase()], ['n' + v, 'NOT', 116, y + 34]); W.push([v, 0, 'n' + v, 0, [98]]); });
+  const gate = (id, y, ins) => { L.push([id, ins.length === 3 ? 'AND3' : 'AND', 370, y, '', 0, { nc: 1 }]); ins.forEach((s, k) => W.push([s, 0, id, k, [R[s]]])); };
+  gate('t1', -8, ['a1', 'nb1']); gate('t2', 46, ['a0', 'nb1', 'nb0']); gate('t3', 98, ['a1', 'a0', 'nb0']);
+  L.push(['e1', 'XNOR', 370, 146, '', 0, { nc: 1 }], ['e0', 'XNOR', 370, 205, '', 0, { nc: 1 }]);
+  [['a1', 'e1', 0], ['b1', 'e1', 1], ['a0', 'e0', 0], ['b0', 'e0', 1]].forEach(([s, g, k]) => W.push([s, 0, g, k, [R[s]]]));
+  gate('s1', 248, ['na1', 'b1']); gate('s2', 300, ['na1', 'na0', 'b0']); gate('s3', 372, ['na0', 'b1', 'b0']);
+  L.push(['gt', 'OR3', 520, 46, '', 0, { nc: 1 }], ['eq', 'AND', 520, 176, '', 0, { nc: 1 }], ['lt', 'OR3', 520, 300, '', 0, { nc: 1 }],
+    ['lg', 'LED', 630, 50, 'A>B'], ['le', 'LED', 630, 180, 'A=B'], ['ll', 'LED', 630, 304, 'A<B']);
+  W.push(['t1', 0, 'gt', 0, [470]], ['t2', 0, 'gt', 1], ['t3', 0, 'gt', 2, [470]], ['e1', 0, 'eq', 0, [470]], ['e0', 0, 'eq', 1, [470]], ['s1', 0, 'lt', 0, [470]], ['s2', 0, 'lt', 1], ['s3', 0, 'lt', 2, [470]],
+    ['gt', 0, 'lg', 0], ['eq', 0, 'le', 0], ['lt', 0, 'll', 0]);
+  return NL(L, W);
+}];
 PRESETS['encoder-4to2'] = ['4-to-2 encoder (one input at a time)', () => NL([
   ['d0', 'SWITCH', 30, 10, 'D0'], ['d1', 'SWITCH', 30, 90, 'D1'], ['d2', 'SWITCH', 30, 170, 'D2'], ['d3', 'SWITCH', 30, 250, 'D3'],
   ['o1', 'OR', 230, 200], ['o0', 'OR', 230, 70], ['l1', 'LED', 370, 204, 'A1'], ['l0', 'LED', 370, 74, 'A0']],
@@ -368,13 +405,15 @@ PRESETS['analysis-ab'] = ['Circuit to analyse (two D flip-flops)', () => NL([
 
 /* one slide, several circuits: data-circuit="<group>" shows a row of buttons above the circuit */
 const CIRCUIT_SETS = {
+  'bcac': [['aoi-bcac', 'AND, OR, NOT'], ['nand-bcac', 'NAND only'], ['nor-bcac', 'NOR only']],
+  'gray-conv': [['bin-to-gray-3', 'Binary to Gray'], ['gray-to-bin-4', 'Gray to binary']],
   'ripple-wirings': [['ripple-neg-up', 'Falling + Q'], ['ripple-neg-down', 'Falling + Q′'], ['ripple-pos-up', 'Rising + Q′'], ['ripple-pos-down', 'Rising + Q']],
   'sync-4bit': [['sync-4', 'Up: gates on Q'], ['sync-4-down', 'Down: gates on Q′']],
   'mod-14-16': [['mod-14', 'MOD-14'], ['mod-16', 'MOD-16']],
   'mod-n': [['mod-5', 'MOD-5'], ['mod-7', 'MOD-7'], ['mod-12', 'MOD-12']],
   'dividers': [['div2', '÷ 2'], ['div4', '÷ 4'], ['div8', '÷ 8']]
 };
-const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'sr-ff', 'jk-ff', 'd-ff', 't-ff', 'div2', 'div4', 'div8', 'ripple-3', 'ripple-neg-up', 'ripple-neg-down', 'ripple-pos-up', 'ripple-pos-down', 'ripple-updown', 'sync-3', 'sync-4', 'sync-4-down', 'sync-decade', 'updown-3', 'mod-5', 'mod-6', 'mod-7', 'mod-10', 'mod-12', 'mod-14', 'mod-16', 'sync-mod6', 'ring-4', 'johnson-4', 'lfsr-4', 'gray-3', 'seq3560-sync', 'seq3560-async', 'analysis-ab', 'shift-4'];
+const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'comparator-2bit', 'bin-to-gray-3', 'gray-to-bin-4', 'aoi-bcac', 'nand-bcac', 'nor-bcac', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'sr-ff', 'jk-ff', 'd-ff', 't-ff', 'div2', 'div4', 'div8', 'ripple-3', 'ripple-neg-up', 'ripple-neg-down', 'ripple-pos-up', 'ripple-pos-down', 'ripple-updown', 'sync-3', 'sync-4', 'sync-4-down', 'sync-decade', 'updown-3', 'mod-5', 'mod-6', 'mod-7', 'mod-10', 'mod-12', 'mod-14', 'mod-16', 'sync-mod6', 'ring-4', 'johnson-4', 'lfsr-4', 'gray-3', 'seq3560-sync', 'seq3560-async', 'analysis-ab', 'shift-4'];
 const presetNetlist = (k) => PRESETS[k][1]();
 
 /* ---------- expression -> netlist ---------- */
@@ -454,7 +493,7 @@ function createLab(root, opts) {
       for (const c of comps) {
         if (c.type === 'SWITCH' || c.type === 'CLOCK') { const o = c.v ? 1 : 0; if (c.out[0] !== o) { c.out[0] = o; ch = true; } }
         else if (c.type === 'BUTTON') { const o = c.v ? 0 : 1; if (c.out[0] !== o) { c.out[0] = o; ch = true; } }
-        else if (isGate(c.type)) { const g3 = GATE3[c.type], o = g3 ? gateEval(g3, [iv(c, 0) & iv(c, 1), iv(c, 2)]) : gateEval(c.type, [iv(c, 0), iv(c, 1)]); if (c.out[0] !== o) { c.out[0] = o; ch = true; } }
+        else if (isGate(c.type)) { const g3 = GATE3[c.type], o = g3 ? gateEval(g3, [g3 === 'OR' ? iv(c, 0) | iv(c, 1) : iv(c, 0) & iv(c, 1), iv(c, 2)]) : gateEval(c.type, [iv(c, 0), iv(c, 1)]); if (c.out[0] !== o) { c.out[0] = o; ch = true; } }
       }
       const upd = [];
       for (const c of comps) {
