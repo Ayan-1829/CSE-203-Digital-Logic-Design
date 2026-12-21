@@ -370,6 +370,7 @@ I18N_BN_ADD({
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
 I18N_BN_ADD({
+"Trees: in a decoder or DEMUX tree, the high select bits go to the first stage.": "Tree: decoder বা DEMUX tree-তে উঁচু select bit-গুলো প্রথম stage-এ যায়।",
 "<b>Ready-made blocks:</b> these four are used so often that they are sold as chips and kept in design libraries. You connect them as boxes and need not draw their gates again.": "<b>তৈরি block:</b> এই চারটি এত বেশি লাগে যে এগুলো chip হিসেবে পাওয়া যায় আর design library-তেও থাকে। Box হিসেবে জুড়লেই হয়, ভেতরের gate আবার আঁকতে হয় না।",
 "Read more: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §4.9 to §4.11": "আরও পড়ুন: Mano &amp; Ciletti, <i>Digital Design</i>, 5th ed., §4.9 to §4.11",
 "In more detail": "আরও বিস্তারিত",

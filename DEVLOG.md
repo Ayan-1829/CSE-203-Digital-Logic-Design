@@ -8,6 +8,36 @@ was actually changed. New entries are added to the top.
 
 ---
 
+## 2026-12-21 05:02 UTC
+
+**Prompt:**
+
+> In the combined counter note, Add a bit more about making state counter, I mean (0 >3 > 5 > 6 > 0). how to make it (truth tables, equation derivation, circuit diagram). Give both example for synchronous and asynchronous.
+> Then for intermediate parts, use only these contents. If extra things are present in the online slides, keep them for experts.
+> Push to local git and github after completion
+
+> Also make the RAM, ROM, PLA slides combined if multiple present or just take it to the combined notes. The combined notes folder should contain all the topics
+
+> For SRAM, DRAM add related figures searching in the internet.
+
+> The previous notes were easy. take it the previous notes for SRAM, DRAM as the topics are advanced. But for error currection, use parity check first then 12 bit hamming codes.
+
+**Changes:**
+
+- **Rule for the levels (topics 6 to 9, 11 and 12):** Beginner and Intermediate now hold only what the lecture files cover. Everything extra is Expert only. Topics 1 to 5 are unchanged; topics 10 and 13 were Expert only already.
+- **Moved to Expert:** the "in real life" slides and three "bigger block" slides of topic 6; race-around, setup and hold, flip-flop conversion, applications and most of the preset/clear slides of topic 7 (one preset/clear slide stays); the 101 detector and overlapping sequences of topic 8; MOD-5/7/12, synchronous MOD-6, ripple up/down and LFSR circuits of topic 9; address decoding and memory expansion of topic 11; types of ROM and the CPLD/FPGA parts of topic 12.
+- **Topic 9, nine new slides: a counter for any sequence, 0 → 3 → 5 → 6 → 0.** Once as a synchronous counter (state table, JK excitation table, K-maps, equations, circuit, check of every state) and once as an asynchronous counter (clock of each flip-flop, table, equations, circuit), then a comparison. Both circuits are live. MOD-14 and MOD-16 have their own circuit slide.
+- **Topic 8, three new slides:** analysing a clocked circuit (equations, state table, state diagram, live circuit) and a circuit with one D flip-flop. The demo now uses the lecture's "three 1s" detector; other patterns are Expert.
+- **Topic 11, error correction:** first the parity check (new slide with an example), then the 12-bit Hamming code, then the extra parity bit P13 (new slide). The demo has a "Parity check" and a "12-bit Hamming code" tab. Hamming Fixer and Memory Match use the 12-bit code; the 7-bit code is Expert.
+- **Topic 11, Expert:** two slides with figures of an SRAM cell, a DRAM cell, a DRAM chip and real memory parts, from Wikimedia Commons with author and licence under each figure. SRAM and DRAM at Beginner and Intermediate stay simple.
+- **Quizzes, games, practice questions and Book view notes** follow the same rule, so a lower level never asks about something it does not show.
+- **Topic lists** are in slide order, and the headings in the Book view sidebar come from them.
+- **Fixed:** worked example 3 of topic 8 called a Mealy machine a Moore machine. The memory demo now fits on one screen.
+- A link can end in `?level=expert&once=1#n=N`: it opens that slide at Expert without changing the reader's own level.
+- **How it works:** the new slides are written by `_build/seq3560.py` and `_build/fsm_an.py`; the Expert-only lists are the `X` lists in `_levels/<topic>.py`; the circuits are presets in `js/lab.js`.
+
+---
+
 ## 2026-12-15 13:47 UTC
 
 **Prompt:**

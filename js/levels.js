@@ -34,7 +34,8 @@
   var q = /[?&]level=([^&#]+)/.exec(location.search);
   var lv = q ? parse(decodeURIComponent(q[1])) : 0;
   try {
-    if (lv) localStorage.setItem(K, String(lv));
+    /* ?level=expert&once=1 (links from other sites): this page only, the reader's own level is kept */
+    if (lv) { if (!/[?&]once=1\b/.test(location.search)) localStorage.setItem(K, String(lv)); }
     else lv = parse(localStorage.getItem(K));
   } catch (e) { /* storage blocked */ }
   if (!lv) lv = 2;
@@ -111,7 +112,7 @@
     n = parse(n) || 2;
     try { localStorage.setItem(K, String(n)); } catch (e) { /* ignore */ }
     var N = currentN();
-    var search = location.search.replace(/([?&])level=[^&#]*&?/, '$1').replace(/[?&]$/, '');
+    var search = location.search.replace(/([?&])once=1&?/, '$1').replace(/([?&])level=[^&#]*&?/, '$1').replace(/[?&]$/, '');
     var hash = N ? '#n=' + N + '&back' : location.hash;
     try { history.replaceState(history.state, '', location.pathname + search + hash); } catch (e) { /* ignore */ }
     location.reload();
@@ -177,7 +178,7 @@
      counts as new; mark its place with data-new="<key>" (the Level switch is marked here). The ☰ button carries a dot
      while its menu holds an unseen feature; opening the menu and closing it again (or clicking the marked item) counts
      as seen, remembered per course in this browser. To announce a later update, add a key and put data-new on it. */
-  var NEWS = { levels: '2027-03-08', booknotes: '2027-03-15', gatewalk: '2027-03-15', counters: '2027-03-15' };
+  var NEWS = { levels: '2027-03-08', booknotes: '2027-03-15', gatewalk: '2027-03-15', counters: '2027-03-15', easycode: '2027-03-31', uxfigs: '2027-03-31', anyseq: '2027-03-21' };
   var NK = 'course-new-seen:' + ROOTP;
   function seenList() { try { return JSON.parse(localStorage.getItem(NK) || '[]') || []; } catch (e) { return []; } }
   function isNew(k) {
@@ -257,5 +258,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startNew); else startNew();
 
-  window.LV = { level: lv, name: NAMES[lv], set: setLevel, control: control, toVis: toVis, label: L, paintNew: paintNew };
+  window.LV = { level: lv, name: NAMES[lv], set: setLevel, control: control, toVis: toVis, label: L, paintNew: paintNew, seen: function (k) { markSeen([k]); paintNew(); } };
 })();

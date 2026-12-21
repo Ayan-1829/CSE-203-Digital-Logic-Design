@@ -1357,6 +1357,7 @@ pre.code{border:1px solid var(--line);border-radius:4px}
 .hf-bit b{font:700 30px var(--f-mono)}
 .hf-bit.p{border-color:var(--accent)}
 .hf-bit.fixed{cursor:default;opacity:.8}
+.hf-row.w12{gap:6px}.hf-row.w12 .hf-bit{min-width:66px;padding:8px 2px}
 .hf-bit.chg{background:var(--accent-soft)}
 .hf-syn{font-size:var(--fs-sm);color:var(--ink-2)}
 .btn.on{background:var(--accent-soft);border-color:var(--accent)}

@@ -1,12 +1,14 @@
 /* ===================== quiz.js : multiple-choice quiz widget ===================== */
 function mountQuiz(root, qs, key) {
+  /* a question with "lv" is asked from that level up (levels.js: 2 = Intermediate, 3 = Expert) */
+  qs = qs.filter((q) => !q.lv || q.lv <= LEVEL());
   let i = 0, score = 0;
   const box = h('div', { class: 'quiz' });
   root.append(box);
   function show() {
     clear(box);
     if (i >= qs.length) {
-      const prev = Store.sub('quiz', key) || { best: 0, total: qs.length }, best = Math.max(prev.best, score);
+      const prev = Store.sub('quiz', key) || { best: 0, total: qs.length }, best = Math.min(qs.length, Math.max(prev.best, score));
       Store.setSub('quiz', key, { best, total: qs.length });
       box.append(h('div', { class: 'panel' }, h('div', { class: 'score' }, `${score} / ${qs.length}`),
         h('p', null, score === qs.length ? 'Perfect score.' : score / qs.length >= 0.7 ? 'Good work. Review the explanations for the ones you missed.' : 'Go back through the slides and the interactive examples, then try again.'),

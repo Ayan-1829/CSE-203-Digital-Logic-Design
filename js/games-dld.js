@@ -278,10 +278,10 @@ function hamming(d) {   /* d = [d1, d2, d3, d4] → positions 1..7 = p1 p2 d1 p3
   return [p1, p2, d1, p3, d2, d3, d4];
 }
 DEMOS['mem-map'] = (root) => quickGame(root, 'mem-map', {
-  title: 'Memory Match', sub: 'Address lines, capacity, chip counts, parity and Hamming codes.',
-  outro: 'n address lines select 2ⁿ words. Words × bits gives the capacity. A Hamming syndrome is the position of the wrong bit.',
+  title: 'Memory Match', sub: LEVEL() < 2 ? 'Address lines and capacity.' : LEVEL() < 3 ? 'Address lines, capacity, parity and Hamming codes.' : 'Address lines, capacity, chip counts, parity and Hamming codes.',
+  outro: LEVEL() < 2 ? 'n address lines select 2ⁿ words. Words × bits gives the capacity.' : 'n address lines select 2ⁿ words. Words × bits gives the capacity. A Hamming syndrome is the position of the wrong bit.',
   make() {
-    const t = pick([0, 1, 2, 3, 5]);   /* 4 (the 7-bit code word) is left to the Hamming Fixer game */
+    const t = pick(LEVEL() < 2 ? [0, 1] : LEVEL() < 3 ? [0, 1, 3, 6, 7] : [0, 1, 2, 3, 5, 6, 7]);   /* chip counts (2) and the 7-bit code (5) are Expert; 4 (the 7-bit code word) is left to the Hamming Fixer game */
     if (t === 0) { const a = ri(8, 16), w = 1 << a, b = pick([4, 8, 16]);
       return { key: ['al', a, b].join('|'), vis: () => visBits('memory', `${kfmt(w)} × ${b}`), ask: 'How many address lines does it need?', right: a, wrong: [a + 1, a - 1, b, a + Math.log2(b)],
         why: `${kfmt(w)} = ${w} = 2^${a} words, so ${a} address lines. The ${b} is the word width: that is the number of data lines.` }; }
@@ -300,6 +300,12 @@ DEMOS['mem-map'] = (root) => quickGame(root, 'mem-map', {
       return { key: ['hm', d.join('')].join('|'), vis: () => visStack(visFacts([['d₁ d₂ d₃ d₄', sp(d.join(''))]]), visBits('order', 'p₁ p₂ d₁ p₃ d₂ d₃ d₄')), ask: 'What is the 7-bit Hamming code word?',
         right: sp(c.join('')), wrong: [sp(d.join('') + p1 + p2 + p3), sp([p1 ^ 1, p2, d[0], p3, d[1], d[2], d[3]].join('')), sp([p1, p2 ^ 1, d[0], p3 ^ 1, d[1], d[2], d[3]].join('')), sp([p1 ^ 1, p2 ^ 1, d[0], p3 ^ 1, d[1], d[2], d[3]].join(''))],
         why: `p₁ = d₁⊕d₂⊕d₄ = ${p1}, p₂ = d₁⊕d₃⊕d₄ = ${p2}, p₃ = d₂⊕d₃⊕d₄ = ${p3}. In order: ${sp(c.join(''))}.` }; }
+    if (t === 6) { const c = ri(0, 12), s = bin(c, 4), f = (x) => (x ? `bit ${x}` : 'no error'), rev = parseInt([...s].reverse().join(''), 2);
+      return { key: 'c12|' + c, vis: () => visBits('12-bit Hamming code: C8 C4 C2 C1', s), ask: 'Which bit is wrong?', right: f(c), wrong: shuffle([rev, c + 1, c - 1, c ? 0 : 1, 15 - c].filter((x) => x >= 0 && x <= 12)).map(f), more: shuffle(range(13).map(f)),
+        why: c ? `${s} is ${c} in decimal, so bit ${c} is wrong. Flip it back.` : 'All four checks are 0, so there is no error.' }; }
+    if (t === 7) { const C = rnd(2), P = rnd(2), A = ['No error', 'One error, and it can be corrected', 'Two errors: found, but not corrected', 'The error is in P13 itself'], k = C ? (P ? 1 : 2) : (P ? 3 : 0);
+      return { key: 'p13|' + k, vis: () => visFacts([['C', C ? '≠ 0' : '= 0'], ['P (all 13 bits)', String(P)]]), ask: 'The 13-bit word is read. What does it mean?', right: A[k], wrong: A.filter((_, i) => i !== k),
+        why: ['Both are 0, so the word is correct.', 'C gives the position of the wrong bit, so flip it back.', 'Two errors make the total parity even again, but C is not 0.', 'The check bits are correct, so only the extra parity bit has changed.'][k] }; }
     const d = range(4).map(() => ri(0, 1)), c = hamming(d), e = rnd(8), w = c.slice(); if (e) w[e - 1] ^= 1;
     const s1 = w[0] ^ w[2] ^ w[4] ^ w[6], s2 = w[1] ^ w[2] ^ w[5] ^ w[6], s3 = w[3] ^ w[4] ^ w[5] ^ w[6], syn = s3 * 4 + s2 * 2 + s1, f = (x) => (x ? `bit ${x}` : 'no error');
     return { key: ['syn', w.join('')].join('|'), vis: () => visStack(visBits('received (bits 1–7)', sp(w.join(''))), visBits('order', 'p₁ p₂ d₁ p₃ d₂ d₃ d₄')), ask: 'Which bit is wrong? (the syndrome s₃s₂s₁)', mono: false,

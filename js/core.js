@@ -55,6 +55,8 @@ function mk(ns, tag, attrs, kids) {
   return e;
 }
 const h = (tag, attrs, ...kids) => mk(false, tag, attrs, kids);
+/* the reader's level (levels.js): 1 Beginner, 2 Intermediate, 3 Expert; a page without levels counts as Expert */
+const LEVEL = () => +document.documentElement.getAttribute('data-level') || 3;
 const sv = (tag, attrs, ...kids) => mk(true, tag, attrs, kids);
 const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); return el; };
 

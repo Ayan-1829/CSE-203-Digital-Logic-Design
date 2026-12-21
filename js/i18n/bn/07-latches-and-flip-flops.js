@@ -213,7 +213,7 @@ I18N_BN_ADD({
 "Truth tables (1 of 3): 101 detector, Moore (overlapping) and 101 detector, Mealy (overlapping)": "Truth table (1 / 3): 101 detector, Moore (overlapping) ও 101 detector, Mealy (overlapping)",
 "Truth tables (2 of 3): Flip-flops needed for N states": "Truth table (2 / 3): N টি state-এর জন্য দরকারি flip-flop",
 "Truth tables (3 of 3): State reduction example, before and after": "Truth table (3 / 3): State reduction-এর উদাহরণ, আগে ও পরে",
-"Demo: 101 sequence detector": "ডেমো: 101 sequence detector",
+"Demo: sequence detector": "ডেমো: sequence detector",
 "Design example: detect three or more 1s in a row": "নকশা উদাহরণ: পরপর তিন বা বেশি 1 শনাক্ত করা",
 "Design example: state table and binary codes": "নকশা উদাহরণ: state table আর binary code",
 "D, JK, and T flip-flop design": "D, JK ও T flip-flop ডিজাইন",
@@ -743,6 +743,9 @@ I18N_BN_ADD({
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
 I18N_BN_ADD({
+"Truth tables of all latches and flip-flops": "সব latch আর flip-flop-এর truth table",
+"After that: the characteristic and excitation tables.": "তারপর: characteristic আর excitation table।",
+"The master and the slave are never active at the same time, so the master’s new output cannot come back and change it again.": "Master আর slave কখনো একসঙ্গে সক্রিয় থাকে না, তাই master-এর নতুন output ফিরে এসে তাকে আবার বদলাতে পারে না।",
 "<b>NAND:</b> only 1, 1 → 0. One 0 is enough to give 1.": "<b>NAND:</b> শুধু 1, 1 → 0। একটি 0 থাকলেই output 1।",
 "<b>NOR:</b> only 0, 0 → 1. One 1 is enough to give 0.": "<b>NOR:</b> শুধু 0, 0 → 1। একটি 1 থাকলেই output 0।",
 "<b>Key to memory:</b> with one NAND input at 1, the output is the opposite of the other input. Two such gates in a loop hold a bit.": "<b>মনে রাখার চাবি:</b> NAND-এর একটি input 1 হলে output অন্য input-এর উল্টো। এমন দুটি gate loop-এ জুড়লে তারা একে অন্যের মান ধরে রাখে।",

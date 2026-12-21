@@ -378,7 +378,7 @@ DEMOS['state-fill'] = (root) => roundGame(root, 'state-fill', {
   title: 'Finish the State Table', sub: 'A Moore detector (overlapping) for the pattern shown. State Sk means “the last k bits match the start of the pattern”. Drag a state into every empty cell.', rounds: 4,
   hint: 'Add the new bit to what the state remembers, then keep the longest part that still matches the start of the pattern.', outro: 'With overlapping detection the next state is the longest start of the pattern that is also an end of the bits seen so far.',
   make(api, r) {
-    const pat = shuffle(['101', '110', '011', '111', '1001', '0110', '1101', '010', '1011'])[0], n = pat.length;
+    const pat = shuffle(LEVEL() < 3 ? ['11', '111', '1111', '00', '000', '0000'] : ['101', '110', '011', '111', '1001', '0110', '1101', '010', '1011'])[0], n = pat.length;
     const next = range(n + 1).map((k) => [0, 1].map((b) => prefixState(pat, pat.slice(0, k === n ? n : k) + b)));
     const cells = []; range(n + 1).forEach((k) => [0, 1].forEach((b) => cells.push([k, b])));
     const blank = new Set(shuffle(cells.map((_, i) => i)).slice(0, Math.min(cells.length, n + 2)));
@@ -466,34 +466,39 @@ DEMOS['shift-puzzle'] = (root) => roundGame(root, 'shift-puzzle', {
   }
 });
 
-/* ================= Topic 11: Hamming Fixer (flip bits) ================= */
+/* ================= Topic 11: Hamming Fixer (flip bits) =================
+   the 12-bit code of the lecture; Expert starts with two rounds of the 7-bit code */
+const HAM7 = { n: 7, chk: [1, 2, 4], names: ['p1', 'p2', 'd1', 'p3', 'd2', 'd3', 'd4'], syn: 'syndrome s3 s2 s1', groups: 'p1 checks 1,3,5,7 · p2 checks 2,3,6,7 · p3 checks 4,5,6,7', set: ': click p1, p2 and p3 to set them.' };
+const HAM12 = { n: 12, chk: [1, 2, 4, 8], names: ['P1', 'P2', 'D1', 'P4', 'D2', 'D3', 'D4', 'P8', 'D5', 'D6', 'D7', 'D8'], syn: 'C8 C4 C2 C1', groups: 'P1 checks 1,3,5,7,9,11 · P2 checks 2,3,6,7,10,11 · P4 checks 4,5,6,7,12 · P8 checks 8,9,10,11,12', set: ': click P1, P2, P4 and P8 to set them.' };
+const hamCheck = (w, k) => w.reduce((a, v, i) => a ^ ((i + 1) & k ? v : 0), 0);   /* parity of the group of check position k */
 DEMOS['hamming-fix'] = (root) => roundGame(root, 'hamming-fix', {
-  title: 'Hamming Fixer', sub: 'Hamming (7,4), bits 1–7 = p1 p2 d1 p3 d2 d3 d4. Encode: set the check bits. Repair: flip the one wrong bit (or say there is none).', rounds: 6,
-  hint: 'Each check bit makes its group even: p1 → bits 1,3,5,7; p2 → 2,3,6,7; p3 → 4,5,6,7.', outro: 'The syndrome s3 s2 s1 read as a binary number is the position of the wrong bit.',
+  title: 'Hamming Fixer', sub: (LEVEL() < 3 ? 'The 12-bit Hamming code: check bits P1, P2, P4 and P8, data bits D1 to D8.' : 'Two rounds with the 7-bit Hamming code, then the 12-bit code.') + ' Encode: set the check bits. Repair: flip the one wrong bit (or say there is none).', rounds: 6,
+  hint: 'Each check bit makes its group even. Bit P1 (or p1) covers the odd positions.', outro: 'The checks, read as a binary number, give the position of the wrong bit.',
   make(api, r) {
-    const enc = r % 2 === 0; let d, code; do { d = range(4).map(() => ri(0, 1)); code = hamming(d); } while (enc && !(code[0] | code[1] | code[3]));
-    const NAMES = ['p1', 'p2', 'd1', 'p3', 'd2', 'd3', 'd4'];
-    const w = code.slice(); let err = 0;
-    if (enc) { [0, 1, 3].forEach((i) => { w[i] = 0; }); }
-    else { err = rnd(7) ? ri(1, 7) : 0; if (err) w[err - 1] ^= 1; }
-    const start = w.slice();
+    const H = LEVEL() < 3 || r > 2 ? HAM12 : HAM7, N = H.n, isChk = (i) => H.chk.includes(i + 1);
+    const enc = r % 2 === 0; let code;
+    do { code = range(N).map((i) => (isChk(i) ? 0 : ri(0, 1))); H.chk.forEach((k) => { code[k - 1] = hamCheck(code, k); }); } while (enc && !H.chk.some((k) => code[k - 1]));
+    const d = code.filter((_, i) => !isChk(i)), w = code.slice(); let err = 0;
+    if (enc) H.chk.forEach((k) => { w[k - 1] = 0; });
+    else { err = rnd(7) ? ri(1, N) : 0; if (err) w[err - 1] ^= 1; }
+    const start = w.slice(), W = H.chk.length;
     let locked = false, noErr = false;
-    const btns = range(7).map((i) => { const p = [0, 1, 3].includes(i); const b = h('button', { type: 'button', class: 'hf-bit' + (p ? ' p' : '') + (enc && !p ? ' fixed' : ''), onclick: () => tap(i) }, h('small', null, `${i + 1} · ${NAMES[i]}`), h('b', null, String(w[i]))); return b; });
-    function tap(i) { if (locked || (enc && ![0, 1, 3].includes(i))) return; w[i] ^= 1; noErr = false; paint(); }
+    const btns = range(N).map((i) => h('button', { type: 'button', class: 'hf-bit' + (isChk(i) ? ' p' : '') + (enc && !isChk(i) ? ' fixed' : ''), onclick: () => tap(i) }, h('small', null, `${i + 1} · ${H.names[i]}`), h('b', null, String(w[i]))));
+    function tap(i) { if (locked || (enc && !isChk(i))) return; w[i] ^= 1; noErr = false; paint(); }
     const syn = h('div', { class: 'hf-syn mono' });
-    function paint() { btns.forEach((b, i) => { b.querySelector('b').textContent = w[i]; b.classList.toggle('chg', w[i] !== start[i]); }); const s1 = w[0] ^ w[2] ^ w[4] ^ w[6], s2 = w[1] ^ w[2] ^ w[5] ^ w[6], s3 = w[3] ^ w[4] ^ w[5] ^ w[6]; gmPut(syn, `syndrome s3 s2 s1 = ${s3}${s2}${s1}`); }
-    const none = enc ? null : gmBtn('There is no error', () => { if (locked) return; w.splice(0, 7, ...start); noErr = true; paint(); none.classList.add('on'); }, 'sm');
+    function paint() { btns.forEach((b, i) => { b.querySelector('b').textContent = w[i]; b.classList.toggle('chg', w[i] !== start[i]); }); gmPut(syn, `${H.syn} = ${H.chk.slice().reverse().map((k) => hamCheck(w, k)).join('')}`); }
+    const none = enc ? null : gmBtn('There is no error', () => { if (locked) return; w.splice(0, N, ...start); noErr = true; paint(); none.classList.add('on'); }, 'sm');
     paint();
-    const el = h('div', { class: 'hf-wrap' }, h('p', { class: 'hf-task' }, enc ? h('span', null, 'Encode the data ', h('b', { class: 'mono' }, sp(d.join(''))), ': click p1, p2 and p3 to set them.') : h('span', null, 'Repair the received word: click the bit that is wrong.')),
-      h('div', { class: 'hf-row' }, btns), enc ? null : h('div', { class: 'row' }, none, syn), h('p', { class: 'small muted' }, 'p1 checks 1,3,5,7 · p2 checks 2,3,6,7 · p3 checks 4,5,6,7'));
+    const el = h('div', { class: 'hf-wrap' }, h('p', { class: 'hf-task' }, enc ? h('span', null, 'Encode the data ', h('b', { class: 'mono' }, sp(d.join(''))), H.set) : h('span', null, 'Repair the received word: click the bit that is wrong.')),
+      h('div', { class: 'hf-row' + (N > 7 ? ' w12' : '') }, btns), enc ? null : h('div', { class: 'row' }, none, syn), h('p', { class: 'small muted' }, H.groups));
     return { key: (enc ? 'e' : 'r' + err) + d.join(''), el,
       check() {
-        if (enc) { const ok = w.every((v, i) => v === code[i]); return ok ? { ok: true, msg: `p1 = d1⊕d2⊕d4 = ${code[0]}, p2 = d1⊕d3⊕d4 = ${code[1]}, p3 = d2⊕d3⊕d4 = ${code[3]}: ${sp(code.join(''))}.` } : { ok: false, msg: 'A check group is not even yet. Count the 1s in each group.' }; }
-        const changed = w.map((v, i) => v !== start[i]).filter(Boolean).length;
-        if (!err) return noErr && !changed ? { ok: true, msg: 'Syndrome 000: every check passes, nothing to fix.' } : { ok: false, msg: 'Look at the syndrome before flipping anything.' };
-        return changed === 1 && w.every((v, i) => v === code[i]) ? { ok: true, msg: `The syndrome was ${bin(err, 3)} = ${err}: bit ${err} was wrong.` } : { ok: false, msg: 'Flip exactly one bit: the one the syndrome points to.' };
+        if (enc) { const ok = w.every((v, i) => v === code[i]); return ok ? { ok: true, msg: `${H.chk.map((k) => `${H.names[k - 1]} = ${code[k - 1]}`).join(', ')}: ${sp(code.join(''))}.` } : { ok: false, msg: 'A check group is not even yet. Count the 1s in each group.' }; }
+        const changed = w.filter((v, i) => v !== start[i]).length;
+        if (!err) return noErr && !changed ? { ok: true, msg: 'Every check is 0: nothing to fix.' } : { ok: false, msg: 'Look at the checks before flipping anything.' };
+        return changed === 1 && w.every((v, i) => v === code[i]) ? { ok: true, msg: `The checks gave ${bin(err, W)} = ${err}: bit ${err} was wrong.` } : { ok: false, msg: 'Flip exactly one bit: the one the checks point to.' };
       },
-      answer() { w.splice(0, 7, ...code); paint(); locked = true; return enc ? `The code word is ${sp(code.join(''))}.` : err ? `Bit ${err} was wrong (syndrome ${bin(err, 3)}).` : 'There was no error (syndrome 000).'; },
+      answer() { w.splice(0, N, ...code); paint(); locked = true; return enc ? `The code word is ${sp(code.join(''))}.` : err ? `Bit ${err} was wrong (checks ${bin(err, W)}).` : 'There was no error (all checks are 0).'; },
       lock() { locked = true; } };
   }
 });
@@ -594,7 +599,7 @@ Object.assign(GAME_HELP, {
   'state-fill': ['State Sk remembers the last k bits that match the start of the pattern.', 'Drag a state onto each “?” cell (or click it, then the cell).', 'Press Check when every cell is filled.'],
   'count-order': ['Drag the state cards into the numbered boxes in counting order.', 'Dropping on a filled box swaps the cards.', 'Press Check when every box is filled.'],
   'shift-puzzle': ['Click an operation (or press 1–6) to change the register.', 'Reach the target in as few moves as possible: par is the fewest possible.', 'Undo takes back a move.'],
-  'hamming-fix': ['Encode rounds: click p1, p2, p3 so each check group has an even number of 1s.', 'Repair rounds: click the one wrong bit, or press “There is no error”.', 'Press Check (or Enter).'],
+  'hamming-fix': ['Encode rounds: click the check bits so each check group has an even number of 1s.', 'Repair rounds: click the one wrong bit, or press “There is no error”.', 'Press Check (or Enter).'],
   'rom-burn': ['Click a crosspoint to connect a decoder line (address) to an output.', 'An output is 1 for exactly the addresses connected to it.', 'Press Check (or Enter).'],
   'alu-switch': ['S2 S1 S0 is a 3-bit op code: each switch is one bit, and the table shows which operation each code selects.', 'Flip the switches; the selected row lights up.', 'Press Run ALU to see the output and its working. Match the target with as few runs as possible.']
 });

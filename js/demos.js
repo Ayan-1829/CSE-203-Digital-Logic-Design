@@ -636,7 +636,16 @@ DEMOS[7] = (root) => {
 /* ===================== demos2.js : chapters 8-13 ===================== */
 
 /* ---------- Chapter 8: FSM ---------- */
-function buildMachine(kind, overlap) {
+/* pattern '111' = three or more 1s in a row (the design example of the chapter), '101' = Expert only, with overlap on or off */
+function buildMachine(kind, overlap, pattern = '101') {
+  if (pattern === '111') {
+    if (kind === 'moore') {
+      return { kind, st: ['S0', 'S1', 'S2', 'S3'], nx: { S0: ['S0', 'S1'], S1: ['S0', 'S2'], S2: ['S0', 'S3'], S3: ['S0', 'S3'] }, out: { S0: 0, S1: 0, S2: 0, S3: 1 },
+        pos: { S0: [70, 115], S1: [225, 205], S2: [390, 115], S3: [225, 40] }, desc: { S0: 'no 1 yet', S1: 'one 1', S2: 'two 1s in a row', S3: 'three or more 1s' } };
+    }
+    return { kind, st: ['S0', 'S1', 'S2'], nx: { S0: ['S0', 'S1'], S1: ['S0', 'S2'], S2: ['S0', 'S2'] }, out: { S0: [0, 0], S1: [0, 0], S2: [0, 1] },
+      pos: { S0: [70, 115], S1: [260, 200], S2: [260, 45] }, desc: { S0: 'no 1 yet', S1: 'one 1', S2: 'two or more 1s' } };
+  }
   if (kind === 'moore') {
     return { kind, st: ['S0', 'S1', 'S2', 'S3'], nx: { S0: ['S0', 'S1'], S1: ['S2', 'S1'], S2: ['S0', 'S3'], S3: overlap ? ['S2', 'S1'] : ['S0', 'S1'] }, out: { S0: 0, S1: 0, S2: 0, S3: 1 },
       pos: { S0: [70, 115], S1: [225, 45], S2: [225, 190], S3: [385, 115] }, desc: { S0: 'nothing useful seen', S1: 'last bit was 1', S2: 'last two bits were 10', S3: 'saw 101' } };
@@ -645,7 +654,8 @@ function buildMachine(kind, overlap) {
     pos: { S0: [70, 115], S1: [240, 45], S2: [240, 190] }, desc: { S0: 'nothing useful seen', S1: 'last bit was 1', S2: 'last two bits were 10' } };
 }
 DEMOS[8] = (root) => {
-  let kind = 'moore', overlap = true, M = buildMachine(kind, overlap), cur = 'S0', last = null, stream = [];
+  let kind = 'moore', overlap = true, pattern = '111', M = buildMachine(kind, overlap, pattern), cur = 'S0', last = null, stream = [];
+  const expert = LEVEL() >= 3;
   const dia = h('div', { class: 'scrollx' }), strm = h('div', { class: 'row tight', style: { minHeight: '38px', margin: '10px 0' } }), tbl = h('div'), eqs = h('div');
   function edges() {
     const map = {};
@@ -653,7 +663,7 @@ DEMOS[8] = (root) => {
     return Object.values(map);
   }
   function draw() {
-    const R = 25, svg = sv('svg', { viewBox: '-34 -50 504 310', role: 'img', 'aria-label': 'State diagram', style: { width: '100%', maxWidth: 'calc(504 * var(--u))' } });
+    const R = 25, svg = sv('svg', { viewBox: '-34 -50 504 310', role: 'img', 'aria-label': 'State diagram', style: { width: '100%', maxWidth: 'calc(420 * var(--u))' } });
     const all = edges(), has = (a, b) => all.some((e) => e.from === a && e.to === b);
     all.forEach((e) => {
       const hot = last && last.from === e.from && last.to === e.to, [x1, y1] = M.pos[e.from], [x2, y2] = M.pos[e.to];
@@ -692,32 +702,38 @@ DEMOS[8] = (root) => {
     let fy;
     if (M.kind === 'moore') { const t = range(4).map((c) => (c < n ? M.out[M.st[c]] : 2)); fy = minimize(['A', 'B'], t); }
     else fy = minimize(vars, range(size).map((i) => { const c = i >> 1, x = i & 1; return c >= n ? 2 : M.out[M.st[c]][x]; }));
-    clear(eqs).append(h('h4', { style: { margin: '14px 0 6px' } }, 'Design with two D flip-flops (equations derived by K-map minimisation)'),
+    clear(eqs).append(h('h4', { style: { margin: '14px 0 6px' } }, 'Design with two D flip-flops (K-map equations)'),
       h('div', { class: 'out' }, h('div', null, 'D_A = ', h('b', null, fA.sop.expr)), h('div', null, 'D_B = ', h('b', null, fB.sop.expr)), h('div', null, 'y = ', h('b', null, fy.sop.expr))),
       h('p', { class: 'small muted' }, n < 4 ? 'The unused state 11 is treated as a don’t-care, which is what keeps these equations short. A real design should also check that state 11 returns to a valid state.' : 'All four codes are used, so there are no unused states.'));
   }
   function paintStream() {
     clear(strm);
     if (!stream.length) strm.append(h('span', { class: 'muted small' }, 'Press 0 or 1 to feed input bits.'));
-    stream.forEach((s) => strm.append(h('span', { class: 'bit ro' + (s.y ? ' on' : ''), title: s.y ? 'Output y = 1: pattern 101 detected' : 'y = 0' }, s.x)));
-    if (stream.length) strm.append(h('span', { class: 'small ' + (stream[stream.length - 1].y ? 'ok' : 'muted') }, stream[stream.length - 1].y ? 'Detected 101 (output 1).' : 'Output y = 0.'));
+    stream.forEach((s) => strm.append(h('span', { class: 'bit ro' + (s.y ? ' on' : ''), title: s.y ? (pattern === '101' ? 'Output y = 1: pattern 101 detected' : 'Output y = 1: three 1s in a row') : 'y = 0' }, s.x)));
+    if (stream.length) strm.append(h('span', { class: 'small ' + (stream[stream.length - 1].y ? 'ok' : 'muted') }, stream[stream.length - 1].y ? (pattern === '101' ? 'Detected 101 (output 1).' : 'Three or more 1s (output 1).') : 'Output y = 0.'));
   }
   function feed(x) {
     const from = cur, to = M.nx[cur][x], y = M.kind === 'moore' ? M.out[to] : M.out[cur][x];
     cur = to; last = { from, to }; stream.push({ x, y }); if (stream.length > 16) stream.shift(); draw(); paintStream();
   }
-  function rebuild() { M = buildMachine(kind, overlap); cur = 'S0'; last = null; stream = []; draw(); paintStream(); tables(); }
+  const TEST = { 111: [1, 1, 1, 1, 0], 101: [1, 0, 1, 0, 1] };
+  const feedBtn = h('button', { type: 'button', class: 'btn sm', onclick: () => { TEST[pattern].forEach(feed); } });
+  function rebuild() {
+    M = buildMachine(kind, overlap, pattern); cur = 'S0'; last = null; stream = []; draw(); paintStream(); tables();
+    feedBtn.textContent = 'Feed ' + TEST[pattern].join(' '); os.el.style.display = pattern === '101' ? '' : 'none';
+  }
   const ks = seg([{ v: 'moore', l: 'Moore machine (4 states)' }, { v: 'mealy', l: 'Mealy machine (3 states)' }], 'moore', (v) => { kind = v; rebuild(); });
   const os = seg([{ v: 1, l: 'Overlapping' }, { v: 0, l: 'Non-overlapping' }], 1, (v) => { overlap = !!v; rebuild(); });
-  root.append(panel('Sequence detector: 101', 'Feed bits into the machine and watch the current state and the transition taken. Moore outputs sit on states (y=…), Mealy outputs sit on the arrows (input/output). Try 1 0 1 0 1 in both overlap modes.',
-    h('div', { class: 'row', style: { marginBottom: '8px' } }, ks.el, os.el),
+  const ps = seg([{ v: '111', l: 'Three 1s in a row' }, { v: '101', l: 'Pattern 101' }], '111', (v) => { pattern = v; rebuild(); });
+  root.append(panel('Sequence detector', 'Feed bits and watch the current state and the transition taken. Moore outputs sit on states (y=…), Mealy outputs sit on the arrows (input/output).',
+    h('div', { class: 'row', style: { marginBottom: '8px' } }, expert ? ps.el : null, ks.el, os.el),
     // diagram (with the design equations under it) beside the controls and state table, so the
     // whole detector fits one screen instead of stacking
     h('div', { class: 'cols sim-cols' },
       h('div', null, dia, eqs),
       h('div', null,
         h('div', { class: 'row tight' }, h('button', { type: 'button', class: 'btn pri', onclick: () => feed(0) }, 'Input 0'), h('button', { type: 'button', class: 'btn pri', onclick: () => feed(1) }, 'Input 1'),
-          h('button', { type: 'button', class: 'btn sm', onclick: () => { [1, 0, 1, 0, 1].forEach(feed); } }, 'Feed 1 0 1 0 1'), h('button', { type: 'button', class: 'btn sm', onclick: () => { cur = 'S0'; last = null; stream = []; draw(); paintStream(); } }, 'Reset')),
+          feedBtn, h('button', { type: 'button', class: 'btn sm', onclick: () => { cur = 'S0'; last = null; stream = []; draw(); paintStream(); } }, 'Reset')),
         strm, tbl))));
   rebuild();
 };
@@ -830,7 +846,15 @@ DEMOS[10] = (root) => {
 
 /* ---------- Chapter 11: memory ---------- */
 DEMOS[11] = (root) => {
-  const t = tabs([{ id: 'rw', label: 'Read and write' }, { id: 'cap', label: 'Capacity and expansion' }, { id: 'ecc', label: 'Error correction' }], 'rw', (id, body) => {
+  const expert = LEVEL() >= 3;
+  /* a row of bits that can be flipped; a flipped bit is marked */
+  const flipRow = (names, tops, onFlip) => {
+    const cells = names.map((nm, i) => h('button', { type: 'button', class: 'bit', 'aria-label': 'Flip ' + nm, onclick: () => onFlip(i) }));
+    return { el: h('div', { class: 'row tight' }, cells.map((b, i) => h('div', { class: 'bitc' }, tops ? h('small', null, tops[i]) : null, b, h('small', null, names[i])))),
+      paint(w, ok) { cells.forEach((b, i) => { b.textContent = w[i]; b.classList.toggle('on', !!w[i]); b.classList.toggle('bad', w[i] !== ok[i]); }); } };
+  };
+  const D8 = range(8).map((i) => 'D' + (i + 1)), DATA8 = [1, 1, 0, 0, 0, 1, 0, 0];
+  const t = tabs([{ id: 'rw', label: 'Read and write' }, { id: 'cap', label: expert ? 'Capacity and expansion' : 'Capacity' }, { id: 'par', label: 'Parity check' }, LEVEL() > 1 ? { id: 'ham', label: '12-bit Hamming code' } : null, expert ? { id: 'ecc', label: 'Hamming (7,4)' } : null].filter(Boolean), 'rw', (id, body) => {
     if (id === 'rw') {
       const mem = [0x3C, 0xA5, 0x00, 0xFF, 0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0, 0x01, 0x02, 0x04, 0x08];
       let addr = 0, data = 0x5A, cs = 1, wr = 0, bus = 'Hi-Z';
@@ -850,10 +874,12 @@ DEMOS[11] = (root) => {
         else bus = `read 0x${hx(mem[addr])} = ${bin(mem[addr], 8)}`;
         paint();
       }
-      body.append(h('p', { class: 'sub' }, 'A 16 × 8 memory has 4 address lines and 8 data lines. The decoder lights one word line. Set address, data and mode, then press Execute (the write or read strobe).'),
-        h('div', { class: 'row', style: { gap: '26px', marginBottom: '12px' } }, fld('Address lines', A.el), fld('Data in (used for writes)', Dd.el)),
-        h('div', { class: 'row', style: { gap: '20px', marginBottom: '12px' } }, csw.el, rs.el, h('button', { type: 'button', class: 'btn pri', onclick: exec }, 'Execute')),
-        h('div', { class: 'out', style: { marginBottom: '12px' } }, 'Data bus: ', busEl), fld('Address decoder output (word lines)', dec), h('div', { class: 'gap' }, tb));
+      body.append(
+        /* the text and the controls beside the memory contents, so the whole box fits one screen */
+        h('div', { class: 'cols sim-cols' }, h('div', null, h('p', { class: 'sub' }, 'A 16 × 8 memory has 4 address lines and 8 data lines. The decoder lights one word line. Set address, data and mode, then press Execute (the write or read strobe).'),
+          h('div', { class: 'row', style: { gap: '26px', marginBottom: '12px' } }, fld('Address lines', A.el), fld('Data in (used for writes)', Dd.el)),
+          h('div', { class: 'row', style: { gap: '20px', marginBottom: '12px' } }, csw.el, rs.el, h('button', { type: 'button', class: 'btn pri', onclick: exec }, 'Execute')),
+          h('div', { class: 'out', style: { marginBottom: '12px' } }, 'Data bus: ', busEl), fld('Address decoder output (word lines)', dec)), h('div', null, tb)));
       paint();
     } else if (id === 'cap') {
       let n = 10, m = 8;
@@ -874,9 +900,41 @@ DEMOS[11] = (root) => {
           ex.replaceChildren(h('div', null, `Target ${T[0]} from ${C[0]} chips: `, h('b', null, rows * cols + ' chips')), h('div', null, `Word expansion: ${rows} chip${rows > 1 ? 's' : ''} deep`, k ? ` (${k} extra address bit${k > 1 ? 's' : ''} into a ${k}-to-${rows} decoder driving chip selects).` : ' (no extra decoding needed).'), h('div', null, `Bit expansion: ${cols} chip${cols > 1 ? 's' : ''} wide`, cols > 1 ? ' (chips share address lines; their data lines are placed side by side).' : '.'), h('div', { class: 'muted' }, `Total address lines: ${clog2(T[1])}, of which ${clog2(C[1])} go to every chip.`));
         }
       }
-      body.append(h('p', { class: 'sub' }, 'Capacity from address and data lines, then how many chips a larger memory needs.'), h('div', { class: 'row', style: { gap: '22px' } }, fld('Address lines n', ni), fld('Bits per word', ms.el)), out,
-        h('h4', { style: { margin: '20px 0 8px' } }, 'Memory expansion'), h('div', { class: 'row' }, fld('Available chip', cSel), fld('Memory to build', tSel)), ex);
+      body.append(h('p', { class: 'sub' }, expert ? 'Capacity from address and data lines, then how many chips a larger memory needs.' : 'Work out the capacity from the address lines and the bits per word.'), h('div', { class: 'row', style: { gap: '22px' } }, fld('Address lines n', ni), fld('Bits per word', ms.el)), out);
+      if (expert) body.append(h('h4', { style: { margin: '20px 0 8px' } }, 'Memory expansion'), h('div', { class: 'row' }, fld('Available chip', cSel), fld('Memory to build', tSel)), ex);
       calc();
+    } else if (id === 'par') {
+      let data = DATA8.slice(), ok, w;
+      const store = () => { ok = data.concat(data.reduce((a, b) => a ^ b, 0)); w = ok.slice(); };
+      const inEl = flipRow(D8, null, (i) => { data[i] ^= 1; store(); paint(); }), wEl = flipRow(D8.concat('P'), null, (i) => { w[i] ^= 1; paint(); });
+      const res = h('div', { class: 'out', 'aria-live': 'polite', style: { marginTop: '12px' } });
+      function paint() {
+        inEl.paint(data, data); wEl.paint(w, ok);
+        const ones = w.filter(Boolean).length, odd = ones % 2, bad = w.filter((v, i) => v !== ok[i]).length;
+        res.replaceChildren(h('div', null, h('span', null, 'Number of 1s in the word read:'), ' ', h('b', null, ones), ', ', h('b', null, odd ? 'odd' : 'even')),
+          h('div', { class: odd || bad ? 'bad' : 'ok' }, odd ? 'Error found. But the parity check cannot say which bit is wrong.' : bad ? 'The word is accepted, but it is wrong! An even number of wrong bits is missed.' : 'The word is accepted. No error was found.'));
+      }
+      store(); paint();
+      body.append(h('p', { class: 'sub' }, 'The parity bit P makes the number of 1s even. Click a bit of the stored word to make an error. Then click a second one.'), fld('Data to store', inEl.el),
+        h('div', { style: { margin: '14px 0 6px' } }, fld('Stored word (click a bit to flip it)', wEl.el)), h('div', { class: 'row tight', style: { marginTop: '8px' } }, h('button', { type: 'button', class: 'btn sm', onclick: () => { w = ok.slice(); paint(); } }, 'Remove errors')), res);
+    } else if (id === 'ham') {
+      const CHK = [1, 2, 4, 8], DP = [3, 5, 6, 7, 9, 10, 11, 12], NM = range(12).map((i) => (CHK.includes(i + 1) ? 'P' + (i + 1) : D8[DP.indexOf(i + 1)]));
+      const group = (c) => range(12).map((i) => i + 1).filter((q) => q & c);
+      let data = DATA8.slice(), ok, w;
+      const store = () => { ok = range(12).map(() => 0); DP.forEach((q, i) => { ok[q - 1] = data[i]; }); CHK.forEach((c) => { ok[c - 1] = group(c).reduce((a, q) => a ^ (q === c ? 0 : ok[q - 1]), 0); }); w = ok.slice(); };
+      const inEl = flipRow(D8, null, (i) => { data[i] ^= 1; store(); paint(); }), wEl = flipRow(NM, range(12).map((i) => i + 1), (i) => { w[i] ^= 1; paint(); });
+      const tb = h('div', { class: 'scrollx' }), res = h('div', { class: 'out', 'aria-live': 'polite' });
+      function paint() {
+        inEl.paint(data, data); wEl.paint(w, ok);
+        const c = CHK.map((k) => group(k).reduce((a, q) => a ^ w[q - 1], 0)), C = c.reduce((a, v, i) => a + v * CHK[i], 0), bad = w.filter((v, i) => v !== ok[i]).length;
+        clear(tb).append(tableEl(['Check', 'Positions', 'XOR'], CHK.map((k, i) => ['C' + k, group(k).join(', '), h('b', null, c[i])])));
+        res.replaceChildren(h('div', null, 'C8 C4 C2 C1 = ', h('b', null, bin(C, 4)), ' = ', h('b', null, C)),
+          h('div', { class: bad > 1 ? 'bad' : 'ok' }, bad > 1 ? 'More than one bit is wrong, so C is not reliable. This code corrects only one error.' : bad ? h('span', null, h('span', null, 'Wrong bit found. Change this position back:'), ' ', h('b', null, C)) : 'C = 0000: no error.'));
+      }
+      store(); paint();
+      body.append(h('p', { class: 'sub' }, 'The check bits are in positions 1, 2, 4 and 8. Click a bit of the stored word to make an error, and read its position from C.'), fld('Data to store', inEl.el),
+        h('div', { style: { margin: '10px 0 6px' } }, fld('Stored 12-bit word (click a bit to flip it)', wEl.el)),
+        h('div', { class: 'cols', style: { alignItems: 'start', marginTop: '8px' } }, tb, h('div', null, res, h('button', { type: 'button', class: 'btn sm', style: { marginTop: '10px' }, onclick: () => { w = ok.slice(); paint(); } }, 'Remove errors'))));
     } else {
       // Hamming(7,4) + overall parity (SEC-DED)
       let d = 0b1011; let cw;
@@ -902,7 +960,7 @@ DEMOS[11] = (root) => {
       paint();
     }
   });
-  root.append(panel('Memory workbench', 'Read and write a small RAM, size a memory, and correct a flipped bit.', t.el));
+  root.append(panel('Memory workbench', LEVEL() < 2 ? 'Read and write a small RAM, size a memory, and detect a flipped bit.' : 'Read and write a small RAM, size a memory, and correct a flipped bit.', t.el));
 };
 
 /* ---------- Chapter 12: ROM / PLA ---------- */

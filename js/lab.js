@@ -250,6 +250,11 @@ PRESETS['updown-3'] = ['3-bit synchronous up/down counter', () => {
 /* ripple MOD-N: falling-edge T flip-flops; a NAND of the bits that are 1 in N clears every flip-flop at N */
 function modRipple(n) {
   const w = (n - 1).toString(2).length, X = upTo(w).map((i) => 170 + 170 * i), y = 120, last = w - 1;
+  if (n === 1 << w) {   // every state is used: it goes back to 0 by itself, so no gate and no clear
+    return NL([['one', 'SWITCH', 30, 56, 'HIGH', 1, { nt: 1 }], ['k', 'CLOCK', 30, 174, 'CLK'], ...X.map((x, i) => ['f' + i, 'TFFN', x, y, 'FF' + i]), ...X.map((x, i) => BULB('l' + i, x, 44, 'Q' + i))],
+      [['k', 0, 'f0', 1], ...X.flatMap((x, i) => [['one', 0, 'f' + i, 0, [x - 24]], ['f' + i, 0, 'l' + i, 0, [x + 100]], ...(i < last ? [['f' + i, 0, 'f' + (i + 1), 1, [x + 116]]] : [])])],
+      { bits: upTo(w).map((i) => 'l' + (last - i)), seq: bitsOf(n, w), dec: 1 });
+  }
   const taps = upTo(w - 1).filter((i) => (n >> i) & 1), three = taps.length === 2, gx = X[last] + 144, gy = three ? 110 : 112;
   const tapY = three ? [90, 104] : [96], L = [['one', 'SWITCH', 30, 56, 'HIGH', 1, { nt: 1 }], ['k', 'CLOCK', 30, 174, 'CLK'], ['g', three ? 'NAND3' : 'NAND', gx, gy, 'G1']], W = [['k', 0, 'f0', 1]];
   X.forEach((x, i) => {
@@ -261,7 +266,7 @@ function modRipple(n) {
   W.push(['f' + last, 0, 'g', taps.length]);
   return NL(L, W, { bits: upTo(w).map((i) => 'l' + (last - i)), seq: bitsOf(n, w), bad: n.toString(2).padStart(w, '0'), dec: 1 });
 }
-[5, 6, 7, 10, 12, 14].forEach((n) => { PRESETS['mod-' + n] = ['MOD-' + n + ' ripple counter' + (n === 10 ? ' (decade)' : ''), () => modRipple(n)]; });
+[5, 6, 7, 10, 12, 14, 16].forEach((n) => { PRESETS['mod-' + n] = ['MOD-' + n + ' ripple counter' + (n === 10 ? ' (decade)' : ''), () => modRipple(n)]; });
 
 /* synchronous MOD-6: no clear pulse, the next-state gates return 101 to 000 */
 PRESETS['sync-mod6'] = ['Synchronous MOD-6 counter', () => {
@@ -310,6 +315,25 @@ PRESETS['gray-3'] = ['3-bit Gray-code counter (JK)', () => {
   { bits: ['l2', 'l1', 'l0'], seq: ['000', '001', '011', '010', '110', '111', '101', '100'] });
 }];
 
+/* any sequence, 0 → 3 → 5 → 6 → 0. Synchronous: J2 = K2 = Q1, J1 = K1 = 1, J0 = Q2′, K0 = Q2. The stages stand in the
+   order FF0, FF1, FF2; the two feedback wires from FF2 go round the outside to FF0 */
+PRESETS['seq3560-sync'] = ['Synchronous 0 → 3 → 5 → 6 counter (JK)', () => {
+  const X = [190, 440, 650], y = 110;
+  return NL([['one', 'SWITCH', 330, 140, 'HIGH', 1, { nt: 1 }], ['k', 'CLOCK', 30, 212, 'CLK'], ...X.map((x, i) => ['f' + i, 'JKFFW', x, y, 'FF' + i]), ...X.map((x, i) => BULB('l' + i, x, 34, 'Q' + i))],
+  [...X.map((x, i) => ['k', 0, 'f' + i, 1, [x - 12]]), ...X.map((x, i) => ['f' + i, 0, 'l' + i, 0, [x + 100]]),
+    ['one', 0, 'f1', 0, [414]], ['one', 0, 'f1', 2, [414]], ['f1', 0, 'f2', 0, [624]], ['f1', 0, 'f2', 2, [624]],
+    ['f2', 1, 'f0', 0, [X[2] + 116, 62, 150]], ['f2', 0, 'f0', 2, [X[2] + 100, 256, 150]]],
+  { bits: ['l2', 'l1', 'l0'], seq: ['000', '011', '101', '110'], dec: 1 });
+}];
+/* asynchronous, falling edge, every J = K = 1: CLK → FF1, Q1 → FF2, Q1′ → FF0. FF1 stands first because it gets the clock */
+PRESETS['seq3560-async'] = ['Asynchronous 0 → 3 → 5 → 6 counter (JK)', () => {
+  const X = [170, 390, 610], y = 96, N = [1, 2, 0];
+  return NL([['one', 'SWITCH', 30, 54, 'HIGH', 1, { nt: 1 }], ['k', 'CLOCK', 30, 126, 'CLK'], ...X.map((x, i) => ['f' + N[i], 'JKFFN', x, y, 'FF' + N[i]]), ...X.map((x, i) => BULB('l' + N[i], x, 44, 'Q' + N[i]))],
+  [...X.flatMap((x, i) => [['one', 0, 'f' + N[i], 0, [x - 30]], ['one', 0, 'f' + N[i], 2, [x - 30]]]), ['k', 0, 'f1', 1],
+    ['f1', 0, 'f2', 1, [X[0] + 116]], ['f1', 1, 'f0', 1, [X[0] + 116, 216, X[2] - 44]], ...X.map((x, i) => ['f' + N[i], 0, 'l' + N[i], 0, [x + 100]])],
+  { bits: ['l2', 'l1', 'l0'], seq: ['000', '011', '101', '110'], dec: 1 });
+}];
+
 /* frequency dividers: each D flip-flop with Q′ back to D halves its clock */
 function divider(k) {
   const X = upTo(k).map((i) => 170 + 170 * i), y = 96;
@@ -327,14 +351,30 @@ PRESETS['shift-4'] = ['4-bit shift register (serial in, parallel out)', () => {
     [['d', 0, 'f0', 0], ...X.map((x, i) => ['k', 0, 'f' + i, 1, [x - 20]]), ...[1, 2, 3].map((i) => ['f' + (i - 1), 0, 'f' + i, 0]), ...X.map((x, i) => ['f' + i, 0, 'l' + i, 0, [x + 100]])], { bits: ['l0', 'l1', 'l2', 'l3'], seq: [], plain: 1 });
 }];
 
+/* analysis example of topic 8: D_A = Ax + Bx, D_B = A′x, y = (A + B)x′. Feedback runs round the outside */
+PRESETS['analysis-ab'] = ['Circuit to analyse (two D flip-flops)', () => NL([
+  ['x', 'SWITCH', 30, 150, 'x', 1], ['k', 'CLOCK', 30, 330, 'CLK'],
+  ['a1', 'AND', 160, 40], ['a2', 'AND', 160, 104], ['o1', 'OR', 280, 62], ['a3', 'AND', 280, 242],
+  ['fa', 'DFFW', 430, 60, 'A'], ['fb', 'DFFW', 430, 240, 'B'],
+  ['o2', 'OR', 620, 152], ['n', 'NOT', 620, 390], ['a4', 'AND', 730, 162],
+  ['la', 'LED', 840, 66, 'A'], ['lb', 'LED', 840, 246, 'B'], ['y', 'LED', 840, 166, 'y']],
+[['x', 0, 'a1', 1, [116]], ['x', 0, 'a2', 1, [116]], ['x', 0, 'a3', 1, [116]], ['x', 0, 'n', 0, [116]],
+  ['a1', 0, 'o1', 0, [250]], ['a2', 0, 'o1', 1, [250]], ['o1', 0, 'fa', 0], ['a3', 0, 'fb', 0],
+  ['k', 0, 'fa', 1, [404]], ['k', 0, 'fb', 1, [404]],
+  ['fa', 0, 'a1', 0, [540, 14, 138]], ['fb', 0, 'a2', 0, [540, 376, 98]], ['fa', 1, 'a3', 0, [556, 206, 256]],
+  ['fa', 0, 'o2', 0, [590]], ['fb', 0, 'o2', 1, [590]], ['o2', 0, 'a4', 0], ['n', 0, 'a4', 1, [706]],
+  ['fa', 0, 'la', 0], ['fb', 0, 'lb', 0], ['a4', 0, 'y', 0]],
+{ bits: ['la', 'lb'], seq: [], plain: 1 })];
+
 /* one slide, several circuits: data-circuit="<group>" shows a row of buttons above the circuit */
 const CIRCUIT_SETS = {
   'ripple-wirings': [['ripple-neg-up', 'Falling + Q'], ['ripple-neg-down', 'Falling + Q′'], ['ripple-pos-up', 'Rising + Q′'], ['ripple-pos-down', 'Rising + Q']],
   'sync-4bit': [['sync-4', 'Up: gates on Q'], ['sync-4-down', 'Down: gates on Q′']],
-  'mod-n': [['mod-5', 'MOD-5'], ['mod-7', 'MOD-7'], ['mod-12', 'MOD-12'], ['mod-14', 'MOD-14']],
+  'mod-14-16': [['mod-14', 'MOD-14'], ['mod-16', 'MOD-16']],
+  'mod-n': [['mod-5', 'MOD-5'], ['mod-7', 'MOD-7'], ['mod-12', 'MOD-12']],
   'dividers': [['div2', '÷ 2'], ['div4', '÷ 4'], ['div8', '÷ 8']]
 };
-const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'sr-ff', 'jk-ff', 'd-ff', 't-ff', 'div2', 'div4', 'div8', 'ripple-3', 'ripple-neg-up', 'ripple-neg-down', 'ripple-pos-up', 'ripple-pos-down', 'ripple-updown', 'sync-3', 'sync-4', 'sync-4-down', 'sync-decade', 'updown-3', 'mod-5', 'mod-6', 'mod-7', 'mod-10', 'mod-12', 'mod-14', 'sync-mod6', 'ring-4', 'johnson-4', 'lfsr-4', 'gray-3', 'shift-4'];
+const PRESET_ORDER = ['demorgan', 'not-nand', 'and-nand', 'or-nand', 'not-nor', 'or-nor', 'and-nor', 'half-adder', 'full-adder', 'half-sub', 'full-sub', 'comparator-1bit', 'mux-2to1', 'demux-1to2', 'decoder-2to4', 'encoder-4to2', 'priority-enc-4to2', 'sr-latch', 'sr-latch-nand', 'd-latch', 'sr-ff', 'jk-ff', 'd-ff', 't-ff', 'div2', 'div4', 'div8', 'ripple-3', 'ripple-neg-up', 'ripple-neg-down', 'ripple-pos-up', 'ripple-pos-down', 'ripple-updown', 'sync-3', 'sync-4', 'sync-4-down', 'sync-decade', 'updown-3', 'mod-5', 'mod-6', 'mod-7', 'mod-10', 'mod-12', 'mod-14', 'mod-16', 'sync-mod6', 'ring-4', 'johnson-4', 'lfsr-4', 'gray-3', 'seq3560-sync', 'seq3560-async', 'analysis-ab', 'shift-4'];
 const presetNetlist = (k) => PRESETS[k][1]();
 
 /* ---------- expression -> netlist ---------- */

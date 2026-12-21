@@ -164,6 +164,8 @@ I18N_BN_ADD({
 
 /* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
 I18N_BN_ADD({
+"2. What does “programming a ROM” mean?": "2. “ROM program করা” মানে কী?",
+"Choosing which decoder outputs (minterms) are connected to each OR gate. The truth table gives the pattern: a 1 is a connection, a 0 is none.": "কোন decoder output (minterm) কোন OR gate-এ জোড়া থাকবে তা ঠিক করা। Truth table-ই নকশা দেয়: 1 মানে সংযোগ আছে, 0 মানে নেই।",
 "<b>There are no data inputs:</b> a ROM has only address inputs, outputs and perhaps an enable. Its contents are put in before it is used.": "<b>Data input নেই:</b> ROM-এ শুধু address input, output আর হয়তো একটি enable থাকে। ব্যবহারের আগেই ভেতরের মান বসানো হয়।",
 "<b>Two ways to see a ROM:</b> as a memory that gives back a stored word, or as a circuit that gives the outputs of a truth table. Both describe the same chip.": "<b>ROM-কে দুভাবে দেখা যায়:</b> এমন memory যা জমা word ফেরত দেয়, অথবা এমন circuit যা truth table-এর output দেয়। দুটিই একই chip-এর বর্ণনা।",
 "<b>Counting the links:</b> a 32 × 8 ROM has a 5-to-32 decoder and 8 OR gates with 32 inputs each, so 32 × 8 = 256 programmable crossings.": "<b>Link-এর হিসাব:</b> 32 × 8 ROM-এ একটি 5-to-32 decoder আর 32-input-এর 8টি OR gate থাকে, তাই programmable সংযোগ 32 × 8 = 256টি।",
